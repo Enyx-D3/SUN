@@ -35,7 +35,8 @@ jobs:
           $out = Join-Path $env:RUNNER_TEMP 'SUN-Windows'
           New-Item -ItemType Directory -Path $out | Out-Null
           $zip = Join-Path $env:RUNNER_TEMP 'sun-source.zip'
-          & git archive --format=zip --output=$zip HEAD
+          # Preserve original LF bytes for hash-pinned native donors.
+          & git -c core.autocrlf=false -c core.eol=lf archive --format=zip --output=$zip HEAD
           if ($LASTEXITCODE -ne 0) { throw 'Git archive failed' }
           Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $out 'app')
           # Exclude existing local project state from the distributed app.
@@ -58,6 +59,11 @@ jobs:
           Copy-Item (Get-Command node.exe).Source (Join-Path $out 'node\node.exe')
           & (Join-Path $runtime 'python.exe') -c 'import sys,sqlite3,ssl; assert sys.version_info >= (3,10)'
           if ($LASTEXITCODE -ne 0) { throw 'Bundled Python failed' }
+          Push-Location (Join-Path $out 'app')
+          try {
+            & (Join-Path $runtime 'python.exe') -c 'from sun_mgb3.manufacturing import load_native_runtime; load_native_runtime(); print("RuntimeX donor hashes verified")'
+            if ($LASTEXITCODE -ne 0) { throw 'RuntimeX donor integrity or import failed' }
+          } finally { Pop-Location }
           & (Join-Path $out 'node\node.exe') --version
           if ($LASTEXITCODE -ne 0) { throw 'Bundled Node failed' }
       - name: Compile SUN.exe launcher
