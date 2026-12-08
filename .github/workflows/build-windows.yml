@@ -61,8 +61,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Bundled Python failed' }
           Push-Location (Join-Path $out 'app')
           try {
-            & (Join-Path $runtime 'python.exe') -c 'from sun_mgb3.manufacturing import load_native_runtime; load_native_runtime(); print("RuntimeX donor hashes verified")'
+            & (Join-Path $runtime 'python.exe') -c 'from sun_mgb3.manufacturing import load_native_runtime; load_native_runtime()'
             if ($LASTEXITCODE -ne 0) { throw 'RuntimeX donor integrity or import failed' }
+            Write-Host 'RuntimeX donor hashes verified'
           } finally { Pop-Location }
           & (Join-Path $out 'node\node.exe') --version
           if ($LASTEXITCODE -ne 0) { throw 'Bundled Node failed' }
