@@ -1,0 +1,24 @@
+{
+  "schema": "sun.mgb.contract/1",
+  "agent": "T02_L5_91C6",
+  "baseline": "SUN_CP008",
+  "baseline_sha256": "53b2a2bcf2f04f7c619dd792dd11b3065161e2deee043d186e69c6d5c2c25564",
+  "module": "mgb_maintenance_t02.py",
+  "implementation": "recovered Living ASIF P1 compatibility donor plus new local adapter; not native B2Build or shared Tick",
+  "constructor": "Maintenance(root: Path, project: str)",
+  "methods": {
+    "initialize": "(root_revision: sha256) -> head; accepts approved original only",
+    "head": "() -> {schema, root, revision, epoch, sequence}",
+    "stage_patch": "(expected: sha256, page: int, title: str, body: str, request_id: str) -> pinned pending proposal",
+    "stage_rollback": "(expected: sha256, target: sha256, request_id: str) -> pinned pending proposal",
+    "decide": "(request_id: str, pin: sha256, decision: approve|reject) -> durable decision; trusted caller only",
+    "revoke_pending": "(expected_epoch: int) -> head with incremented epoch",
+    "export_current": "(expected: sha256) -> bytes; exact accepted head and CP008 receipt checked",
+    "assess_sources": "(expected: sha256, new_sources: list[{name,sha256}]) -> added,removed,modified,affected_pages,full_replan_required,source_changes_require_new_brief_approval",
+    "flush": "() -> donor segment metadata or null"
+  },
+  "invariants": ["No automatic approval", "Exact proposal hash", "Current revision, epoch and sequence CAS", "One decision per request", "Preserve prior immutable packages", "Scoped static patch only", "Fail closed on corrupt package or WAL", "Source changes never automatically publish"],
+  "dependencies": ["CP008 sun.py", "CP008 capsule_studio.py and capsule_bridge.py", "CP008 donors/r1_graphos.py", "recovered P1 living_store.py and asif_runtime.py", "Python 3 with Linux fcntl"],
+  "effects": "Local project-specific authority ledger WAL and immutable .ASIF segments; existing CP008 content store; no external action. Only cooperating callers share the lock.",
+  "replacement_path": "Route existing local authenticated Tick/maintenance actions through this port or replace it with canonical A008/A220 provider matching its acceptance obligations. Existing CP008 routes not governed by this port yet."
+}

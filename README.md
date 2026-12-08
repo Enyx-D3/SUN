@@ -1,0 +1,38 @@
+# SUN CP004 — endpoint-first static manufacturing
+
+Python 3.10+; standard library runtime. Run `python sun.py` and open http://127.0.0.1:8765 on the same device. Click the sun, fill the four quadrants and optional output profile, review the proposed endpoint, approve the exact brief and manufacture. If you edit the proposed brief, refresh the endpoint and approve again. The local calibration majority votes influence four CSS variables. The player can navigate, search page titles, export ZIP or a self-contained HTML player, replace one page explicitly and open parent versions. The package is local-only; do not expose the service publicly.
+
+Five bounded output profiles: editorial, dashboard, business, reader, static HTML projection. Supported data: UTF-8 text/Markdown/CSV/JSON, bounded HTML structural projection, supplied PNG/JPEG/WebP raster assets. No generated factual copy or model images. Unsupported sources and requested dynamic features are flagged, not manufactured. The native GraphOS CP002 donor participates in pre-render snapshot and content-bound delta; local reverse dependency traversal and local renderer matching are CP004 code, not the original full backward compiler or Perfect Glove. CP064 ASIF source archiving remains connected on upload; SQLite holds local version state.
+
+Try `examples/dashboard.html`, `examples/editorial.html`, `examples/html-projection.html`, or `examples/reader-1000.html` directly in a browser. Sample contents are synthetic fixtures; the editorial example has no supplied images. Use `python red_team_checks.py` for focused checks, `python portable_browser.py` for optional Playwright/Chromium offline checks. The original localhost browser smoke was blocked in CP003; the offline player was exercised in CP004. No physical Android or full native manufacturing certification. See RED_TEAM_CP004.md.
+
+## CP005 update
+
+Start as before (`python sun.py`). In Player, use **Search approved source evidence** after manufacture. The first phrase search builds the native `.ASIF` derived index for that brief; searches show exact byte coordinates, hash, and source path. Native planner schedules actual render batches and saves `workforce.json` in the ZIP. Portable HTML opens blank; click the sun, optionally search by content/title, then Play. Run `python cp005_checks.py` plus the updated inherited and portable-browser checks. CP004 statements about four preference axes and title-only offline search are superseded. See RED_TEAM_CP005.md for scope and unresolved integrations.
+
+## CP006 visual evidence bridge
+Install Pillow (`python -m pip install pillow`) for the optional visual evidence lane. Run `python cp006_checks.py` for synthetic tests. For an already manufactured local package, use `python visual_bridge.py PACKAGE_KEY PAGE_INDEX EXPECTED_PAGE_SHA256 reference.png observed.png [--state PATH]`. The expected SHA-256 is the exact rendered HTML bytes for the selected revision (see package member). Results use the original CP009 comparison, CP064 `.ASIF` evidence storage and exact byte replay. The receipt is stored in `visual_receipts` in SUN state and a per-comparison local evidence directory; the package is not modified. Separate donor process and vault per comparison avoid import-name and shared-writer conflicts. These are operator-supplied screenshots, not automatic capture or functional approval. Capsule original in `upstream/` is not integrated.
+
+## CP007 — merged Capsule export
+
+The supporting workforce's Capsule bridge is now included unchanged alongside CP006's visual evidence bridge. Python 3.10+ and Node.js are required for optional offline export. After an original local manufacture and exact approval, run:
+
+```sh
+python capsule_bridge.py PACKAGE_KEY NEW_OUTPUT_DIRECTORY --state /path/to/sun-state.sqlite3
+node donors/capsule_support/replay.cjs NEW_OUTPUT_DIRECTORY/package.asif TRUSTED_INDEX_SHA256 pages/p0000.html
+```
+
+Choose the actual manifest member path and retain the index digest separately. The CLI writes `source.zip`, `package.asif`, and `receipt.json`; the native replay validates the selected member. Original ZIP and CP064 stores are unchanged; the experimental B2-ASIF-SUITCASE/0.1 format is distinct. Imported packages and revised packages are rejected by this authority gate. Optional CLI only; no native browser UI, streaming, or Android qualification. See `CP007_HANDOFF.md`. The CP006 statement that Capsule is unintegrated is superseded by this bounded connection.
+
+## CP008 solo takeover
+Run `python sun.py`, then open the local studio at `http://127.0.0.1:8765/`. In Player, use **Native Capsule export & playback**. An original approved manufacture is eligible; for a revised local package inspect it, explicitly approve its exact displayed revision, then prepare Capsule. Download contains suitcase and trusted-index receipt; Play uses native readRange and exact member verification, in the existing sandboxed iframe. This is a local server-assisted browser workflow, not an offline browser-native Capsule parser. ZIP and CP064 storage remain unchanged. The old `capsule_bridge.py` CLI remains original-only; the new studio handles revision approval. Six MiB raw budget remains.
+
+In Calibration, **Recovered visual scene prototype** uses the recovered CP002 scene renderer and its bounded MRS solver. The dashboard values are synthetic stimuli; no real metrics or universal compiler claim. In Player → Maintain this page, compare a direct revision with its parent using actual static page bytes rendered offline in Chromium (390×844), then CP009 native pixel evidence comparison and CP064 byte replay. Install Pillow, numpy, Playwright and Chromium; no network or scripts run during capture. This is not human visual approval or dynamic functional testing. For desktop capture the Python `visual_studio.compare_revisions` accepts `desktop`.
+
+Tests: `python cp008_checks.py`, `python visual_studio_checks.py`; prior suites in `verification/`. Original Silent R1 CP008/009 ZIPs and CP002 visual donor ZIP are in `upstream/`. R1 CP009 rerun receipt is a finite grammar result, not a SUN search adapter. No public deployment. Keep existing checkpoints unchanged.
+
+## CP009 — Master consolidation
+
+All five MGB worker contributions and the Master extraction delta are combined. In the local Player, open **Managed project · owner Ticks**: enter a project identifier, register an exact approved package, open accepted head, enter a page replacement using the existing title/body fields and propose it. Review the candidate and explicit Tick, approve/reject/defer; open accepted head to view the result. Rollback is a new owner-approved generation, not deletion. A separately approved fresh manufacture can be proposed as source refresh. Legacy page replacement remains a preview path and cannot independently approve managed descendants. This service assumes a single trusted local owner session; never expose it to the internet.
+
+Under Native Capsule choose **Prepare partitioned Capsule** for an optional bounded large-package transport. Download preserves `index.json` and native `.asif` partitions; retain the separately displayed trusted outer index SHA-256. Explicit Play uses only the selected verified partition. The standard Capsule and ZIP exports remain available. Evidence packets are callable via token-gated `/evidence-packets` (see `evidence_packets.py`). `cp009_integration_checks.py` covers the combined flow. RuntimeX and Shadow Joint Factory are invoked by manufacturing; bounded integer Codefactory is separate. See `CP009_HANDOFF.md` for precise scope and test results. T02 Living Store is a separate local alternative, not the studio authority.

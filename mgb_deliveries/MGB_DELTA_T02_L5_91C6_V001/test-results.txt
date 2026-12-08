@@ -1,0 +1,30 @@
+test_competing_proposals (mgb_maintenance_checks_t02.Tests.test_competing_proposals) ... ok
+test_concurrent_cas (mgb_maintenance_checks_t02.Tests.test_concurrent_cas) ... ok
+test_exact_patch_and_export (mgb_maintenance_checks_t02.Tests.test_exact_patch_and_export) ... ok
+test_invalid (mgb_maintenance_checks_t02.Tests.test_invalid) ... ok
+test_missing_dependency (mgb_maintenance_checks_t02.Tests.test_missing_dependency) ... ok
+test_project_isolation (mgb_maintenance_checks_t02.Tests.test_project_isolation) ... ok
+test_reject (mgb_maintenance_checks_t02.Tests.test_reject) ... ok
+test_repeated (mgb_maintenance_checks_t02.Tests.test_repeated) ... ok
+test_restart_flush_native (mgb_maintenance_checks_t02.Tests.test_restart_flush_native) ... ok
+test_revoke (mgb_maintenance_checks_t02.Tests.test_revoke) ... ok
+test_rollback (mgb_maintenance_checks_t02.Tests.test_rollback) ... ok
+test_source_change_impact (mgb_maintenance_checks_t02.Tests.test_source_change_impact) ... ok
+test_tamper_candidate (mgb_maintenance_checks_t02.Tests.test_tamper_candidate) ... ok
+test_torn_wal (mgb_maintenance_checks_t02.Tests.test_torn_wal) ... ok
+test_unchanged_pages (mgb_maintenance_checks_t02.Tests.test_unchanged_pages) ... ok
+test_http (cp008_checks.Studio.test_http) ... 127.0.0.1 - - [05/Dec/2026 20:45:18] "POST /revision-approve HTTP/1.1" 403 -
+127.0.0.1 - - [05/Dec/2026 20:45:18] "POST /revision-approve HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:45:18] "POST /capsule-create HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:45:18] "GET /capsule-page?id=938cd2462afbb99cccff73b3d25d67be1d8277c832711066e7415c7a3ec59fa1&n=0 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:45:18] "GET /capsule-download?id=938cd2462afbb99cccff73b3d25d67be1d8277c832711066e7415c7a3ec59fa1 HTTP/1.1" 200 -
+ok
+test_import_rejected (cp008_checks.Studio.test_import_rejected) ... ok
+test_original_native_play (cp008_checks.Studio.test_original_native_play) ... ok
+test_revision_authority (cp008_checks.Studio.test_revision_authority) ... ok
+test_tamper (cp008_checks.Studio.test_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.110s
+
+OK

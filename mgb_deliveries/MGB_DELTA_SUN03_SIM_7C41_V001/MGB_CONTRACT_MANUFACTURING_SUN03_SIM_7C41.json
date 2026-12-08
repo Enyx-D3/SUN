@@ -1,0 +1,71 @@
+{
+  "agent": "SUN03_SIM_7C41",
+  "baseline": "CP008",
+  "baseline_sha256": "53b2a2bcf2f04f7c619dd792dd11b3065161e2deee043d186e69c6d5c2c25564",
+  "version": "1.0",
+  "status": "SCOPED_EXECUTABLE_DELTA",
+  "interfaces": [
+    {
+      "component": "static_manufacture",
+      "call": "sun_mgb3.manufacturing.run(endpoint: dict, order: list[int]) -> tuple[dict[str, bytes], dict]",
+      "input": "existing sun.endpoint/1 compiler output; backward_order from GraphOS; approval enforced by calling sun.manufacture, not by direct adapter",
+      "output": "same CP008 members/workforce tuple; adds workforce.manufacturing sun.mgb3.manufacture/1",
+      "bounds": {
+        "pages": 1000,
+        "page_bytes": 4194304,
+        "total_bytes": 67108864
+      },
+      "failure": "ManufacturingError.residuals: list[{code,target,expected,observed,severity}]; OPEN is disclosed limitation; BLOCK prevents candidate",
+      "missing_runtime": "LOCAL_ONLY with OPEN residual; no false native claim"
+    },
+    {
+      "component": "preflight",
+      "call": "sun_mgb3.manufacturing.preflight(endpoint, order) -> dict",
+      "output": "schema,ready,bound_pages,residuals; backward closure, unique canonical paths, source/type and provider checks"
+    },
+    {
+      "component": "integer_factory",
+      "call": "sun_mgb3.integer_factory.manufacture(graph: dict, cases: list[list[int]]) -> dict",
+      "input": "brain2.graphos.ir.v1; exact {schema,nodes,outputs}; const 0..65520; input index 0..31; add/sub/mul/xor/min/max/lt/select; backward-only IDs; fixtures unsigned 64-bit",
+      "bounds": {
+        "nodes": 1000,
+        "outputs": 32,
+        "cases": 256,
+        "code_bytes": 2097152
+      },
+      "output": "source bytes, stable receipt, native runner receipt envelope + bytes and SHA256",
+      "failure": "typed residual; no runner policy downgrade or accepted artifact on failure",
+      "scope": "trusted generated verifier only, not a website generator, no arbitrary user code; separate callable not wired into website flow"
+    }
+  ],
+  "provenance": [
+    {
+      "name": "SUN CP008",
+      "id": "13ZYxs2iW3QUFo47DKsLq2KS_yCIjP_yo",
+      "sha256": "53b2a2bcf2f04f7c619dd792dd11b3065161e2deee043d186e69c6d5c2c25564",
+      "use": "immutable baseline, local workforce/compiler/GraphOS and approval seam"
+    },
+    {
+      "name": "RuntimeX CP003",
+      "id": "1SskWFtwmgAmSes1p7t65W1U82KL17l5n",
+      "sha256": "7571b30461928e8c59afd88ffe2f73576c6b8552df7ff0aec1069bc6072efc0c",
+      "recovered_from": "1CGbztIFjJCYgDU4-oJAIz39rflS4qwv4",
+      "release_manifest": "1EjNixerjzvC7abmrqKSzQmVHtRBxvZC_",
+      "use": "unchanged core.py and __init__.py, actual ephemeral job ledger"
+    },
+    {
+      "name": "GraphOS Seren7 Codefactory CP004",
+      "id": "1XSh1erQvUIDP1eijxSit7pCPG_OA9j81",
+      "sha256": "4efbc4ad8213e190f0b2ad5f0799effdcfcd9bbe93741ee02a51a3228452f9fd",
+      "use": "unchanged CP003 optimizer/reference and CP004 JS emitter"
+    },
+    {
+      "name": "Brain2 Code Runner v0.4.0",
+      "parent_id": "13ZYxs2iW3QUFo47DKsLq2KS_yCIjP_yo",
+      "path": "donors/brain2_inhouse_code_runner_v0_4_0.zip",
+      "sha256": "32dfdb4eb6a342bb3eb6c57435c736eb907c0f6f417ba1979a6eaa8771e00e9e",
+      "use": "unchanged runner, policy and receipts"
+    }
+  ],
+  "replacement": "Preserve run tuple and receipt schemas. Replace only a provider/socket after matching acceptance tests. Do not overwrite canonical MASTER or parallel agents."
+}

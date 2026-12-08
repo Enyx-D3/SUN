@@ -1,0 +1,8 @@
+test_invalid_goal (__main__.Visual.test_invalid_goal) ... ok
+test_native_scene (__main__.Visual.test_native_scene) ... ok
+test_real_page_capture (__main__.Visual.test_real_page_capture) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.423s
+
+OK

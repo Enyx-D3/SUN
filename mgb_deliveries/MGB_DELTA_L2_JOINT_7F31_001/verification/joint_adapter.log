@@ -1,0 +1,19 @@
+test_actual (__main__.Checks.test_actual) ... ok
+test_all_profiles (__main__.Checks.test_all_profiles) ... ok
+test_bad_output (__main__.Checks.test_bad_output) ... ok
+test_duplicate_passport (__main__.Checks.test_duplicate_passport) ... ok
+test_duplicate_path (__main__.Checks.test_duplicate_path) ... ok
+test_graph_mismatch (__main__.Checks.test_graph_mismatch) ... ok
+test_incompatible (__main__.Checks.test_incompatible) ... ok
+test_invalid_schema (__main__.Checks.test_invalid_schema) ... ok
+test_missing_graph_edge (__main__.Checks.test_missing_graph_edge) ... ok
+test_missing_output (__main__.Checks.test_missing_output) ... ok
+test_missing_provider (__main__.Checks.test_missing_provider) ... ok
+test_repeated_no_mutation (__main__.Checks.test_repeated_no_mutation) ... ok
+test_source_missing (__main__.Checks.test_source_missing) ... ok
+test_stale_root (__main__.Checks.test_stale_root) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.017s
+
+OK

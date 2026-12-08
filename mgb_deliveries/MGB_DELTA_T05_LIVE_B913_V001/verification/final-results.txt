@@ -1,0 +1,26 @@
+test_approval_scope_and_replay (__main__.Tests.test_approval_scope_and_replay) ... ok
+test_changed_member_during_stage (__main__.Tests.test_changed_member_during_stage) ... ok
+test_concurrent (__main__.Tests.test_concurrent) ... ok
+test_gate_wrong_output (__main__.Tests.test_gate_wrong_output) ... ok
+test_invalid_inputs (__main__.Tests.test_invalid_inputs) ... ok
+test_missing_native_and_failed_commit (__main__.Tests.test_missing_native_and_failed_commit) ... ok
+test_native_archive_recovery_independent_of_sun_member (__main__.Tests.test_native_archive_recovery_independent_of_sun_member) ... ok
+test_native_corruption_fails_closed (__main__.Tests.test_native_corruption_fails_closed) ... ok
+test_native_exact_and_reopen (__main__.Tests.test_native_exact_and_reopen) ... ok
+test_no_cross_project_rollback (__main__.Tests.test_no_cross_project_rollback) ... ok
+test_pending_filters_stale_and_revoked (__main__.Tests.test_pending_filters_stale_and_revoked) ... ok
+test_refresh_reject_same_source_and_patch (__main__.Tests.test_refresh_reject_same_source_and_patch) ... ok
+test_refresh_requires_separate_approved_root_and_tick (__main__.Tests.test_refresh_requires_separate_approved_root_and_tick) ... ok
+test_reject_defer_and_exact_decision (__main__.Tests.test_reject_defer_and_exact_decision) ... ok
+test_rollback_lineage (__main__.Tests.test_rollback_lineage) ... ok
+test_scope_multiple_pages (__main__.Tests.test_scope_multiple_pages) ... ok
+test_source_change_and_boundaries (__main__.Tests.test_source_change_and_boundaries) ... ok
+test_stale_and_revoked (__main__.Tests.test_stale_and_revoked) ... ok
+test_tick_tampering (__main__.Tests.test_tick_tampering) ... ok
+test_transaction_rollback_on_conflicting_receipt (__main__.Tests.test_transaction_rollback_on_conflicting_receipt) ... ok
+test_wrong_native_archive_ref (__main__.Tests.test_wrong_native_archive_ref) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.569s
+
+OK

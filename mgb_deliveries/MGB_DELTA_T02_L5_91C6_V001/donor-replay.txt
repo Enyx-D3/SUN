@@ -1,0 +1,69 @@
+{
+  "checkpoint": "ASIF_COMPAT_P1_DURABLE_LIVING_STORE_V1",
+  "status": "PASS_LOCAL_COMPATIBILITY_IMPLEMENTATION",
+  "lineage_note": "New sidecar/segment compatibility implementation; not historical original ASIF DB code.",
+  "consistency_model": "PROCESS_LOCAL_READ_COMMITTED",
+  "group_commit": {
+    "ops": 20,
+    "single_txid": 1,
+    "wal_bytes_before_flush": 1017,
+    "replay_before_flush": true
+  },
+  "immutable_asif_segments": true,
+  "newest_segment_wins": true,
+  "tombstones": true,
+  "compaction": {
+    "segments_before": 4,
+    "segments_after": 1,
+    "tombstone_preserved": true
+  },
+  "crash_phases": {
+    "after_segment_fsync": {
+      "exit_code": 73,
+      "recovered": true,
+      "generation": 1
+    },
+    "after_root_temp_fsync": {
+      "exit_code": 71,
+      "recovered": true,
+      "generation": 2
+    },
+    "after_root_publish": {
+      "exit_code": 72,
+      "recovered": true,
+      "generation": 3
+    }
+  },
+  "repeated_wal_crashes": {
+    "count": 24,
+    "all_recovered": true,
+    "all_present_after_flush": true
+  },
+  "concurrency": {
+    "writers": 4,
+    "reader_threads": 4,
+    "writes": 480,
+    "reader_attempts": 2800,
+    "seconds": 0.1659487019999233,
+    "errors": 0,
+    "restart_verified": true
+  },
+  "torn_final_wal_ignored": true,
+  "committed_segment_corruption_rejected": true,
+  "durability_contract": {
+    "commit_returns_after_wal_fsync": true,
+    "root_publication_atomic_replace_plus_directory_fsync": true,
+    "restart_replays_wal_above_root_high_txid": true,
+    "wal_truncated_only_after_root_publish": true,
+    "old_segments_deleted_only_after_compaction_root_publish": true
+  },
+  "not_claimed": [
+    "power-loss durability across all filesystems/hardware",
+    "MVCC/time-travel snapshots",
+    "multi-process writer safety",
+    "production lock manager",
+    "large-segment point-read performance",
+    "garbage-collecting tombstones without retention policy",
+    "thousands of crash injections"
+  ]
+}

@@ -1,0 +1,17 @@
+PASS source-backed manufacture
+PASS original GraphOS snapshot
+PASS native GraphOS delta and impact
+PASS old revision retained
+PASS portable export
+PASS approval enforced
+PASS actual CP064 ASIF ingest b2/source/8719a44ef84c0d6e3c6500ab315251c4f9d2bc0c2e59e64861c26a111dc062bd
+Traceback (most recent call last):
+  File "/mnt/data/cp008_work/regression/focused_checks.py", line 17, in <module>
+    data=pathlib.Path('example_1000.zip').read_bytes();m=sun.package_manifest(data)
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'example_1000.zip'

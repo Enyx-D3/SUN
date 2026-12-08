@@ -1,0 +1,15 @@
+PASS CP003 identical-output regression: different endpoint profiles and actual HTML
+PASS graph planned first and observed bytes bound
+PASS same-title different-body graph collision fixed
+PASS parent version unchanged
+PASS one page content changed; graph and endpoint metadata updated
+PASS real source rows and actual counts
+PASS HTML input classified as static projection with real text
+PASS preference influences actual heading CSS
+PASS unsupported dynamic actions explicitly disclosed
+PASS exact approval enforced
+PASS recovered ASIF archive still works
+PASS 1000 manufactured graph-backed pages, one changed page content object
+PASS ZIP export and manifest
+PASS single HTML payload with lazy sandboxed page mount
+14/14 targeted checks passed

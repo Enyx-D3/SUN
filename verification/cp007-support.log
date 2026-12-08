@@ -1,0 +1,12 @@
+PASS dashboard complete original member SHA256 replay
+PASS dashboard selected page SHA256 replay
+PASS editorial complete original member SHA256 replay
+PASS editorial selected page SHA256 replay
+PASS html-projection complete original member SHA256 replay
+PASS html-projection selected page SHA256 replay
+PASS wrong trusted index rejected
+PASS changed local bytes rejected even with refreshed FNV
+PASS parent complete replay
+PASS child complete replay
+PASS parent content unchanged after revision export
+Scope: bounded UTF-8 static packages, six MiB raw budget; no physical mobile/browser integration.

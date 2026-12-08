@@ -1,0 +1,75 @@
+{
+  "agent": "T04_VPLAY_8C42",
+  "baseline": "SUN_CP008",
+  "test_results": {
+    "partition": {
+      "passed": 11,
+      "failed": 0
+    },
+    "optional_player": {
+      "passed": 2,
+      "failed": 0,
+      "scope": "HTTP separately; offline Chromium desktop and mobile viewport controls and page rendering"
+    },
+    "inherited_capsule_studio": {
+      "passed": 5,
+      "failed": 0
+    },
+    "initial_direct_browser_navigation": {
+      "failed_subtests": 2,
+      "reason": "ERR_BLOCKED_BY_ADMINISTRATOR; preserved raw log; not resolved as live end-to-end browser test"
+    }
+  },
+  "measured": {
+    "original_raw_bytes": 7265486,
+    "partitions": 2,
+    "original_members": 14,
+    "bundle_bytes_final_run": 9699990,
+    "build_seconds_final_run": 1.965,
+    "selected_bytes": 802220,
+    "selected_seconds_final_run": 0.278
+  },
+  "remaining": [
+    {
+      "id": "T04-R1",
+      "status": "OPEN",
+      "description": "Full browser HTTP integration not qualified; admin browser blocked direct loopback. Offline browser and actual HTTP tests independent."
+    },
+    {
+      "id": "T04-R2",
+      "status": "OPEN",
+      "description": "CP008 studio button not wired to optional partition server; existing CP008 routes untouched. Browser-only native parser and physical Android pending."
+    },
+    {
+      "id": "T04-R3",
+      "status": "OPEN",
+      "description": "Only whole UTF-8 static members <=4 MiB; 5 MiB partition target; in-memory native parsing per selected partition; no streaming extent reconstruction or binary multimedia."
+    },
+    {
+      "id": "T04-R4",
+      "status": "OPEN",
+      "description": "Creation materializes approved original ZIP and member data, not bounded streaming; full 64 MiB workload and concurrent behavior unqualified."
+    },
+    {
+      "id": "T04-R5",
+      "status": "OPEN",
+      "description": "Outer format provisional, trust pin external, no signature; source ZIP timestamp may vary across exports, not guaranteed deterministic bundle hash across repeated builds."
+    },
+    {
+      "id": "T04-R6",
+      "status": "OPEN",
+      "description": "Native donor CP009 README reports release-critical storage A01/A02 failures in its host; this bridge only exercises original parser/range functions. No production certification."
+    },
+    {
+      "id": "T04-R7",
+      "status": "OPEN",
+      "description": "Universal visual compiler, market calibration, personal preference learning beyond CP008 and interactive dynamic rendering remain unimplemented in this lane."
+    },
+    {
+      "id": "T04-R8",
+      "status": "OPEN",
+      "description": "Archaeology limited to CP008 archive lineage, canonical folder, Drive targeted searches, historical conversations; no Double Delta, no GitHub/Train recursive closure."
+    }
+  ],
+  "master_modified": false
+}

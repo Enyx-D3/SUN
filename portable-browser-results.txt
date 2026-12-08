@@ -1,0 +1,4 @@
+PASS blank opening with sun only
+PASS explicit Play mounts dashboard
+PASS content search selects actual CSV value
+PASS no matching page prevents Play

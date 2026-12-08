@@ -1,0 +1,79 @@
+{
+  "agent": "SUN03_SIM_7C41",
+  "baseline": "CP008",
+  "status": "PARTIAL_LANE",
+  "closed": [
+    "static preflight/closure",
+    "native RuntimeX scoped job observation",
+    "static group and final receipt verification",
+    "native Codefactory bounded JS compilation and runner replay",
+    "source and receipt pin verification"
+  ],
+  "remaining": [
+    {
+      "id": "L3-01",
+      "severity": "OPEN",
+      "issue": "Universal executable simulator and dynamic application manufacturing not attached; current CP008 renderer is static."
+    },
+    {
+      "id": "L3-02",
+      "severity": "OPEN",
+      "issue": "Native Stress Lab V1/V2 exact executable versions not recovered in bounded search. New fault-injection tests are not those labs."
+    },
+    {
+      "id": "L3-03",
+      "severity": "OPEN",
+      "issue": "Universal Autocorrect and general automatic component synthesis not implemented; no arbitrary source execution."
+    },
+    {
+      "id": "L3-04",
+      "severity": "OPEN",
+      "issue": "RuntimeX ledger is ephemeral; production state integration, concurrent lifecycle and calibration unqualified."
+    },
+    {
+      "id": "L3-05",
+      "severity": "OPEN",
+      "issue": "Codefactory proven on bounded integer DAG and fixture verifier only; needs typed handoff from future GraphOS lane and separate website provider."
+    },
+    {
+      "id": "L3-06",
+      "severity": "OPEN",
+      "issue": "Native runner host filesystem not hidden; INTERNAL_TRUSTED_ONLY. No untrusted code or production sandbox certification."
+    },
+    {
+      "id": "L3-07",
+      "severity": "OPEN",
+      "issue": "No full performance benchmark, independent verifier, or broad visual quality rating; no Double Delta."
+    },
+    {
+      "id": "L3-08",
+      "severity": "OPEN",
+      "issue": "Archaeology covered D1, Alphabet, Train2, R3-09, A107/A204, internal Drive GitHub donor tree and historical conversations; external GitHub repository contents not searched in this pass."
+    }
+  ],
+  "defects_corrected": [
+    {
+      "defect": "native receipt envelope SHA field was read at wrong level",
+      "correction": "verify nested body and canonical envelope digest against native return; positive replay passed"
+    },
+    {
+      "defect": "handwritten XOR fixture expected value incorrect",
+      "correction": "65520 XOR 1 = 65521; modulo 65521 gives zero; corrected oracle assertion, original failure preserved"
+    },
+    {
+      "defect": "aggregate-only output receipt verification left per-role mismatch possible",
+      "correction": "recompute bind and each role group from actual bytes; forged valid-digest group rejected"
+    }
+  ],
+  "tests": {
+    "new": 32,
+    "inherited": 51,
+    "inherited_suites": 7,
+    "new_initial_failures": 1,
+    "final_failures": 0,
+    "integer_cases_per_run": 256,
+    "integer_outputs": 8,
+    "integer_values_per_run": 2048,
+    "evidence": "sun_mgb3/evidence/"
+  }
+}

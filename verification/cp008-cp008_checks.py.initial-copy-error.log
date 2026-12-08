@@ -1,0 +1,62 @@
+test_http (__main__.Studio.test_http) ... 127.0.0.1 - - [05/Dec/2026 20:35:30] "POST /revision-approve HTTP/1.1" 403 -
+127.0.0.1 - - [05/Dec/2026 20:35:30] "POST /revision-approve HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:35:30] "POST /capsule-create HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:35:30] "GET /capsule-page?id=12714a528aae10f38f2cbef10a070fe629da56f9479dd6d963b6799f838605e3&n=0 HTTP/1.1" 400 -
+ERROR
+test_import_rejected (__main__.Studio.test_import_rejected) ... ok
+test_original_native_play (__main__.Studio.test_original_native_play) ... ERROR
+test_revision_authority (__main__.Studio.test_revision_authority) ... ERROR
+test_tamper (__main__.Studio.test_tamper) ... ok
+
+======================================================================
+ERROR: test_http (__main__.Studio.test_http)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/cp008_work/regression/cp008_checks.py", line 24, in test_http
+    with urllib.request.urlopen(url+'/capsule-page?id='+r['id']+'&n=0') as resp:self.assertIn('sandbox',resp.headers['Content-Security-Policy']);self.assertIn(b'HTTP exact body',resp.read())
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+
+======================================================================
+ERROR: test_original_native_play (__main__.Studio.test_original_native_play)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/cp008_work/regression/cp008_checks.py", line 8, in test_original_native_play
+    r=c.create(self.root);p=sun.MANIFESTS[self.root]['pages'][0]['path'];self.assertEqual(c.page(r['id'],0),sun.read_member(self.root,p));z=zipfile.ZipFile(io.BytesIO(c.download(r['id'])));self.assertEqual(c.sha(z.read('package.asif')),r['suitcase_sha256'])
+                                                                                          ~~~~~~^^^^^^^^^^^
+  File "/mnt/data/cp008_work/regression/capsule_studio.py", line 77, in page
+    if p.returncode:raise ValueError('Native selected-page replay failed')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Native selected-page replay failed
+
+======================================================================
+ERROR: test_revision_authority (__main__.Studio.test_revision_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/cp008_work/regression/cp008_checks.py", line 10, in test_revision_authority
+    k=sun.patch_page(self.root,0,'Revision','New body');self.assertRaises(ValueError,c.create,k);self.assertRaises(ValueError,c.approve_revision,k,self.root);c.approve_revision(k,k);r=c.create(k);self.assertIn(b'New body',c.page(r['id'],0));self.assertNotIn(b'New body',sun.read_member(self.root,sun.MANIFESTS[self.root]['pages'][0]['path']));child=sun.patch_page(k,0,'Second','More');self.assertRaises(ValueError,c.create,child)
+                                                                                                                                                                                                                              ~~~~~~^^^^^^^^^^^
+  File "/mnt/data/cp008_work/regression/capsule_studio.py", line 77, in page
+    if p.returncode:raise ValueError('Native selected-page replay failed')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Native selected-page replay failed
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.883s
+
+FAILED (errors=3)

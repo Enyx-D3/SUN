@@ -1,0 +1,20 @@
+test_competing_proposals (__main__.Tests.test_competing_proposals) ... ok
+test_concurrent_cas (__main__.Tests.test_concurrent_cas) ... ok
+test_exact_patch_and_export (__main__.Tests.test_exact_patch_and_export) ... ok
+test_invalid (__main__.Tests.test_invalid) ... ok
+test_missing_dependency (__main__.Tests.test_missing_dependency) ... ok
+test_project_isolation (__main__.Tests.test_project_isolation) ... ok
+test_reject (__main__.Tests.test_reject) ... ok
+test_repeated (__main__.Tests.test_repeated) ... ok
+test_restart_flush_native (__main__.Tests.test_restart_flush_native) ... ok
+test_revoke (__main__.Tests.test_revoke) ... ok
+test_rollback (__main__.Tests.test_rollback) ... ok
+test_source_change_impact (__main__.Tests.test_source_change_impact) ... ok
+test_tamper_candidate (__main__.Tests.test_tamper_candidate) ... ok
+test_torn_wal (__main__.Tests.test_torn_wal) ... ok
+test_unchanged_pages (__main__.Tests.test_unchanged_pages) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.955s
+
+OK

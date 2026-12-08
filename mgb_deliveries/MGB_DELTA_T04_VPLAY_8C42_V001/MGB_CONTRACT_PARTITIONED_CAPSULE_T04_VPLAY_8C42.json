@@ -1,0 +1,65 @@
+{
+  "schema": "mgb.component.contract/1",
+  "component": "partitioned_capsule",
+  "agent": "T04_VPLAY_8C42",
+  "baseline": "SUN_CP008",
+  "baseline_sha256": "53b2a2bcf2f04f7c619dd792dd11b3065161e2deee043d186e69c6d5c2c25564",
+  "status": "tested_additive_adapter",
+  "interfaces": [
+    {
+      "call": "capsule_partition_t04.create(key: str, output: Path|str, *, target: int=5242880) -> dict",
+      "input": "approved immutable SUN package or exact approved revision; new output path",
+      "output": "stored outer ZIP with index.json and bounded native .asif parts; receipt with index_sha256",
+      "effects": "new file only; original DB unchanged; no overwrite"
+    },
+    {
+      "call": "capsule_partition_t04.index(bundle,pin) -> dict",
+      "input": "bundle path + independently trusted SHA256 index pin",
+      "output": "validated metadata, original member map, page paths/titles; no part payload loaded"
+    },
+    {
+      "call": "capsule_partition_t04.member(bundle,pin,path) -> bytes",
+      "input": "original path in pinned index",
+      "output": "exact original bytes after native selected replay + SHA256 verification"
+    },
+    {
+      "call": "capsule_partition_t04.page(bundle,pin,n:int) -> bytes",
+      "input": "zero-based original page index",
+      "output": "exact static HTML bytes; reads only outer index and one partition"
+    },
+    {
+      "call": "capsule_partition_player_t04.server(bundle,pin,port=8766) -> ThreadingHTTPServer",
+      "input": "explicit local bundle + independent pin",
+      "output": "loopback read-only optional HTML player with GET / and GET /page?n=N"
+    }
+  ],
+  "format": {
+    "outer": "sun.capsule.partition/1, ZIP_STORED",
+    "inner": "unmodified native donor B2-ASIF-SUITCASE/0.1 via convert; transport manifests and anchor are new wrapper metadata, not original content",
+    "limits": {
+      "target_raw_bytes": 5242880,
+      "native_raw_including_index": 6291456,
+      "member_bytes": 4194304,
+      "bundle_bytes": 134217728,
+      "index_bytes": 2097152,
+      "partition_envelope_bytes": 12582912
+    },
+    "integrity": "trusted outer index pin -> native partition SHA256 and native index pin -> original member SHA256. Pin is not signature/authority. All originals including manifest mapped under payload/. Creation verifies full native partitions. Selected read does not verify unrelated partitions."
+  },
+  "dependencies": [
+    "CP008 sun.py",
+    "capsule_studio.authorized_zip",
+    "capsule_bridge.replay",
+    "capsule_selected.cjs",
+    "donors/capsule_support/capsule_export.py",
+    "native capsule_native.cjs",
+    "Python stdlib",
+    "Node.js"
+  ],
+  "native_provenance": {
+    "archive": "https://drive.google.com/file/d/1UP-L62-nrRx1YXVDZeWAkkp6h4x9wNC8/view",
+    "html": "https://drive.google.com/file/d/1Us0vkroFU2azyjkBl2TyV-RifbXkZ7eW/view",
+    "html_sha256": "519d74a18dcc16900a513a6ca35ef014eee6f2557a00204fb7e07500697e4697"
+  },
+  "temporary": "Partition format and player are new optional SUN adapters; not original Capsule engine or native CP064 ASIF. No mock used in runtime."
+}

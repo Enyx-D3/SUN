@@ -1,0 +1,13 @@
+test_bad_source_hash_rejected (__main__.EvidencePackets.test_bad_source_hash_rejected) ... ok
+test_bad_span_rejected (__main__.EvidencePackets.test_bad_span_rejected) ... ok
+test_exact_unicode_long_line (__main__.EvidencePackets.test_exact_unicode_long_line) ... ok
+test_missing_field_and_partial (__main__.EvidencePackets.test_missing_field_and_partial) ... ok
+test_repeated_result_identity (__main__.EvidencePackets.test_repeated_result_identity) ... ok
+test_scope_and_revision (__main__.EvidencePackets.test_scope_and_revision) ... ok
+test_unapproved_and_invalid (__main__.EvidencePackets.test_unapproved_and_invalid) ... ok
+test_zip_parent (__main__.EvidencePackets.test_zip_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.287s
+
+OK

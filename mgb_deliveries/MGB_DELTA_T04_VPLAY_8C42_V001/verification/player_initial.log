@@ -1,0 +1,96 @@
+test_desktop_and_mobile (__main__.Player.test_desktop_and_mobile) ... 
+  test_desktop_and_mobile (__main__.Player.test_desktop_and_mobile) (width=1365) ... ERROR
+  test_desktop_and_mobile (__main__.Player.test_desktop_and_mobile) (width=390) ... ERROR
+test_http (__main__.Player.test_http) ... 127.0.0.1 - - [05/Dec/2026 20:46:50] "GET /page?n=1 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:46:50] "GET /page?n=-1 HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 20:46:50] "GET /page?n=9999 HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 20:46:50] "GET /page?n=0&n=1 HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 20:46:50] "GET /page?n=0&x=1 HTTP/1.1" 400 -
+ok
+
+======================================================================
+ERROR: test_desktop_and_mobile (__main__.Player.test_desktop_and_mobile) (width=1365)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sun4/baseline/SUN_CP008/capsule_partition_player_t04_checks.py", line 22, in test_desktop_and_mobile
+    page=browser.new_page(viewport={'width':width,'height':height});requests=[];page.on('request',lambda r:requests.append(r.url));page.goto(self.url);self.assertTrue(page.locator('#desk').is_hidden());self.assertTrue(page.locator('#frame').is_hidden());self.assertFalse(any('/page?' in r for r in requests));page.locator('#sun').click();page.locator('#q').fill('Chapter-1');self.assertEqual(page.locator('#sel option').count(),1);self.assertFalse(any('/page?' in r for r in requests));page.locator('#play').click();page.frame_locator('#frame').get_by_text('Exact text 1').wait_for();self.assertEqual(page.locator('#frame').get_attribute('sandbox'),'');self.assertEqual(sum('/page?' in r for r in requests),1);page.locator('#sun').click();page.locator('#next').click();page.frame_locator('#frame').get_by_text('Exact text 2').wait_for();self.assertEqual(sum('/page?' in r for r in requests),2);page.close()
+                                                                                                                                   ~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:44091/
+Call log:
+  - navigating to "http://127.0.0.1:44091/", waiting until "load"
+
+
+======================================================================
+ERROR: test_desktop_and_mobile (__main__.Player.test_desktop_and_mobile) (width=390)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sun4/baseline/SUN_CP008/capsule_partition_player_t04_checks.py", line 22, in test_desktop_and_mobile
+    page=browser.new_page(viewport={'width':width,'height':height});requests=[];page.on('request',lambda r:requests.append(r.url));page.goto(self.url);self.assertTrue(page.locator('#desk').is_hidden());self.assertTrue(page.locator('#frame').is_hidden());self.assertFalse(any('/page?' in r for r in requests));page.locator('#sun').click();page.locator('#q').fill('Chapter-1');self.assertEqual(page.locator('#sel option').count(),1);self.assertFalse(any('/page?' in r for r in requests));page.locator('#play').click();page.frame_locator('#frame').get_by_text('Exact text 1').wait_for();self.assertEqual(page.locator('#frame').get_attribute('sandbox'),'');self.assertEqual(sum('/page?' in r for r in requests),1);page.locator('#sun').click();page.locator('#next').click();page.frame_locator('#frame').get_by_text('Exact text 2').wait_for();self.assertEqual(sum('/page?' in r for r in requests),2);page.close()
+                                                                                                                                   ~~~~~~~~~^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:44091/
+Call log:
+  - navigating to "http://127.0.0.1:44091/", waiting until "load"
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.986s
+
+FAILED (errors=2)

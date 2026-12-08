@@ -1,0 +1,10 @@
+test_real_export_and_native_selected_replay (__main__.Capsule.test_real_export_and_native_selected_replay) ... ok
+test_reject_changed_stored_member (__main__.Capsule.test_reject_changed_stored_member) ... ok
+test_reject_import_even_with_copied_approval (__main__.Capsule.test_reject_import_even_with_copied_approval) ... ok
+test_reject_missing_approval_or_key (__main__.Capsule.test_reject_missing_approval_or_key) ... ok
+test_reject_revision_without_new_approval (__main__.Capsule.test_reject_revision_without_new_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.897s
+
+OK

@@ -1,0 +1,18 @@
+LARGE REAL MANUFACTURE {"build_seconds": 2.076, "bundle_bytes": 9708034, "index_sha256": "c9a147329a3d479c5aed8ae71b3b1ac72365c23d8ddfdd38e637d735becfae18", "members": 15, "package_key": "494219c79851162a9578526200e794e76e18f483ed74cc25673b88ae08fc65b1", "parts": 2, "raw_bytes": 7271156, "schema": "sun.capsule.partition/1"}
+test_01_native_limit (__main__.Partition.test_01_native_limit) ... ok
+test_02_exact_all_members (__main__.Partition.test_02_exact_all_members) ... ok
+test_03_selected_only (__main__.Partition.test_03_selected_only) ... SELECTED 802220 bytes; 0.344 seconds; ['index.json', 'parts/0001.asif']
+ok
+test_04_invalid_pin_and_page (__main__.Partition.test_04_invalid_pin_and_page) ... ok
+test_05_tamper (__main__.Partition.test_05_tamper) ... ok
+test_06_repeat_and_state (__main__.Partition.test_06_repeat_and_state) ... ok
+test_07_revision (__main__.Partition.test_07_revision) ... ok
+test_08_missing_dependency (__main__.Partition.test_08_missing_dependency) ... ok
+test_09_wrong_native_receipt (__main__.Partition.test_09_wrong_native_receipt) ... ok
+test_10_invalid_target (__main__.Partition.test_10_invalid_target) ... ok
+test_11_import_not_authorized (__main__.Partition.test_11_import_not_authorized) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 8.201s
+
+OK

@@ -1,0 +1,17 @@
+capsule_bridge_checks.py:0
+cp005_checks.py:0
+evidence_packet_checks.py:0
+mgb_l2_joint_7f31_checks.py:0
+mgb_l2_joint_7f31_e2e.py:0
+focused_checks.py:0
+joint-native:1
+cp008_checks.py:0
+mgb_maintenance_checks_t02.py:0
+cp009_integration_checks.py:0
+simulation:0
+capsule_partition_player_t04_checks.py:0
+cp006_checks.py:0
+red_team_checks.py:0
+visual_studio_checks.py:0
+maintenance_t05_checks.py:0
+capsule_partition_t04_checks.py:0

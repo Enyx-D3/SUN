@@ -1,0 +1,15 @@
+{
+  "schema": "sun.mgb3.integer_factory/1",
+  "status": "PASS_SCOPED_INTEGER_DAG",
+  "graph_sha256": "2ff92b8c3f36a39cc705cd6cb73f425fb08f5d0bec85250587a45ac9a9764c2b",
+  "fixture_sha256": "c1f2f83b43ee4274f61a9a00a85dac37a18f2ecd7d4f3771e0dd98e326781581",
+  "source_sha256": "754a9ba663b3600b9ebf5491b609f59ae75e05ba1be0761dba065641609b6d0b",
+  "output_sha256": "43ab5af337dcc2b122fac9febe64920f99daeabf721259de5593430a2414cadf",
+  "cases": 256,
+  "outputs": 8,
+  "original_nodes": 12,
+  "optimized_nodes": 11,
+  "source": "Codefactory CP004 native optimizer + emitter; native In-House Code Runner v0.4.0",
+  "scope": "Fixture-bound JS BigInt integer graph; no web app generation, browser execution, or untrusted-code sandbox claim",
+  "receipt_sha256": "d6896aa5dbc3ecae329179ea166c45c5eb20c4a9d18760a64a3bac76037240ff"
+}

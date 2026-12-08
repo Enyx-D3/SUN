@@ -1,0 +1,63 @@
+{
+  "schema": "mgb.residual/1",
+  "agent": "T05_LIVE_B913",
+  "baseline": "CP008",
+  "remaining": [
+    {
+      "id": "T05-R01",
+      "scope": "native Living Store",
+      "state": "open",
+      "evidence": "historical P1 checkpoint and archive metadata recovered; archive bytes not recovered; CP064 native store used instead",
+      "next": "materialize exact P1 archive and evaluate single-writer integration, not mandatory for current local CP064 socket"
+    },
+    {
+      "id": "T05-R02",
+      "scope": "native B2Build/Tick",
+      "state": "open",
+      "evidence": "CP007 Tick device connectivity patch recovered; not the owner-maintenance decision service",
+      "next": "bind authenticated owner identity, decision receipt, transport and idempotent outbox; preserve local socket"
+    },
+    {
+      "id": "T05-R03",
+      "scope": "A008/A101",
+      "state": "open",
+      "evidence": "A008 spec only; local trusted caller, deterministic gate shares renderer; not independent oracle",
+      "next": "A101 independent gate and authenticated authorization; remove legacy CP008 direct approval/patch bypass when integrating"
+    },
+    {
+      "id": "T05-R04",
+      "scope": "A220 source semantics",
+      "state": "open",
+      "evidence": "complete source inventory hashes and conservative direct graph hints; fresh approved manufacture, not arbitrary incremental regeneration",
+      "next": "semantic impact and oracle, source revocation policy, explicit continuity approvals"
+    },
+    {
+      "id": "T05-R05",
+      "scope": "durability",
+      "state": "open",
+      "evidence": "local CP064 historical read plus SQLite CAS and restart read tested; archive is staged separately; orphan content possible",
+      "next": "cross-process/host writer coordination, real crash/power-loss tests and retention policy; no distributed transaction claim"
+    },
+    {
+      "id": "T05-R06",
+      "scope": "recovery",
+      "state": "partial",
+      "evidence": "exact archived member recovery works even with corrupt local member; full database reconstruction not implemented; rollback needs healthy CP008 baseline and approvals",
+      "next": "rebuild complete state from authenticated archive/ledger and verify owner authority"
+    },
+    {
+      "id": "T05-R07",
+      "scope": "UI/production",
+      "state": "open",
+      "evidence": "callable local integration only; no Tick UI/Android/host or monitoring service",
+      "next": "master integrates typed socket with SUN control UI and B2Build; no external deployment"
+    },
+    {
+      "id": "T05-R08",
+      "scope": "archaeology",
+      "state": "open",
+      "evidence": "canonical D1, A008/A220, Living Store P1, Tick archive, B2Build S07, historical conversations and GitHub repository search consulted; no Double Delta established",
+      "next": "continue exact source recovery in Train 1 and codebase branches"
+    }
+  ]
+}

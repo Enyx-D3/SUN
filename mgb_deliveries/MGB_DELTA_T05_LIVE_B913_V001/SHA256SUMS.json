@@ -1,0 +1,11 @@
+{
+  "maintenance_t05.py": "def68aabe2677b71c3b1b73e4adb4f1f3b1d6fddb7089748fa642943b22e810f",
+  "maintenance_t05_checks.py": "f4f6dd8cfe73eead7cbadae1bbe68c12fd849825e93a147bef43509c63e83fae",
+  "MGB_CONTRACT_MAINTENANCE_T05_LIVE_B913.json": "17b354746b964eb7305c934ec3c0c80fc60f1083c27138aff29237588f395efd",
+  "MGB_RESIDUAL_T05_LIVE_B913.json": "6636a55682ae2953233d829f40ce5876cea66110a6475eb3788232e93bbbe50f",
+  "MGB_HANDOFF_T05_LIVE_B913.md": "8c50436d7a39d1a309d00484db5e0ab6c4ece021c304b1c49b3baef894cd837d",
+  "verification/initial-failure.txt": "d5c4124ba764b93a59e505626a51a6fb4549e1074f01f0ab63f62346ece0f061",
+  "verification/final-results.txt": "855845de7f0537ef6bc3c45283d225c6f80203f523ea3e3e5b5b5f08763c569a",
+  "verification/cp008-regression.txt": "ab22a209e873bc74005f06707705ed0d33fb62879023114e320ec83de0c89ebf",
+  "archaeology/Brain2_Tick_ASIF_CP007_B2D_CONNECTIVITY_PATCH.zip": "d4db0c73d9d69b914f56f872e8c39ab9afbc05b5279edc58889b8b7b1774acad"
+}

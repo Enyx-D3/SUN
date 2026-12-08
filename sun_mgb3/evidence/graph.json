@@ -1,0 +1,103 @@
+{
+  "schema": "brain2.graphos.ir.v1",
+  "nodes": [
+    {
+      "id": "a",
+      "op": "input",
+      "index": 0
+    },
+    {
+      "id": "b",
+      "op": "input",
+      "index": 1
+    },
+    {
+      "id": "z",
+      "op": "const",
+      "value": 0
+    },
+    {
+      "id": "op_add",
+      "op": "add",
+      "args": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "op_sub",
+      "op": "sub",
+      "args": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "op_mul",
+      "op": "mul",
+      "args": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "op_xor",
+      "op": "xor",
+      "args": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "op_min",
+      "op": "min",
+      "args": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "op_max",
+      "op": "max",
+      "args": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "op_lt",
+      "op": "lt",
+      "args": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "op_select",
+      "op": "select",
+      "args": [
+        "a",
+        "b",
+        "z"
+      ]
+    },
+    {
+      "id": "dead",
+      "op": "add",
+      "args": [
+        "a",
+        "z"
+      ]
+    }
+  ],
+  "outputs": [
+    "op_add",
+    "op_sub",
+    "op_mul",
+    "op_xor",
+    "op_min",
+    "op_max",
+    "op_lt",
+    "op_select"
+  ]
+}

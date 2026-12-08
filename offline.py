@@ -1,0 +1,19 @@
+"""Self-contained static package player: mounts exactly one sandboxed srcdoc."""
+import json,base64
+from html.parser import HTMLParser
+class VisibleText(HTMLParser):
+    def __init__(self):super().__init__(convert_charrefs=True);self.hidden=[];self.parts=[]
+    def handle_starttag(self,tag,attrs):
+        if tag in {'head','style','script','template','noscript'}:self.hidden.append(tag)
+    def handle_endtag(self,tag):
+        if self.hidden and tag==self.hidden[-1]:self.hidden.pop()
+    def handle_data(self,data):
+        if not self.hidden:self.parts.append(data)
+def record(p,read):
+    raw=read(p['path']);v=VisibleText();v.feed(raw.decode('utf8'));return {'title':p['title'],'bytes':base64.b64encode(raw).decode(),'text':' '.join(' '.join(v.parts).split())}
+
+
+def make(manifest,read):
+    pages=[record(p,read) for p in manifest['pages']]
+    payload=json.dumps(pages,ensure_ascii=True).replace('<','\\u003c')
+    return ('''<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; img-src data:; base-uri 'none'; form-action 'none'"><title>SUN / portable player</title><style>*{box-sizing:border-box}body{margin:0;font:15px system-ui;color:#202522;background:#fff}button,select,input{font:inherit;min-height:44px}#sun{position:fixed;top:16px;right:16px;width:52px;border:0;border-radius:50%;background:#fff;color:#926900;font-size:30px;box-shadow:0 0 25px #e5b65c66;z-index:5}#desk{padding:16px 80px 16px 16px;border-bottom:1px solid #ddd}#desk h1{font:32px Georgia;margin:0 0 12px}#desk div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}iframe{border:0;width:100%;height:calc(100dvh - 4px)}#desk:not([hidden])+iframe{height:70dvh}select{max-width:100%}button{cursor:pointer;background:#fff;border:1px solid #aaa;padding:6px 12px}#status{font-size:12px}</style><body><button id=sun aria-label="Open player controls" aria-expanded=false>☀</button><section id=desk hidden><h1>Play your experience.</h1><div><input id=q placeholder="Find title or content" aria-label="Find title or content"><select id=sel aria-label="Choose page"></select><button id=play>▶ Play</button><button id=prev disabled>Previous</button><button id=next disabled>Next</button><span id=status></span></div></section><iframe hidden id=frame sandbox title="Isolated static page" referrerpolicy=no-referrer></iframe><script>const pages='''+payload+''';let i=0,playing=false;const $=s=>document.getElementById(s);function list(){let sel=$('sel');sel.replaceChildren();pages.forEach((p,j)=>{if((p.title+' '+p.text).toLowerCase().includes($('q').value.toLowerCase())){let o=document.createElement('option');o.value=j;o.textContent=(j+1)+' · '+p.title;sel.append(o)}});if([...sel.options].some(o=>Number(o.value)===i))sel.value=i;else if(sel.options.length)sel.selectedIndex=0;$('play').disabled=!sel.options.length;$('status').textContent=sel.options.length+' matching / '+pages.length}function show(){playing=true;$('frame').hidden=false;let raw=Uint8Array.from(atob(pages[i].bytes),x=>x.charCodeAt(0));$('frame').srcdoc=new TextDecoder().decode(raw);$('status').textContent=(i+1)+' / '+pages.length;$('prev').disabled=i===0;$('next').disabled=i===pages.length-1;$('sel').value=i} $('sun').onclick=()=>{$('desk').hidden=!$('desk').hidden;$('sun').setAttribute('aria-expanded',!$('desk').hidden)};$('q').oninput=list;$('play').onclick=()=>{if($('sel').value!==''){i=Number($('sel').value);show();$('desk').hidden=true;$('sun').setAttribute('aria-expanded','false')}};$('sel').onchange=()=>{if($('sel').value!==''){i=Number($('sel').value);if(playing)show()}};$('prev').onclick=()=>{if(i>0){i--;show()}};$('next').onclick=()=>{if(i<pages.length-1){i++;show()}};list();</script></body></html>''').encode()

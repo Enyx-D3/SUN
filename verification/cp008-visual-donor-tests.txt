@@ -1,0 +1,26 @@
+test_forward_deterministic (test_integration.TestBridge.test_forward_deterministic) ... ok
+test_gaussian (test_integration.TestBridge.test_gaussian) ... ok
+test_invalid (test_integration.TestBridge.test_invalid) ... ok
+test_ledger_restart (test_integration.TestBridge.test_ledger_restart) ... ok
+test_mask_preservation (test_integration.TestBridge.test_mask_preservation) ... /mnt/data/cp008_work/visual/Brain2_Visual_CP002/engine/brain2_masked_enhance.py:30: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  old=list(src.getdata());new=list(result.getdata());ms=list(m.getdata())
+ok
+test_pixel_strict (test_integration.TestBridge.test_pixel_strict) ... ok
+test_browser_controls (test_integration.TestLiveServer.test_browser_controls)
+Static UI/interaction/viewport Chromium fixture; real HTTP browser navigation denied by host policy. ... skipped 'start loopback server and B2_INTEGRATION=1'
+test_capture_compare_timecard (test_integration.TestLiveServer.test_capture_compare_timecard) ... skipped 'start loopback server and B2_INTEGRATION=1'
+test_contrast_math (test_mrs_zero_llm.DeterministicMRSTest.test_contrast_math) ... ok
+test_contrast_repaired (test_mrs_zero_llm.DeterministicMRSTest.test_contrast_repaired) ... ok
+test_exact_goal (test_mrs_zero_llm.DeterministicMRSTest.test_exact_goal) ... ok
+test_known_typo (test_mrs_zero_llm.DeterministicMRSTest.test_known_typo) ... ok
+test_locked_incompatible_brakes (test_mrs_zero_llm.DeterministicMRSTest.test_locked_incompatible_brakes) ... ok
+test_normalization_conflict (test_mrs_zero_llm.DeterministicMRSTest.test_normalization_conflict) ... ok
+test_reject_partial_commit (test_mrs_zero_llm.DeterministicMRSTest.test_reject_partial_commit) ... ok
+test_replay_macro (test_mrs_zero_llm.DeterministicMRSTest.test_replay_macro) ... ok
+test_server_integration_and_revert (test_mrs_zero_llm.DeterministicMRSTest.test_server_integration_and_revert) ... ok
+test_unknown_goal_fails (test_mrs_zero_llm.DeterministicMRSTest.test_unknown_goal_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.087s
+
+OK (skipped=2)

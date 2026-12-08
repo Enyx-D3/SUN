@@ -1,0 +1,32 @@
+{
+  "status": "EXHAUSTIVE_FIXTURE_TEST_NOT_GENERAL_PROOF",
+  "exhaustivePairs": 1703546,
+  "healthy": {
+    "zeroResidual": 1703546,
+    "expected": 1703546,
+    "rate": 1
+  },
+  "injectedFaults": {
+    "offByOne": {
+      "injected": 1703546,
+      "detected": 1703546,
+      "rate": 1
+    },
+    "wrongRoute": {
+      "injected": 1703546,
+      "authoritativeGuardDetected": 1703546,
+      "rate": 1,
+      "numericalCoincidences": 26
+    },
+    "noncanonicalFieldEncoding": {
+      "injected": 1703546,
+      "detected": 1703546,
+      "rate": 1
+    }
+  },
+  "perf": {
+    "uncheckedJobsPerSecond": 68855111.63134964,
+    "checkedJobsPerSecond": 62695669.265297234,
+    "verificationFactor": 0.9105448786572293
+  }
+}

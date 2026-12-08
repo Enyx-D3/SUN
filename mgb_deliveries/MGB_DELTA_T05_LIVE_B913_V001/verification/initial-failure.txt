@@ -1,0 +1,189 @@
+test_approval_scope_and_replay (__main__.Tests.test_approval_scope_and_replay) ... ERROR
+test_concurrent (__main__.Tests.test_concurrent) ... ERROR
+test_gate_wrong_output (__main__.Tests.test_gate_wrong_output) ... ERROR
+test_invalid_inputs (__main__.Tests.test_invalid_inputs) ... ok
+test_missing_native_and_failed_commit (__main__.Tests.test_missing_native_and_failed_commit) ... ERROR
+test_native_archive_recovery_independent_of_sun_member (__main__.Tests.test_native_archive_recovery_independent_of_sun_member) ... ok
+test_native_exact_and_reopen (__main__.Tests.test_native_exact_and_reopen) ... ok
+test_reject_defer_and_exact_decision (__main__.Tests.test_reject_defer_and_exact_decision) ... ERROR
+test_rollback_lineage (__main__.Tests.test_rollback_lineage) ... ERROR
+test_source_change_and_boundaries (__main__.Tests.test_source_change_and_boundaries) ... ok
+test_stale_and_revoked (__main__.Tests.test_stale_and_revoked) ... ERROR
+test_tick_tampering (__main__.Tests.test_tick_tampering) ... ERROR
+test_transaction_rollback_on_conflicting_receipt (__main__.Tests.test_transaction_rollback_on_conflicting_receipt) ... ERROR
+
+======================================================================
+ERROR: test_approval_scope_and_replay (__main__.Tests.test_approval_scope_and_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 15, in test_approval_scope_and_replay
+    t=self.patch();self.assertEqual(self.m.head('one'),self.h);self.assertNotIn(t['candidate'],sun.Store('revision_approvals'));self.assertRaises(ValueError,capsule_studio.authorized_zip,t['candidate']);r=self.approve(t);self.assertEqual(self.approve(t),r);self.assertEqual(r['generation'],1);self.assertEqual(self.m.head('one')['package'],t['candidate']);self.assertIn(b'Updated text',self.m.recover_member('one',self.path));self.assertEqual(self.m.recover_member('one',self.path,0),sun.read_member(self.key,self.path));self.assertTrue(capsule_studio.authorized_zip(t['candidate']))
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 9, in patch
+    def patch(self,title='Revision',body='Updated text'):return self.m.propose_patch('one',0,title,body)
+                                                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 140, in propose_patch
+    gate=patch_gate(h['package'],candidate,n,title,body)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 66, in patch_gate
+    need(ci==expected_index and sun.GRAPHS[candidate]==g,'OUT_OF_SCOPE_OR_WRONG_OUTPUT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 20, in need
+    if not ok: raise Rejected(msg)
+               ^^^^^^^^^^^^^^^^^^^
+maintenance_t05.Rejected: OUT_OF_SCOPE_OR_WRONG_OUTPUT
+
+======================================================================
+ERROR: test_concurrent (__main__.Tests.test_concurrent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 21, in test_concurrent
+    a=self.patch('A');b=self.patch('B');results=[];bar=threading.Barrier(2)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 9, in patch
+    def patch(self,title='Revision',body='Updated text'):return self.m.propose_patch('one',0,title,body)
+                                                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 140, in propose_patch
+    gate=patch_gate(h['package'],candidate,n,title,body)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 66, in patch_gate
+    need(ci==expected_index and sun.GRAPHS[candidate]==g,'OUT_OF_SCOPE_OR_WRONG_OUTPUT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 20, in need
+    if not ok: raise Rejected(msg)
+               ^^^^^^^^^^^^^^^^^^^
+maintenance_t05.Rejected: OUT_OF_SCOPE_OR_WRONG_OUTPUT
+
+======================================================================
+ERROR: test_gate_wrong_output (__main__.Tests.test_gate_wrong_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 38, in test_gate_wrong_output
+    t=self.patch();self.assertRaises(Rejected,patch_gate,self.key,t['candidate'],0,'Revision','Wrong body');idx=sun.INDEXES[t['candidate']];sun.OBJECTS[idx[self.path]]=b'corrupt';self.assertRaises(ValueError,self.approve,t);self.assertEqual(self.m.head('one'),self.h)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 9, in patch
+    def patch(self,title='Revision',body='Updated text'):return self.m.propose_patch('one',0,title,body)
+                                                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 140, in propose_patch
+    gate=patch_gate(h['package'],candidate,n,title,body)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 66, in patch_gate
+    need(ci==expected_index and sun.GRAPHS[candidate]==g,'OUT_OF_SCOPE_OR_WRONG_OUTPUT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 20, in need
+    if not ok: raise Rejected(msg)
+               ^^^^^^^^^^^^^^^^^^^
+maintenance_t05.Rejected: OUT_OF_SCOPE_OR_WRONG_OUTPUT
+
+======================================================================
+ERROR: test_missing_native_and_failed_commit (__main__.Tests.test_missing_native_and_failed_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 44, in test_missing_native_and_failed_commit
+    t=self.patch()
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 9, in patch
+    def patch(self,title='Revision',body='Updated text'):return self.m.propose_patch('one',0,title,body)
+                                                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 140, in propose_patch
+    gate=patch_gate(h['package'],candidate,n,title,body)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 66, in patch_gate
+    need(ci==expected_index and sun.GRAPHS[candidate]==g,'OUT_OF_SCOPE_OR_WRONG_OUTPUT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 20, in need
+    if not ok: raise Rejected(msg)
+               ^^^^^^^^^^^^^^^^^^^
+maintenance_t05.Rejected: OUT_OF_SCOPE_OR_WRONG_OUTPUT
+
+======================================================================
+ERROR: test_reject_defer_and_exact_decision (__main__.Tests.test_reject_defer_and_exact_decision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 17, in test_reject_defer_and_exact_decision
+    t=self.patch();self.assertRaises(Rejected,self.m.decide,t['id'],self.key,'approve');self.assertFalse(self.m.decide(t['id'],t['candidate'],'defer')['committed']);self.assertFalse(self.m.decide(t['id'],t['candidate'],'reject')['committed']);self.assertRaises(Rejected,self.approve,t);self.assertEqual(self.m.head('one'),self.h)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 9, in patch
+    def patch(self,title='Revision',body='Updated text'):return self.m.propose_patch('one',0,title,body)
+                                                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 140, in propose_patch
+    gate=patch_gate(h['package'],candidate,n,title,body)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 66, in patch_gate
+    need(ci==expected_index and sun.GRAPHS[candidate]==g,'OUT_OF_SCOPE_OR_WRONG_OUTPUT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 20, in need
+    if not ok: raise Rejected(msg)
+               ^^^^^^^^^^^^^^^^^^^
+maintenance_t05.Rejected: OUT_OF_SCOPE_OR_WRONG_OUTPUT
+
+======================================================================
+ERROR: test_rollback_lineage (__main__.Tests.test_rollback_lineage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 31, in test_rollback_lineage
+    t=self.patch();self.approve(t);r=self.m.propose_rollback('one',0);self.assertEqual(self.m.head('one')['package'],t['candidate']);self.assertEqual(self.approve(r)['package'],self.key);self.assertEqual(self.m.head('one')['generation'],2);self.assertIn(b'Updated text',self.m.recover_member('one',self.path,1));self.assertRaises(Rejected,self.m.propose_rollback,'one',2)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 9, in patch
+    def patch(self,title='Revision',body='Updated text'):return self.m.propose_patch('one',0,title,body)
+                                                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 140, in propose_patch
+    gate=patch_gate(h['package'],candidate,n,title,body)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 66, in patch_gate
+    need(ci==expected_index and sun.GRAPHS[candidate]==g,'OUT_OF_SCOPE_OR_WRONG_OUTPUT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 20, in need
+    if not ok: raise Rejected(msg)
+               ^^^^^^^^^^^^^^^^^^^
+maintenance_t05.Rejected: OUT_OF_SCOPE_OR_WRONG_OUTPUT
+
+======================================================================
+ERROR: test_stale_and_revoked (__main__.Tests.test_stale_and_revoked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 19, in test_stale_and_revoked
+    a=self.patch('A');b=self.patch('B');self.approve(a);self.assertRaises(Rejected,self.approve,b);self.assertNotIn(b['candidate'],sun.Store('revision_approvals'));c=self.patch('C');self.m.revoke_pending('one',0);self.assertRaises(Rejected,self.approve,c);self.assertRaises(Rejected,self.m.revoke_pending,'one',0)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 9, in patch
+    def patch(self,title='Revision',body='Updated text'):return self.m.propose_patch('one',0,title,body)
+                                                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 140, in propose_patch
+    gate=patch_gate(h['package'],candidate,n,title,body)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 66, in patch_gate
+    need(ci==expected_index and sun.GRAPHS[candidate]==g,'OUT_OF_SCOPE_OR_WRONG_OUTPUT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 20, in need
+    if not ok: raise Rejected(msg)
+               ^^^^^^^^^^^^^^^^^^^
+maintenance_t05.Rejected: OUT_OF_SCOPE_OR_WRONG_OUTPUT
+
+======================================================================
+ERROR: test_tick_tampering (__main__.Tests.test_tick_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 40, in test_tick_tampering
+    t=self.patch();with_body=dict(t);with_body.pop('id');with_body['candidate']=self.key
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 9, in patch
+    def patch(self,title='Revision',body='Updated text'):return self.m.propose_patch('one',0,title,body)
+                                                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 140, in propose_patch
+    gate=patch_gate(h['package'],candidate,n,title,body)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 66, in patch_gate
+    need(ci==expected_index and sun.GRAPHS[candidate]==g,'OUT_OF_SCOPE_OR_WRONG_OUTPUT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 20, in need
+    if not ok: raise Rejected(msg)
+               ^^^^^^^^^^^^^^^^^^^
+maintenance_t05.Rejected: OUT_OF_SCOPE_OR_WRONG_OUTPUT
+
+======================================================================
+ERROR: test_transaction_rollback_on_conflicting_receipt (__main__.Tests.test_transaction_rollback_on_conflicting_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 51, in test_transaction_rollback_on_conflicting_receipt
+    t=self.patch();sun.Store('revision_approvals')[t['candidate']]={'bad':1};self.assertRaises(Rejected,self.approve,t);self.assertEqual(self.m.head('one'),self.h)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05_checks.py", line 9, in patch
+    def patch(self,title='Revision',body='Updated text'):return self.m.propose_patch('one',0,title,body)
+                                                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 140, in propose_patch
+    gate=patch_gate(h['package'],candidate,n,title,body)
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 66, in patch_gate
+    need(ci==expected_index and sun.GRAPHS[candidate]==g,'OUT_OF_SCOPE_OR_WRONG_OUTPUT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sun05/SUN_CP008/maintenance_t05.py", line 20, in need
+    if not ok: raise Rejected(msg)
+               ^^^^^^^^^^^^^^^^^^^
+maintenance_t05.Rejected: OUT_OF_SCOPE_OR_WRONG_OUTPUT
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.810s
+
+FAILED (errors=9)

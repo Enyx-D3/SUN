@@ -1,0 +1,48 @@
+test_http (cp008_checks.Studio.test_http) ... 127.0.0.1 - - [05/Dec/2026 20:47:33] "POST /revision-approve HTTP/1.1" 403 -
+127.0.0.1 - - [05/Dec/2026 20:47:33] "POST /revision-approve HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:47:33] "POST /capsule-create HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:47:33] "GET /capsule-page?id=a95a363caea683a9e939d4312494e1498f4b368df4b16df96679de50ce0e85ed&n=0 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:47:33] "GET /capsule-download?id=a95a363caea683a9e939d4312494e1498f4b368df4b16df96679de50ce0e85ed HTTP/1.1" 200 -
+ok
+test_import_rejected (cp008_checks.Studio.test_import_rejected) ... ok
+test_original_native_play (cp008_checks.Studio.test_original_native_play) ... ok
+test_revision_authority (cp008_checks.Studio.test_revision_authority) ... ok
+test_tamper (cp008_checks.Studio.test_tamper) ... ok
+test_invalid_goal (visual_studio_checks.Visual.test_invalid_goal) ... ok
+test_native_scene (visual_studio_checks.Visual.test_native_scene) ... ok
+test_real_page_capture (visual_studio_checks.Visual.test_real_page_capture) ... ok
+test_changed_pixels_parent_preserved (cp006_checks.Bridge.test_changed_pixels_parent_preserved) ... ok
+test_dimension_mismatch (cp006_checks.Bridge.test_dimension_mismatch) ... ok
+test_equal_exact_native_replay (cp006_checks.Bridge.test_equal_exact_native_replay) ... ok
+test_imported_package_rejected (cp006_checks.Bridge.test_imported_package_rejected) ... ok
+test_invalid_page_and_png (cp006_checks.Bridge.test_invalid_page_and_png) ... ok
+test_stale_revision_rejected (cp006_checks.Bridge.test_stale_revision_rejected) ... ok
+test_real_export_and_native_selected_replay (capsule_bridge_checks.Capsule.test_real_export_and_native_selected_replay) ... ok
+test_reject_changed_stored_member (capsule_bridge_checks.Capsule.test_reject_changed_stored_member) ... ok
+test_reject_import_even_with_copied_approval (capsule_bridge_checks.Capsule.test_reject_import_even_with_copied_approval) ... ok
+test_reject_missing_approval_or_key (capsule_bridge_checks.Capsule.test_reject_missing_approval_or_key) ... ok
+test_reject_revision_without_new_approval (capsule_bridge_checks.Capsule.test_reject_revision_without_new_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 8.135s
+
+OK
+PASS Native planner produced actual bind/render/assemble receipts
+PASS Source Markdown has structured heading and escaped literal code
+PASS Fifth calibration axis affects actual table layout
+PASS Native exact evidence coordinates match original bytes
+PASS Search never crosses approved source scope
+PASS Same source path in different approvals remains distinct
+PASS ZIP member retrieval preserves parent SHA and member path
+PASS Original approved source remains searchable after page replacement
+PASS Duplicate source attachment does not generate duplicate pages
+PASS Portable player starts without mounted content and has full content search
+10/10 new focused checks passed
+PASS source-backed manufacture
+PASS original GraphOS snapshot
+PASS native GraphOS delta and impact
+PASS old revision retained
+PASS portable export
+PASS approval enforced
+PASS actual CP064 ASIF ingest b2/source/8719a44ef84c0d6e3c6500ab315251c4f9d2bc0c2e59e64861c26a111dc062bd
+PASS 1000-page package: one content object changed

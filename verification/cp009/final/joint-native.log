@@ -1,0 +1,53 @@
+test_build_dry_run (test_factory.AndroidTests.test_build_dry_run) ... ok
+test_device_qa_dry_run (test_factory.AndroidTests.test_device_qa_dry_run) ... ok
+test_device_qa_invalid_package (test_factory.AndroidTests.test_device_qa_invalid_package) ... ok
+test_runner_executes_no_shell (test_factory.AndroidTests.test_runner_executes_no_shell) ... FAIL
+test_runner_records_missing_binary (test_factory.AndroidTests.test_runner_records_missing_binary) ... ok
+test_calibrate_proposal_no_mutation (test_factory.JointTests.test_calibrate_proposal_no_mutation) ... ok
+test_calibration_authorization (test_factory.JointTests.test_calibration_authorization) ... ok
+test_contract_error (test_factory.JointTests.test_contract_error) ... ok
+test_cycle (test_factory.JointTests.test_cycle) ... ok
+test_dial_bounds (test_factory.JointTests.test_dial_bounds) ... ok
+test_duplicate_rejected (test_factory.JointTests.test_duplicate_rejected) ... ok
+test_invalid_joint_id (test_factory.JointTests.test_invalid_joint_id) ... ok
+test_missing_dependency (test_factory.JointTests.test_missing_dependency) ... ok
+test_missing_keys_residual (test_factory.JointTests.test_missing_keys_residual) ... ok
+test_mock_dependency (test_factory.JointTests.test_mock_dependency) ... ok
+test_numeric_residual (test_factory.JointTests.test_numeric_residual) ... ok
+test_receipt_evidence_type (test_factory.JointTests.test_receipt_evidence_type) ... ok
+test_shadow_failure_class (test_factory.JointTests.test_shadow_failure_class) ... ok
+test_shadow_is_independent (test_factory.JointTests.test_shadow_is_independent) ... ok
+test_structural_residual (test_factory.JointTests.test_structural_residual) ... ok
+test_topology (test_factory.JointTests.test_topology) ... ok
+test_burst_dedup (test_factory.KnowledgeTests.test_burst_dedup) ... ok
+test_burst_limits (test_factory.KnowledgeTests.test_burst_limits) ... ok
+test_burst_wave_size (test_factory.KnowledgeTests.test_burst_wave_size) ... ok
+test_html_extraction (test_factory.KnowledgeTests.test_html_extraction) ... ok
+test_investigation_pass_count (test_factory.KnowledgeTests.test_investigation_pass_count) ... ok
+test_memory_deterministic_id (test_factory.KnowledgeTests.test_memory_deterministic_id) ... ok
+test_memory_persists (test_factory.KnowledgeTests.test_memory_persists) ... ok
+test_memory_source_coordinates (test_factory.KnowledgeTests.test_memory_source_coordinates) ... ok
+test_sha (test_factory.KnowledgeTests.test_sha) ... ok
+test_web_fetch_defaults_closed (test_factory.KnowledgeTests.test_web_fetch_defaults_closed) ... ok
+test_zip_read_only_and_unsafe_mark (test_factory.KnowledgeTests.test_zip_read_only_and_unsafe_mark) ... ok
+test_default_library_namespaced (test_factory.UITests.test_default_library_namespaced) ... ok
+test_ui_brightness (test_factory.UITests.test_ui_brightness) ... ok
+test_ui_escape (test_factory.UITests.test_ui_escape) ... ok
+test_ui_reject_invalid_color (test_factory.UITests.test_ui_reject_invalid_color) ... ok
+
+======================================================================
+FAIL: test_runner_executes_no_shell (test_factory.AndroidTests.test_runner_executes_no_shell)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.r9SNfdaCta/donors/shadow_joint_cp001/tests/test_factory.py", line 218, in test_runner_executes_no_shell
+    self.assertEqual(result["status"], "EXECUTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ERROR' != 'EXECUTED'
+- ERROR
++ EXECUTED
+
+
+----------------------------------------------------------------------
+Ran 36 tests in 2.067s
+
+FAILED (failures=1)

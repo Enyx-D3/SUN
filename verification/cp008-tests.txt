@@ -1,0 +1,15 @@
+test_http (__main__.Studio.test_http) ... 127.0.0.1 - - [05/Dec/2026 20:33:40] "POST /revision-approve HTTP/1.1" 403 -
+127.0.0.1 - - [05/Dec/2026 20:33:40] "POST /revision-approve HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:33:40] "POST /capsule-create HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:33:40] "GET /capsule-page?id=d27edef35ffe6ca00cd121109917c2ae191c6c51e22a5b5abc2de39c427c215b&n=0 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:33:40] "GET /capsule-download?id=d27edef35ffe6ca00cd121109917c2ae191c6c51e22a5b5abc2de39c427c215b HTTP/1.1" 200 -
+ok
+test_import_rejected (__main__.Studio.test_import_rejected) ... ok
+test_original_native_play (__main__.Studio.test_original_native_play) ... ok
+test_revision_authority (__main__.Studio.test_revision_authority) ... ok
+test_tamper (__main__.Studio.test_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.007s
+
+OK

@@ -1,0 +1,1007 @@
+{
+  "generated_utc": "2026-10-23T04:29:24.044969+00:00",
+  "projects": [
+    {
+      "benchmark_receipts": 1,
+      "difficulty_done": 0,
+      "difficulty_remaining_known": 0,
+      "eta_minutes": null,
+      "eta_range_minutes": null,
+      "eta_sample_count": 0,
+      "files": 1,
+      "inferred_gaps": [],
+      "known_scope_percent": null,
+      "observed_minutes": 0,
+      "project": "ASIF_CP064",
+      "scope_warning": "Known-scope completion only; inferred gaps are not proven missing or done.",
+      "source_bytes_stored": 965,
+      "verified_benchmarks": 1
+    },
+    {
+      "benchmark_receipts": 0,
+      "difficulty_done": 0,
+      "difficulty_remaining_known": 0,
+      "eta_minutes": null,
+      "eta_range_minutes": null,
+      "eta_sample_count": 0,
+      "files": 84,
+      "inferred_gaps": [
+        {
+          "hint": "5:'Canonical block + zlib/raw + FTS + tensor views; full multi-projection planner pending',",
+          "line": 11,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "14:'Already held CAS blocks skipped; general residual network pending',",
+          "line": 16,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "16:'Dense typed row-major point reads; sparse/tile/stride pending',",
+          "line": 18,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "20:'Simple high entropy fallback raw; model weights startup replay pending',",
+          "line": 19,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "21:'SQLite FULL WAL backed publish; group-commit and power-loss integration pending',",
+          "line": 20,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "32:'Snapshot-bound exact range evidence boxes verified locally; fully joined hybrid results pending',",
+          "line": 24,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "33:'Concurrent heads represented in CP052/CP057, full ContextDB temporal resolution pending',",
+          "line": 25,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "35:'Persistent dependency graph detects affected descendants; dynamic compute repair pending',",
+          "line": 26,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "36:'Derived version binding supported; reuse of real computed transformations pending',",
+          "line": 27,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "37:'Versioned FTS/facets and bounded reads; predictive prefetch pending',",
+          "line": 28,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "38:'Host-neutral ASIF object endpoints added to CP052 peer/gateway design; site deployment pending',",
+          "line": 29,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "41:'Two-writer, shared-parent exact merge supports disjoint edits; complex graph/deletes pending',",
+          "line": 31,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "42:'CP052 replica/shard query roles tested on loopback; real scheduling pending',",
+          "line": 32,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "44:'Existing CP052 store-forward journal; physical offline/mobile behavior pending',",
+          "line": 33,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "54:'Basic token scopes and HTTP limits; complete tenant isolation/load testing pending',",
+          "line": 37,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "55:'Process exit before/after SQLite commit tested; directory fsync/power loss and backup drills pending',",
+          "line": 38,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "56:'Verified range databox sources and version SHA; full tamper-evident author chain pending',",
+          "line": 39,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "62:'Python + basic HTTP reader support; mobile/other languages pending',",
+          "line": 40,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "73:'Portable checkpoint and hash manifest created; remote canonical rolling registry pending',",
+          "line": 43,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "74:'Status labels in this ledger distinguish local partial and blocked requirements',",
+          "line": 44,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "blocked={39:'Six distinct physical five-core Linux hosts required',45:'No authorized real website deployment modified',50:'Physical backup restore/disaster dril",
+          "line": 46,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "num=int(r['id'].split('G')[1]);r['cp058_status']= 'PARTIAL_LOCAL' if num in partial else ('EXTERNAL_GATE' if num in blocked else 'OPEN_RESEARCH')",
+          "line": 49,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "r['cp058_evidence_or_gap']=partial.get(num,blocked.get(num,'Not advanced by CP053–CP058 local implementation. Preserve original status and prior historical work",
+          "line": 50,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "'inherited_original_15_gates':{'pass':11,'blocked':4,'source':'CP052 ancestor archive; not promoted by local tests'},",
+          "line": 65,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- Original CP038–CP052 release had **11 PASS / 4 BLOCKED**: durable full `.ASIF`/TensorDB, physical six-node fleet, Android, independent market/security/enduran",
+          "line": 77,
+          "path": "build_release.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G021,TensorDB,Durable WAL+group commit+atomic-root integration,P0,BLOCKED_CP049,\"Crash boundary matrix, recovery equals acknowledged state\",CP052+TENSOR-CP00",
+          "line": 22,
+          "path": "GOALS_76_ORIGINAL.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G024,VectorDB,Same-host FAISS/HNSW/ScaNN/DiskANN controls,P0,BLOCKED_CP052,Frozen same embeddings/recall/hardware+RAM+build+update costs,CP052,blocked,Train ",
+          "line": 25,
+          "path": "GOALS_76_ORIGINAL.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G039,Federation,30-core physical deployment 6×5,P0,BLOCKED_CP050,\"Six isolated real hosts, bounded sustained QPS and failure tests\",CP052,blocked,Train 1 (cr",
+          "line": 40,
+          "path": "GOALS_76_ORIGINAL.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G064,Applications,Android client paired with real ASIF servers,P0,BLOCKED_CP051,\"Install APK, recover offline, sync, search, conflict and file-open receipts\"",
+          "line": 65,
+          "path": "GOALS_76_ORIGINAL.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G072,Quality,Independent end-to-end same-fixture verifier,P0,BLOCKED_CP052,Cold-start build plus cross-host security/failure/adversarial/fair benchmark repla",
+          "line": 73,
+          "path": "GOALS_76_ORIGINAL.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "\"blocked\": 4,",
+          "line": 21,
+          "path": "results/CP058_VERIFICATION.json",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "# Incomplete, blocked and negative evidence",
+          "line": 1,
+          "path": "NEGATIVE_AND_OPEN_EVIDENCE.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- CP052 original 15-gate suite: 11 PASS, 4 BLOCKED. These four were not reopened as completed by the 41 local tests.",
+          "line": 3,
+          "path": "NEGATIVE_AND_OPEN_EVIDENCE.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G005,Object format,\"Multi-representation views: canonical, compressed, search, tensor\",P0,OPEN,One root produces verified views without redundant full copies",
+          "line": 6,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G014,Compression,Receiver-aware dedup and global residual network,P1,OPEN,Multiple peers with different bases exchange only missing verified pieces,ASIF-VISI",
+          "line": 15,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G016,TensorDB,Native typed dense/sparse tensor contract,P0,OPEN,Shapes/dtypes/strides/CSR and exact point/slice tests,VTDB,open,Train 1 (cross-train as noted",
+          "line": 17,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G020,TensorDB,Compression/high-entropy bypass and model-weight layouts,P1,OPEN,\"Startup, scan, sparse access, memory, copy metrics with raw/mmap controls\",VT",
+          "line": 21,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G021,TensorDB,Durable WAL+group commit+atomic-root integration,P0,BLOCKED_CP049,\"Crash boundary matrix, recovery equals acknowledged state\",CP052+TENSOR-CP00",
+          "line": 22,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G024,VectorDB,Same-host FAISS/HNSW/ScaNN/DiskANN controls,P0,BLOCKED_CP052,Frozen same embeddings/recall/hardware+RAM+build+update costs,CP052,blocked,Train ",
+          "line": 25,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G032,VectorDB,Searches returning Verified Databoxes,P0,OPEN,\"Return source IDs, byte coords, root, transformation chain, contradiction info\",ASIF-VISION,open",
+          "line": 33,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G033,Context,ContextDB current/historical/conflicting truth states,P0,OPEN,Entity-version contradiction and supersession queries with ground truth,CONTEXTDB,",
+          "line": 34,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G035,Context,Global Delta dependency-cone invalidation,P0,HISTORICAL,Real cross-object edits invalidate exactly dependent computed views,ASIF-VISION,open,Tra",
+          "line": 36,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G036,Context,Compute-once verified derived object reuse,P1,OPEN,Derived result reused only for matching dependencies/policies/versions,ASIF-VISION,open,Train",
+          "line": 37,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G037,Context,Metadata-first selective search and prefetch,P1,OPEN,Maximize verified answers per byte scored/read before full vector decode,ASIF-VISION+CP052,",
+          "line": 38,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G038,Federation,Host-neutral gateway to local/remote authority,P0,PARTIAL,Same site URL succeeds after origin host migration and outage,CP052,open,Train 1 (c",
+          "line": 39,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G039,Federation,30-core physical deployment 6×5,P0,BLOCKED_CP050,\"Six isolated real hosts, bounded sustained QPS and failure tests\",CP052,blocked,Train 1 (cr",
+          "line": 40,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G041,Federation,Conflict resolution beyond manual choose-a-head,P1,OPEN,\"Per-type merge, causality, delete/update races, deterministic resolution tests\",CP05",
+          "line": 42,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G042,Federation,Adaptive placement/replica/shard orchestration,P1,OPEN,Replica placement changes under load/cost/failure without data loss,ASIF-VISION,open,T",
+          "line": 43,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G044,Federation,Local-first and store-forward when internet unavailable,P0,OPEN,Disconnected LAN completes useful search/write and later syncs,ASIF-VISION,op",
+          "line": 45,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G054,Security,Quotas/abuse prevention and multitenant isolation,P0,OPEN,Hostile clients bounded in CPU/RAM/bytes/queue; authorized latency held,CP052,open,Tr",
+          "line": 55,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G055,Security,Recovery proof after crashes/power cuts,P0,OPEN,\"File, DB/WAL, directory fsync and consistency replay cross-host\",CP052,open,Train 1 (cross-tra",
+          "line": 56,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G056,Security,Tamper-evident provenance and audit,P1,OPEN,\"For every served result, verifier can follow source/version/author and policy\",ASIF-VISION,open,Tr",
+          "line": 57,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G062,OS/runtime,Native reader/converter/web streaming parity,P0,OPEN,Exact cross-platform open/read/seek/verify/browser APIs,ASIF-V1+ASIF-TRUTH,open,Train 1 ",
+          "line": 63,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G064,Applications,Android client paired with real ASIF servers,P0,BLOCKED_CP051,\"Install APK, recover offline, sync, search, conflict and file-open receipts\"",
+          "line": 65,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G072,Quality,Independent end-to-end same-fixture verifier,P0,BLOCKED_CP052,Cold-start build plus cross-host security/failure/adversarial/fair benchmark repla",
+          "line": 73,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G073,Quality,Rolling versions / evidence provenance archive,P0,OPEN,\"Latest champion per subsystem, source/sha/test/negative results one ZIP each\",FINAL,open",
+          "line": 74,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G074,Quality,Formal user-visible capability & graceful fallback registry,P1,OPEN,User sees local/remote/cache/offline/missing and qualified exactness,ASIF-TR",
+          "line": 75,
+          "path": "GOALS_76_CURRENT.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "if max_new_blocks is not None and type(max_new_blocks)==int and max_new_blocks>=0:todo=missing[:max_new_blocks]",
+          "line": 45,
+          "path": "asifdb/idm_resume.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "else:todo=missing",
+          "line": 46,
+          "path": "asifdb/idm_resume.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "for idx,data,name in pool.map(get,todo):",
+          "line": 59,
+          "path": "asifdb/idm_resume.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- CP052's original broader 15-gate suite remains **11 PASS / 4 BLOCKED**, not reclassified by these local tests.",
+          "line": 10,
+          "path": "CP064_FINAL_REPORT.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- Original CP038–CP052 release had **11 PASS / 4 BLOCKED**: durable full `.ASIF`/TensorDB, physical six-node fleet, Android, independent market/security/enduran",
+          "line": 8,
+          "path": "CP058_FINAL_REPORT.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G001,Object format,Canonical .ASIF V1↔database object contract,P0,OPEN,\"Roundtrip mixed object with stable ids, types, versions, permissions, and exact hashe",
+          "line": 2,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G005,Object format,\"Multi-representation views: canonical, compressed, search, tensor\",P0,OPEN,One root produces verified views without redundant full copies",
+          "line": 6,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G014,Compression,Receiver-aware dedup and global residual network,P1,OPEN,Multiple peers with different bases exchange only missing verified pieces,ASIF-VISI",
+          "line": 15,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G016,TensorDB,Native typed dense/sparse tensor contract,P0,OPEN,Shapes/dtypes/strides/CSR and exact point/slice tests,VTDB,open,Train 1 (cross-train as noted",
+          "line": 17,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G020,TensorDB,Compression/high-entropy bypass and model-weight layouts,P1,OPEN,\"Startup, scan, sparse access, memory, copy metrics with raw/mmap controls\",VT",
+          "line": 21,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G021,TensorDB,Durable WAL+group commit+atomic-root integration,P0,BLOCKED_CP049,\"Crash boundary matrix, recovery equals acknowledged state\",CP052+TENSOR-CP00",
+          "line": 22,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G024,VectorDB,Same-host FAISS/HNSW/ScaNN/DiskANN controls,P0,BLOCKED_CP052,Frozen same embeddings/recall/hardware+RAM+build+update costs,CP052,blocked,Train ",
+          "line": 25,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G033,Context,ContextDB current/historical/conflicting truth states,P0,OPEN,Entity-version contradiction and supersession queries with ground truth,CONTEXTDB,",
+          "line": 34,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G035,Context,Global Delta dependency-cone invalidation,P0,HISTORICAL,Real cross-object edits invalidate exactly dependent computed views,ASIF-VISION,open,Tra",
+          "line": 36,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G036,Context,Compute-once verified derived object reuse,P1,OPEN,Derived result reused only for matching dependencies/policies/versions,ASIF-VISION,open,Train",
+          "line": 37,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G037,Context,Metadata-first selective search and prefetch,P1,OPEN,Maximize verified answers per byte scored/read before full vector decode,ASIF-VISION+CP052,",
+          "line": 38,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G038,Federation,Host-neutral gateway to local/remote authority,P0,PARTIAL,Same site URL succeeds after origin host migration and outage,CP052,open,Train 1 (c",
+          "line": 39,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G039,Federation,30-core physical deployment 6×5,P0,BLOCKED_CP050,\"Six isolated real hosts, bounded sustained QPS and failure tests\",CP052,blocked,Train 1 (cr",
+          "line": 40,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G041,Federation,Conflict resolution beyond manual choose-a-head,P1,OPEN,\"Per-type merge, causality, delete/update races, deterministic resolution tests\",CP05",
+          "line": 42,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G042,Federation,Adaptive placement/replica/shard orchestration,P1,OPEN,Replica placement changes under load/cost/failure without data loss,ASIF-VISION,open,T",
+          "line": 43,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G044,Federation,Local-first and store-forward when internet unavailable,P0,OPEN,Disconnected LAN completes useful search/write and later syncs,ASIF-VISION,op",
+          "line": 45,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G054,Security,Quotas/abuse prevention and multitenant isolation,P0,OPEN,Hostile clients bounded in CPU/RAM/bytes/queue; authorized latency held,CP052,open,Tr",
+          "line": 55,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G055,Security,Recovery proof after crashes/power cuts,P0,OPEN,\"File, DB/WAL, directory fsync and consistency replay cross-host\",CP052,open,Train 1 (cross-tra",
+          "line": 56,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G056,Security,Tamper-evident provenance and audit,P1,OPEN,\"For every served result, verifier can follow source/version/author and policy\",ASIF-VISION,open,Tr",
+          "line": 57,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G064,Applications,Android client paired with real ASIF servers,P0,BLOCKED_CP051,\"Install APK, recover offline, sync, search, conflict and file-open receipts\"",
+          "line": 65,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G072,Quality,Independent end-to-end same-fixture verifier,P0,BLOCKED_CP052,Cold-start build plus cross-host security/failure/adversarial/fair benchmark repla",
+          "line": 73,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G073,Quality,Rolling versions / evidence provenance archive,P0,OPEN,\"Latest champion per subsystem, source/sha/test/negative results one ZIP each\",FINAL,open",
+          "line": 74,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "T1-G074,Quality,Formal user-visible capability & graceful fallback registry,P1,OPEN,User sees local/remote/cache/offline/missing and qualified exactness,ASIF-TR",
+          "line": 75,
+          "path": "GOALS_76_CP064.csv",
+          "state": "inferred_not_verified"
+        }
+      ],
+      "known_scope_percent": null,
+      "observed_minutes": 0,
+      "project": "B2_ASIF_TRAIN1_CP064",
+      "scope_warning": "Known-scope completion only; inferred gaps are not proven missing or done.",
+      "source_bytes_stored": 4800799,
+      "verified_benchmarks": 0
+    },
+    {
+      "benchmark_receipts": 0,
+      "difficulty_done": 0,
+      "difficulty_remaining_known": 0,
+      "eta_minutes": null,
+      "eta_range_minutes": null,
+      "eta_sample_count": 0,
+      "files": 6,
+      "inferred_gaps": [
+        {
+          "hint": "GAP = re.compile(r'\\b(?:TODO|FIXME|TBD|PENDING|BLOCKED)\\b|\\[ \\]', re.I)",
+          "line": 26,
+          "path": "runtime.py",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "if status not in ('planned','in_progress','blocked','claimed_done','verified_done'): raise ValueError('unknown task status')",
+          "line": 137,
+          "path": "runtime.py",
+          "state": "inferred_not_verified"
+        }
+      ],
+      "known_scope_percent": null,
+      "observed_minutes": 0,
+      "project": "B2_LIVELAB_ENGINE",
+      "scope_warning": "Known-scope completion only; inferred gaps are not proven missing or done.",
+      "source_bytes_stored": 67126,
+      "verified_benchmarks": 0
+    },
+    {
+      "benchmark_receipts": 0,
+      "difficulty_done": 0,
+      "difficulty_remaining_known": 0,
+      "eta_minutes": null,
+      "eta_range_minutes": null,
+      "eta_sample_count": 0,
+      "files": 4,
+      "inferred_gaps": [
+        {
+          "hint": "self.lab.ingest(self.source('work.md', b'# Project\\n- [ ] TODO: finish scheduler\\n'), 'MassText')",
+          "line": 56,
+          "path": "test_b2lab.py",
+          "state": "inferred_not_verified"
+        }
+      ],
+      "known_scope_percent": null,
+      "observed_minutes": 0,
+      "project": "B2_LIVELAB_TESTS",
+      "scope_warning": "Known-scope completion only; inferred gaps are not proven missing or done.",
+      "source_bytes_stored": 26907,
+      "verified_benchmarks": 0
+    },
+    {
+      "benchmark_receipts": 0,
+      "difficulty_done": 0,
+      "difficulty_remaining_known": 0,
+      "eta_minutes": null,
+      "eta_range_minutes": null,
+      "eta_sample_count": 0,
+      "files": 21,
+      "inferred_gaps": [
+        {
+          "hint": "need(){ command -v \"$1\" >/dev/null 2>&1 || { echo \"BLOCKED missing:$1\" | tee -a \"$LOG\"; exit 20; }; }",
+          "line": 27,
+          "path": "rootfs/opt/b2/b2_gemma26b_historic_node.sh",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "echo \"BLOCKED missing llama-cli ($LLAMA_CLI)\" | tee -a \"$LOG\"; exit 21",
+          "line": 30,
+          "path": "rootfs/opt/b2/b2_gemma26b_historic_node.sh",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "[ -e /dev/fuse ] || { echo \"BLOCKED no /dev/fuse\" | tee -a \"$LOG\"; exit 22; }",
+          "line": 71,
+          "path": "rootfs/opt/b2/b2_gemma26b_historic_node.sh",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "[ -r \"$MODEL_PATH\" ] || { echo \"BLOCKED mounted model not readable\" | tee -a \"$LOG\"; exit 23; }",
+          "line": 80,
+          "path": "rootfs/opt/b2/b2_gemma26b_historic_node.sh",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "[ \"$FREE\" -ge \"$NEED\" ] || { echo \"BLOCKED disk_free=$FREE need=$NEED\" | tee -a \"$LOG\"; exit 25; }",
+          "line": 91,
+          "path": "rootfs/opt/b2/b2_gemma26b_historic_node.sh",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "echo \"BLOCKED bad B2_MODE=$MODE\" | tee -a \"$LOG\"; exit 28",
+          "line": 111,
+          "path": "rootfs/opt/b2/b2_gemma26b_historic_node.sh",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "command -v rclone >/dev/null || { echo 'BLOCKED: rclone missing'; exit 20; }",
+          "line": 9,
+          "path": "rootfs/opt/b2/b2_gemma26b_tinylinux_probe.sh",
+          "state": "inferred_not_verified"
+        }
+      ],
+      "known_scope_percent": null,
+      "observed_minutes": 0,
+      "project": "B2_TINYLINUX_BASE",
+      "scope_warning": "Known-scope completion only; inferred gaps are not proven missing or done.",
+      "source_bytes_stored": 3141591,
+      "verified_benchmarks": 0
+    },
+    {
+      "benchmark_receipts": 2,
+      "difficulty_done": 0,
+      "difficulty_remaining_known": 0,
+      "eta_minutes": null,
+      "eta_range_minutes": null,
+      "eta_sample_count": 0,
+      "files": 2,
+      "inferred_gaps": [
+        {
+          "hint": "VWU: 0 — pending independent verification",
+          "line": 52,
+          "path": "P12_B_MT_V4_IMPLEMENTATION_LINEAGE_RECOVERY_v1.txt",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "MEMORY_DELTA_VERIFIED: PENDING independent verification.",
+          "line": 59,
+          "path": "P12_B_MT_V4_IMPLEMENTATION_LINEAGE_RECOVERY_v1.txt",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- pending;",
+          "line": 1381,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Create corpus / matter.",
+          "line": 3642,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Add authorized source.",
+          "line": 3643,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Enumerate objects.",
+          "line": 3644,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Assign stable IDs.",
+          "line": 3645,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Hash source objects.",
+          "line": 3646,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Parse supported formats.",
+          "line": 3647,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Report unsupported / failed objects.",
+          "line": 3648,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Preserve source coordinates.",
+          "line": 3649,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Track source.",
+          "line": 3653,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Track ingest batch.",
+          "line": 3654,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Track pipeline version.",
+          "line": 3655,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Track transformation history.",
+          "line": 3656,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Verify source opening from output.",
+          "line": 3657,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Exact duplicate grouping.",
+          "line": 3661,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Canonical copy selection.",
+          "line": 3662,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Preserve all occurrences.",
+          "line": 3663,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Basic family relation support.",
+          "line": 3664,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Review Queue exists.",
+          "line": 3668,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Approve / reject / rework.",
+          "line": 3669,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Audit reviewer action.",
+          "line": 3670,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Clean corpus export.",
+          "line": 3674,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Evidence / provenance export.",
+          "line": 3675,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Manifest.",
+          "line": 3676,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Structured machine-readable export.",
+          "line": 3677,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Throughput benchmark.",
+          "line": 3681,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Exact duplicate benchmark.",
+          "line": 3682,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Source-coordinate benchmark.",
+          "line": 3683,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Export-integrity test.",
+          "line": 3684,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Near-duplicate benchmark.",
+          "line": 3690,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Version-family benchmark.",
+          "line": 3691,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Chronology benchmark.",
+          "line": 3692,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Citation-linking benchmark.",
+          "line": 3693,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Contradiction benchmark.",
+          "line": 3694,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Missing-information benchmark.",
+          "line": 3695,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Enterprise permissions.",
+          "line": 3696,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Audit log.",
+          "line": 3697,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Chain of custody.",
+          "line": 3698,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] PII / privilege / redaction controls where sold.",
+          "line": 3699,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Live sync / delta processing.",
+          "line": 3700,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] `.ASIF` export.",
+          "line": 3701,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] RapidRetrieve handoff.",
+          "line": 3702,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Document Intelligence handoff.",
+          "line": 3703,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Pattern Lab handoff.",
+          "line": 3704,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Supportability / failure diagnostics.",
+          "line": 3705,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Backup / restore plan.",
+          "line": 3706,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Security review.",
+          "line": 3707,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] Customer benchmark packet.",
+          "line": 3708,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        },
+        {
+          "hint": "- [ ] No unverified performance claims.",
+          "line": 3709,
+          "path": "MassText_Digestor_by_Brain2_COMPLETE_CANONICAL_DOSSIER.md",
+          "state": "inferred_not_verified"
+        }
+      ],
+      "known_scope_percent": null,
+      "observed_minutes": 0,
+      "project": "MassText_Digestor",
+      "scope_warning": "Known-scope completion only; inferred gaps are not proven missing or done.",
+      "source_bytes_stored": 99002,
+      "verified_benchmarks": 2
+    },
+    {
+      "benchmark_receipts": 1,
+      "difficulty_done": 0,
+      "difficulty_remaining_known": 0,
+      "eta_minutes": null,
+      "eta_range_minutes": null,
+      "eta_sample_count": 0,
+      "files": 1,
+      "inferred_gaps": [],
+      "known_scope_percent": null,
+      "observed_minutes": 0,
+      "project": "TinyLinux_Bundle",
+      "scope_warning": "Known-scope completion only; inferred gaps are not proven missing or done.",
+      "source_bytes_stored": 1544656,
+      "verified_benchmarks": 1
+    }
+  ],
+  "storage": "real ASIF CP064 blobs",
+  "virtual_space": {
+    "epoch": 115,
+    "logical_address_range_bytes": 1500000000000000,
+    "mapped_recipe_bytes": 8139521,
+    "materialized_bytes_in_this_call": 0,
+    "note": "Logical range and known recipes are not physical capacity or universal compression",
+    "regions": 115
+  }
+}

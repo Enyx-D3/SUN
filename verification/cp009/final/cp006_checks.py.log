@@ -1,0 +1,11 @@
+test_changed_pixels_parent_preserved (__main__.Bridge.test_changed_pixels_parent_preserved) ... ok
+test_dimension_mismatch (__main__.Bridge.test_dimension_mismatch) ... ok
+test_equal_exact_native_replay (__main__.Bridge.test_equal_exact_native_replay) ... ok
+test_imported_package_rejected (__main__.Bridge.test_imported_package_rejected) ... ok
+test_invalid_page_and_png (__main__.Bridge.test_invalid_page_and_png) ... ok
+test_stale_revision_rejected (__main__.Bridge.test_stale_revision_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.753s
+
+OK

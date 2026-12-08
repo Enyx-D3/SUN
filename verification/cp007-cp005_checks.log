@@ -1,0 +1,11 @@
+PASS Native planner produced actual bind/render/assemble receipts
+PASS Source Markdown has structured heading and escaped literal code
+PASS Fifth calibration axis affects actual table layout
+PASS Native exact evidence coordinates match original bytes
+PASS Search never crosses approved source scope
+PASS Same source path in different approvals remains distinct
+PASS ZIP member retrieval preserves parent SHA and member path
+PASS Original approved source remains searchable after page replacement
+PASS Duplicate source attachment does not generate duplicate pages
+PASS Portable player starts without mounted content and has full content search
+10/10 new focused checks passed

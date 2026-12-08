@@ -1,0 +1,11 @@
+--- a/sun.py
++++ b/sun.py
+@@ -137,7 +137,7 @@
+     pre=graph_plan(b,pages,public_plan(endpoint))
+     order=backward_order(pre)
+     if sorted(order)!=list(range(len(pages))):raise ValueError('Unreachable page in local scaffold')
+-    from workforce import run as workforce_run
++    from sun_mgb3.manufacturing import run as workforce_run
+     members,workforce=workforce_run(endpoint,order)
+     members['workforce.json']=json.dumps(workforce).encode()
+     g=graph_bind(pre,pages,members)

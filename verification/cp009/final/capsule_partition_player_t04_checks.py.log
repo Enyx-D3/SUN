@@ -1,0 +1,12 @@
+test_http (__main__.Player.test_http) ... 127.0.0.1 - - [05/Dec/2026 20:56:59] "GET /page?n=1 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:56:59] "GET /page?n=-1 HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 20:56:59] "GET /page?n=9999 HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 20:56:59] "GET /page?n=0&n=1 HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 20:56:59] "GET /page?n=0&x=1 HTTP/1.1" 400 -
+ok
+test_offline_desktop_and_mobile_controls (__main__.Player.test_offline_desktop_and_mobile_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 5.694s
+
+OK

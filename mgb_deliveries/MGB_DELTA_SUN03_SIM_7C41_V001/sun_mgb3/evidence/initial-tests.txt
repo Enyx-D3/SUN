@@ -1,0 +1,49 @@
+...................F............                                         [100%]
+=================================== FAILURES ===================================
+_______________________ test_factory_all_ops_and_repeat ________________________
+
+    def test_factory_all_ops_and_repeat():
+        g,c=graph_cases();a=f.manufacture(g,c);b=f.manufacture(g,c)
+        assert a['receipt']==b['receipt'] and a['source']==b['source']
+        assert a['receipt']['cases']==256 and a['receipt']['outputs']==8
+        assert a['receipt']['optimized_nodes']<a['receipt']['original_nodes']
+        assert a['runner_receipt']['receipt']['sandbox']['network_backend']=='LINUX_USER+NET_NAMESPACE'
+>       assert f.independent(g,[65520,1])==[0,65519,65520,65506,1,65520,0,1]
+E       assert [0, 65519, 65...1, 65520, ...] == [0, 65519, 65...1, 65520, ...]
+E         
+E         At index 3 diff: 0 != 65506
+E         
+E         Full diff:
+E           [
+E               0,
+E               65519,
+E               65520,
+E         -     65506,
+E         ?     --- -
+E         +     0,
+E               1,
+E               65520,
+E               0,
+E               1,
+E           ]
+
+sun_mgb3/test_manufacturing.py:98: AssertionError
+=========================== short test summary info ============================
+FAILED sun_mgb3/test_manufacturing.py::test_factory_all_ops_and_repeat - assert [0, 65519, 65...1, 65520, ...] == [0, 65519, 65...1, 65520, ...]
+  
+  At index 3 diff: 0 != 65506
+  
+  Full diff:
+    [
+        0,
+        65519,
+        65520,
+  -     65506,
+  ?     --- -
+  +     0,
+        1,
+        65520,
+        0,
+        1,
+    ]
+1 failed, 31 passed in 0.57s

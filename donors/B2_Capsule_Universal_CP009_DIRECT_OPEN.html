@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7fbff">
+<title>B2 Capsule · Universal Chassis · CP003 Completion Candidate</title>
+<style>
+:root{--bg:#f7fbff;--panel:#fff;--ink:#14273b;--muted:#6e8292;--line:#dcebf0;--accent:#00a9bc;--light:#e6fcff;--green:#3d9272;--shadow:0 13px 35px #1539580b;--radius:19px;--font:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:var(--font)/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:1460px;margin:auto;padding:23px}.top{display:flex;align-items:center;gap:15px;margin-bottom:21px}.glyph{width:46px;height:46px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(140deg,#c6ffff,#dcf4ff);font-size:24px;color:#0c8993}.eyebrow{color:var(--accent);font-size:11px;font-weight:850;letter-spacing:1.75px}.top h1{margin:0;font-size:23px;letter-spacing:-.85px}.top p{margin:0;color:var(--muted);font-size:12px}.status{margin-left:auto;border:1px solid #bdebdc;background:#e9fff4;border-radius:30px;color:#267153;padding:5px 11px;font-size:11px;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:17px}.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.metric{padding:16px 17px;min-height:112px}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:27px;letter-spacing:-1.1px;display:block;margin:4px 0}.metric .foot{font-size:11px;color:var(--muted)}.meter{height:5px;background:#e9f2f4;border-radius:10px;overflow:hidden;margin-top:9px}.meter span{display:block;height:100%;background:linear-gradient(90deg,#55dfe5,#69b9ff);min-width:2px}
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr) 300px;gap:14px;align-items:start}.panel{overflow:hidden}.panel-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head strong{font-size:14px}.mini{color:var(--muted);font-size:11px}.panel-body{padding:15px}.nav .panel-body{padding:10px}.tree{max-height:500px;overflow:auto}.tree button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-size:13px}.tree button:hover,.tree button.active{background:var(--light);color:#007b8d}.tree button .indent{display:inline-block;width:11px}.tree .count{float:right;font-size:10px;color:var(--muted)}.main{display:grid;gap:14px}.main .panel-body{padding:17px}.right{display:grid;gap:14px}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tab{border:0;background:transparent;padding:8px 11px;border-radius:10px;font-size:12px;font-weight:750;color:var(--muted)}.tab.active{color:#008699;background:#e7fbff}.hidden{display:none!important}
+h2{font-size:17px;letter-spacing:-.4px;margin:0 0 8px}h3{font-size:13px;margin:0 0 10px}p{margin:5px 0 13px}.muted{color:var(--muted)}.hint{font-size:11px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.form{display:grid;gap:11px}.field label{display:block;font-size:11px;font-weight:800;color:#48677b;margin-bottom:5px}.field input,.field select,.field textarea{background:var(--panel);color:var(--ink);border:1px solid #cddfe5;border-radius:10px;padding:10px 11px;width:100%;min-width:0;outline-color:var(--accent)}.field input[type=range]{padding:5px 0;accent-color:var(--accent)}.field textarea{height:85px;resize:vertical}.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;font-size:12px;font-weight:800;color:var(--ink)}.btn:hover{border-color:#80cad5}.primary{background:#00a8bb;color:white;border-color:#00a8bb}.secondary{background:#e7fbff;color:#087c8b;border-color:#ccf2f6}.warn{color:#a34b3e}.buttons{display:flex;flex-wrap:wrap;gap:8px}.file-table{width:100%;border-collapse:collapse;font-size:12px}.file-table th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.6px;text-transform:uppercase}.file-table th,.file-table td{padding:10px 7px;border-bottom:1px solid var(--line)}.file-table td button{background:transparent;border:0;color:#07889a;text-align:left;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file-table td:last-child{text-align:right}.mono,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}.console{background:#122637;color:#b1f1f1;border-radius:12px;padding:13px;min-height:145px;max-height:210px;overflow:auto;white-space:pre-wrap;word-break:break-word}.chip{display:inline-block;background:#f0f6f8;border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:4px 8px;font-size:10px}.pair{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;font-size:12px}.pair:last-child{border:0}.pair .score{color:#0698ac;font-weight:850;font-variant-numeric:tabular-nums}.footer{margin:17px 4px 8px;color:var(--muted);font-size:11px;line-height:1.6}.warnbox{background:#fff7ed;border:1px solid #f3dcc3;padding:10px;border-radius:11px;font-size:11px;color:#8f5d2b}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#48c999;margin-right:5px}.result{border-radius:12px;background:#edf9f9;border:1px solid #cee9e9;padding:11px;font-size:12px;margin-top:8px}.tiny{font-size:10px}.switch{display:flex;gap:7px;align-items:center;font-size:12px}.switch input{accent-color:#03aabb}hr{border:0;border-top:1px solid var(--line);margin:15px 0}.empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}
+body[data-theme=terminal]{--bg:#0c151b;--panel:#122129;--ink:#d4f7e8;--muted:#8dad9f;--line:#28413d;--accent:#63e6bc;--light:#203e3b;--green:#7ddeae;--shadow:none}body[data-theme=terminal] .field input,body[data-theme=terminal] .field select,body[data-theme=terminal] .field textarea{border-color:#3a5756}body[data-theme=terminal] .chip{background:#183039}body[data-theme=terminal] .secondary{background:#193a3d;color:#b6f4e2;border-color:#285452}body[data-theme=terminal] .result{background:#163533;border-color:#306052}body[data-theme=terminal] .metric .meter{background:#213534}
+body[data-theme=headless]{--bg:#e9eef5;--panel:#fff;--ink:#0a2433;--muted:#4d6175;--line:#aebccc;--accent:#0b5f9b;--light:#dbebfb;--shadow:none;--radius:5px}body[data-theme=headless] .glyph{border-radius:4px}body[data-theme=headless] .metric strong{font-weight:900}body[data-theme=headless] .panel{border-width:2px}
+@media(max-width:1100px){.layout{grid-template-columns:210px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.app{padding:13px}.top h1{font-size:19px}.status{font-size:9px;padding:5px 7px}.metrics{gap:8px}.metric{min-height:95px;padding:11px}.metric strong{font-size:23px}.layout{display:block}.layout>.panel,.layout>.main,.layout>.right{margin-bottom:12px}.nav .tree{max-height:145px}.right{display:block}.right>.panel{margin-bottom:12px}.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr 1fr}.file-table td:nth-child(3),.file-table th:nth-child(3){display:none}}
+</style>
+</head>
+<body data-theme="light">
+<div class="app">
+<header class="top"><div class="glyph">∞</div><div><div class="eyebrow">BRAIN2 LABS · EXPERIMENT CP003</div><h1>ASIF Magnetic Renderer</h1><p>1,500 TB sparse namespace · actual host backing optional · HTML micro-laboratory</p></div><div class="status"><span class="dot"></span>CP003 CANDIDATE</div></header>
+<section class="metrics">
+<div class="metric"><small>Logical address space</small><strong>1,500 <span style="font-size:16px">TB</span></strong><div class="foot">1.5 PB · virtual, never preallocated</div></div>
+<div class="metric"><small>Logical files reserved</small><strong id="m-logical">0 B</strong><div class="foot" id="m-files">0 files · 0 folders</div><div class="meter"><span id="m-volume" style="width:0%"></span></div></div>
+<div class="metric"><small>Actual raw payload</small><strong id="m-physical">0 B</strong><div class="foot" id="m-budget">6 MiB budget</div><div class="meter"><span id="m-raw" style="width:0%"></span></div></div>
+<div class="metric"><small>Manifest / descriptors</small><strong id="m-manifest">0 B</strong><div class="foot">Uncompressed JSON estimate · not physical RAM</div></div>
+</section>
+<div class="layout">
+<aside class="panel nav"><div class="panel-head"><strong>Virtual filesystem</strong><span class="mini">ASIF://</span></div><div class="panel-body"><div class="tree" id="tree"></div><hr><button class="btn secondary" id="export" style="width:100%">↓ Export .asif</button><p class="hint">This is an experimental ASIF-SUITCASE container; it is not ASIF V1/ASIFDB/2 compatible.</p><input id="import" type="file" accept=".asif,.json" hidden><button class="btn" id="import-btn" style="width:100%">↑ Import .asif</button></div></aside>
+<main class="main">
+<section class="panel"><div class="panel-head"><div class="tabs"><button class="tab active" data-tab="explorer">Explorer</button><button class="tab" data-tab="io">Range I/O</button><button class="tab" data-tab="connected">Connected storage</button><button class="tab" data-tab="stress">Stress lab</button><button class="tab" data-tab="settings">Settings</button></div></div>
+<div id="tab-explorer" class="panel-body"><h2 id="folder-title">/</h2><p class="hint">Folders, files, sparse extents and mathematically generated regions are represented separately.</p><div style="overflow:auto"><table class="file-table"><thead><tr><th>Name</th><th>Type</th><th>Logical</th><th>Extents</th></tr></thead><tbody id="folder-list"></tbody></table></div><hr><h3>Create directory or file</h3><div class="form"><div class="grid2"><div class="field"><label>Path (absolute)</label><input id="new-path" value="/experiments/test-01.bin" spellcheck="false"></div><div class="field"><label>Kind</label><select id="new-kind"><option value="file">File</option><option value="dir">Directory</option></select></div></div><div class="grid3"><div class="field"><label>Logical size</label><input type="number" id="new-size" min="0" max="1500" value="128"></div><div class="field"><label>Units</label><select id="new-unit"><option value="MB">MB</option><option value="GB">GB</option><option value="TB">TB</option><option value="B">Bytes</option></select></div><div class="field"><label>Affinity tags</label><input id="new-tags" value="research,R1" placeholder="r1,heartbeat"></div></div><button class="btn primary" id="create">+ Create</button></div><div id="create-info"></div></div>
+<div id="tab-io" class="panel-body hidden"><h2>Sparse range I/O</h2><p class="hint">A missing region must report MISSING. A mathematical generator is explicitly marked GENERATED, not backed by physical bytes.</p><div class="form"><div class="field"><label>File path</label><input id="io-path" value="/experiments/test-01.bin" spellcheck="false"></div><div class="grid3"><div class="field"><label>Offset in bytes</label><input id="io-offset" value="0" inputmode="numeric"></div><div class="field"><label>Length in bytes</label><input id="io-length" value="64" inputmode="numeric"></div><div class="field"><label>Extent mode</label><select id="io-mode"><option value="counter">Counter generator</option><option value="repeat">Repeat generator</option><option value="zero">Explicit zero</option><option value="prng">PRNG generator</option><option value="raw">Raw stored UTF-8</option></select></div></div><div class="grid2"><div class="field"><label>Seed</label><input id="io-seed" type="number" value="42"></div><div class="field"><label>Repeat / raw text</label><input id="io-data" value="BRAIN2" spellcheck="false"></div></div><div class="buttons"><button class="btn primary" id="write">Write / map extent</button><button class="btn secondary" id="read">Read & verify range</button><button class="btn" id="unmap">Unmap file extents</button></div></div><pre id="read-out" class="console">Select a file and map a tiny extent. You can address bytes near the 1,500 TB ceiling without allocating that space.</pre></div>
+<div id="tab-connected" class="panel-body hidden"><h2>Physical backing · CP003</h2><p class="hint">This panel talks to the optional localhost Python sparse-byte server. The Explorer and Range I/O tabs remain an independent browser-only laboratory. They are not synchronized or silently labeled as disk writes.</p><div class="result" id="conn-status">Checking for an opt-in backing server…</div><div class="grid3" style="margin:14px 0"><div class="metric"><small>Actual page files</small><strong id="conn-pages">—</strong></div><div class="metric"><small>Physical backing</small><strong id="conn-physical">—</strong></div><div class="metric"><small>Known bytes</small><strong id="conn-known">—</strong></div></div><div class="form"><div class="grid2"><div class="field"><label>Absolute decimal offset (0 to 1.5 PB - 1)</label><input id="conn-offset" value="1499999999999968" inputmode="numeric" spellcheck="false"></div><div class="field"><label>Read length (1–65536)</label><input id="conn-length" type="number" min="1" max="65536" value="8"></div></div><div class="field"><label>UTF-8 bytes to persist (single 4 KiB page)</label><textarea id="conn-data" spellcheck="false">BRAIN2!</textarea></div><div class="grid2"><div class="field"><label>Physical quota</label><select id="conn-budget"><option value="1">1 MiB</option><option value="6" selected>6 MiB</option><option value="16">16 MiB</option></select></div><div class="field"><label>Integrity</label><input value="Exact byte parity + FNV32 (not cryptographic)" disabled></div></div><div class="buttons"><button class="btn secondary" id="conn-refresh">↻ Check server</button><button class="btn primary" id="conn-write">Write physical bytes</button><button class="btn secondary" id="conn-read">Read physical bytes</button><button class="btn" id="conn-set-budget">Set quota</button></div><p class="warnbox">The 1,500 TB figure is virtual address space, never real storage capacity. Unknown bytes return NEEDS_BASE, including neighboring unwritten bytes. Cross-page writes are rejected until a journal exists. This is a localhost experimental backend, not production .ASIF compatibility or an Android filesystem.</p></div><pre class="console" id="conn-output">No physical operation yet.</pre></div>
+<div id="tab-stress" class="panel-body hidden"><h2>Stress laboratory</h2><p class="hint">Runs against an isolated fixture. Real elapsed time, exact byte checks, boundary tests and magnetic prediction metrics. No synthetic throughput claims.</p><div class="grid3"><div class="field"><label>Operations</label><select id="s-ops"><option>100</option><option selected>1000</option><option>5000</option><option>10000</option></select></div><div class="field"><label>Files</label><select id="s-files"><option>10</option><option selected>60</option><option>200</option><option>1000</option></select></div><div class="field"><label>Read bytes / op</label><select id="s-read"><option>16</option><option selected>64</option><option>512</option><option>4096</option></select></div><div class="field"><label>Workload</label><select id="s-workload"><option value="mixed">Mixed read/write</option><option value="locality">High locality</option><option value="random">Random</option><option value="adversarial">Adversarial hops</option></select></div><div class="field"><label>Seed (replay)</label><input type="number" id="s-seed" value="1729"></div><div class="field"><label>Magnetic learning</label><select id="s-magnet"><option value="on">On + baseline</option><option value="off">Off (baseline only)</option></select></div></div><div class="buttons" style="margin-top:14px"><button id="run" class="btn primary">▶ Run verified stress</button><button id="cancel" class="btn">Stop</button><button id="report" class="btn">↓ Report JSON</button></div><div id="stress-status" class="result">READY — no experiment has been executed.</div><pre id="stress-log" class="console" style="margin-top:12px">The 1,500 TB ceiling is tested independently of generated fixture size.</pre></div>
+<div id="tab-settings" class="panel-body hidden"><h2>Renderer settings</h2><p class="hint">Headless-console styling is designed for a phone viewing a remotely served page from your old laptop. Serving and remote access are separate setup steps.</p><div class="form"><div class="grid2"><div class="field"><label>Appearance</label><select id="theme"><option value="light">Luminous white</option><option value="terminal">Midnight terminal</option><option value="headless">Headless console</option></select></div><div class="field"><label>Font scale</label><select id="font"><option value="12">Compact</option><option value="14" selected>Standard</option><option value="17">Large / remote</option><option value="20">Extra large</option></select></div></div><div class="grid2"><div class="field"><label>Raw payload cap</label><select id="budget"><option value="1">1 MiB</option><option value="6" selected>6 MiB</option><option value="16">16 MiB</option></select></div><div class="field"><label>Magnetic calibration rate</label><input id="learn" type="range" min="0" max="100" value="30"><span id="learn-label" class="hint">0.30</span></div></div><label class="switch"><input type="checkbox" id="autocal" checked> Self-calibrate magnetic weights after observed file transitions</label><label class="switch"><input type="checkbox" id="autosave" checked> Attempt local browser persistence (IndexedDB)</label><p class="warnbox">6/16 MiB limits **raw payload in this lab**, not browser or Android WebView process RAM. The HTML and manifest are small; a real WebView process generally requires substantially more memory. Export .asif for an independent checkpoint.</p><button class="btn secondary" id="reset-mag">Reset magnetic calibration only</button></div></div>
+</section>
+<section class="panel"><div class="panel-head"><strong>Evidence console</strong><span class="mini" id="save-status">session</span></div><div class="panel-body"><pre id="log" class="console">Booting ASIF-SUITCASE/0.1…</pre></div></section>
+</main>
+<aside class="right">
+<section class="panel"><div class="panel-head"><strong>Magnetic affinity <span style="color:#00aabb">◉</span></strong><span class="mini">Adaptive metadata routing</span></div><div class="panel-body"><p class="hint">The router suggests the next file using graph transitions, tags, directory and generator similarity. It never changes data integrity or silently prefetches bytes.</p><div class="pair"><span>Prediction accuracy</span><b id="mag-hit">—</b></div><div class="pair"><span>Naive baseline</span><b id="mag-base">—</b></div><div class="pair"><span>Transition observations</span><b id="mag-obs">0</b></div><h3 style="margin-top:15px">Attracted neighbors</h3><div id="magnets" class="hint">Open two files to begin measuring affinity.</div><hr><h3>Current weights</h3><div id="weights"></div></div></section>
+<section class="panel"><div class="panel-head"><strong>Integrity contract</strong></div><div class="panel-body"><div class="pair"><span><span class="dot"></span>Exact-range checking</span><span class="chip">ON</span></div><div class="pair"><span>Unknown holes</span><span class="chip">MISSING</span></div><div class="pair"><span>Derived pattern</span><span class="chip">GENERATED</span></div><div class="pair"><span>Raw corruption</span><span class="chip">FNV32</span></div><p class="hint">FNV32 detects accidental changes but is not cryptographic authentication. Production ASIF requires stronger hashes, permissions, transaction recovery and compatibility gates.</p></div></section>
+</aside></div>
+<footer class="footer">B2 ASIF Magnetic Renderer CP003 · Experimental binary envelope <span class="mono">B2-ASIF-SUITCASE/0.1</span> · The optional MicroFS host server persists sparse 4 KiB pages, separate from browser descriptors. Virtual 1,500 TB does not create physical storage. Not an Android APK or a production ASIF filesystem. Do not store irreplaceable information.</footer>
+</div>
+<script>
+(()=>{'use strict';
+const CAP=1500000000000000,MiB=1048576,ENC=new TextEncoder(),DEC=new TextDecoder(),MAGIC='B2-ASIF-SUITCASE/0.1\n';
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>{if(!Number.isFinite(n))return '?';let v=Math.abs(n),i=0;while(v>=1000&&i<5){v/=1000;i++}return (n<0?'-':'')+v.toLocaleString('en-US',{maximumFractionDigits:i?2:0})+' '+['B','KB','MB','GB','TB','PB'][i]};
+const defaults=()=>{const d={'/':{type:'dir',tags:[]}};for(const s of ['original','content','indexes','deltas','databox','cache','experiments','graphs','logs','models','snapshots'])d['/'+s]={type:'dir',tags:[]};return {format:'B2-ASIF-SUITCASE/0.1',capacity:CAP,mount:{id:'ASIF_1500TB',path:'/',logicalBytes:CAP,kind:'sparse-virtual-descriptor',attached:true,physicallyAllocatedBytes:0},nodes:d,mag:{weights:[.35,.28,.22,.15],hits:0,baseline:0,obs:0,transitions:{},last:null},settings:{theme:'light',font:14,budget:6,learn:.3,autocal:true,autosave:true}}};
+let state=defaults(),current='/',selected=null,lastReport=null,stopping=false,running=false,saveTimer=null;
+const parent=p=>p==='/'?'/':p.slice(0,p.lastIndexOf('/'))||'/',base=p=>p==='/'?'/':p.split('/').pop(),logEntries=[];
+function pathOf(s){if(typeof s!=='string'||!s.startsWith('/'))throw Error('Absolute path required');const parts=s.split('/').filter(Boolean);if(parts.some(x=>x==='.'||x==='..'||x.length>120||/[\u0000-\u001f]/.test(x)))throw Error('Unsafe path component');return '/'+parts.join('/')}
+function file(p,db=state){p=pathOf(p);const n=db.nodes[p];if(!n||n.type!=='file')throw Error('No file: '+p);return n}
+function logical(db=state){return Object.values(db.nodes).filter(x=>x.type==='file').reduce((s,x)=>s+x.size,0)}
+function rawBytes(db=state){let s=0;for(const n of Object.values(db.nodes))if(n.type==='file')for(const e of n.extents)if(e.mode==='raw')s+=e.rawBytes;return s}
+function manifestBytes(db=state){return ENC.encode(JSON.stringify(db)).length}
+function getByte(e,at){const k=at-e.offset;switch(e.mode){case 'zero':return 0;case 'counter':return (at+e.seed)%256;case 'repeat':{const b=ENC.encode(e.text||'0');return b[k%b.length]}case 'prng':{let v=(Math.imul((at%4294967291)>>>0,1664525)+(e.seed>>>0)+1013904223)>>>0;v^=v>>>13;return(v>>>16)&255}case 'raw':return rawDecode(e.data)[k];default:throw Error('Unsupported extent mode')}}
+function rawEncode(bytes){let s='';for(let i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s)}
+function rawDecode(s){const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function fnv(a){let h=2166136261;for(const b of a)h=Math.imul(h^b,16777619)>>>0;return h.toString(16).padStart(8,'0')}
+function create(p,type,size=0,tags=[],db=state){p=pathOf(p);if(p==='/'||db.nodes[p])throw Error('Path already exists');if(!db.nodes[parent(p)]||db.nodes[parent(p)].type!=='dir')throw Error('Parent folder missing');if(type==='file'){if(!Number.isSafeInteger(size)||size<0||logical(db)+size>CAP)throw Error('Logical volume capacity exceeded');db.nodes[p]={type,size,tags,extents:[]}}else db.nodes[p]={type:'dir',tags};return p}
+function writeRange(p,offset,length,mode,seed=0,text='BRAIN2',db=state){const n=file(p,db);if(!Number.isSafeInteger(offset)||!Number.isSafeInteger(length)||offset<0||length<=0||offset+length>n.size||!Number.isSafeInteger(offset+length))throw Error('Write outside file bounds');if(n.extents.length>=30000)throw Error('Extent count safety limit');const e={offset,length,mode,seed:Number(seed)||0};if(mode==='repeat'||mode==='raw'){if(!text)throw Error('Text must not be empty');e.text=mode==='repeat'?String(text):undefined;if(mode==='raw'){const bytes=ENC.encode(String(text));if(bytes.length!==length)throw Error('Raw length must equal UTF-8 byte length ('+bytes.length+')');if(rawBytes(db)+bytes.length>db.settings.budget*MiB)throw Error('Raw payload budget exceeded');e.data=rawEncode(bytes);e.rawBytes=bytes.length;e.fnv32=fnv(bytes)}}if(!['counter','repeat','zero','prng','raw'].includes(mode))throw Error('Unknown mode');n.extents.push(e);return e}
+function readRange(p,offset,len,db=state){const n=file(p,db);if(!Number.isSafeInteger(offset)||!Number.isSafeInteger(len)||offset<0||len<1||len>65536||offset+len>n.size||!Number.isSafeInteger(offset+len))throw Error('Read must be in file, 1..65536 bytes');let b=new Uint8Array(len),cover=new Uint8Array(len),source=new Array(len);for(const e of n.extents){const lo=Math.max(offset,e.offset),hi=Math.min(offset+len,e.offset+e.length);if(lo>=hi)continue;let raw=null,rep=null;if(e.mode==='raw'){raw=rawDecode(e.data);if(raw.length!==e.rawBytes||fnv(raw)!==e.fnv32)throw Error('CORRUPT raw extent')}if(e.mode==='repeat')rep=ENC.encode(e.text||'0');for(let a=lo;a<hi;a++){b[a-offset]=raw?raw[a-e.offset]:rep?rep[(a-e.offset)%rep.length]:getByte(e,a);cover[a-offset]=1;source[a-offset]=e.mode}}let missing=0;for(const v of cover)if(!v)missing++;if(missing)throw Error('MISSING: '+missing+' of '+len+' requested bytes are unbacked');return {bytes:b,sources:[...new Set(source)],fnv32:fnv(b)}}
+function normalizeMag(m){const s=m.weights.reduce((a,b)=>a+b,0)||1;m.weights=m.weights.map(w=>Math.max(.01,w)/s)}
+function features(a,b,db=state){const x=db.nodes[a],y=db.nodes[b];if(!x||!y||x.type!=='file'||y.type!=='file')return [0,0,0,0];const k=(db.mag.transitions[a]||{})[b]||0,tot=Object.values(db.mag.transitions[a]||{}).reduce((s,v)=>s+v,0);const sx=new Set(x.tags),sy=new Set(y.tags),common=[...sx].filter(t=>sy.has(t)).length,union=new Set([...sx,...sy]).size;return [tot?k/tot:0,union?common/union:0,parent(a)===parent(b)?1:0,x.extents.length&&y.extents.length&&x.extents.at(-1).mode===y.extents.at(-1).mode?1:0]}
+function rank(a,db=state){const candidates=Object.keys(db.nodes).filter(p=>p!==a&&db.nodes[p].type==='file');const w=db.mag.weights;return candidates.map(p=>({path:p,features:features(a,p,db)})).map(x=>({...x,score:x.features.reduce((s,v,i)=>s+v*w[i],0)})).sort((a,b)=>b.score-a.score||a.path.localeCompare(b.path))}
+function observe(p,db=state,train=true){const m=db.mag,prev=m.last;if(prev&&prev!==p&&db.nodes[prev]){const predicted=rank(prev,db)[0]?.path;const naive=Object.keys(db.nodes).filter(q=>q!==prev&&db.nodes[q].type==='file').sort((a,b)=>Number(parent(b)===parent(prev))-Number(parent(a)===parent(prev))||a.localeCompare(b))[0];m.obs++;if(predicted===p)m.hits++;if(naive===p)m.baseline++;if(train&&db.settings.autocal&&predicted&&predicted!==p){const f=features(prev,p,db),g=features(prev,predicted,db),rate=db.settings.learn*.13;m.weights=m.weights.map((w,i)=>Math.max(.01,w+rate*(f[i]-g[i])));normalizeMag(m)}m.transitions[prev]??={};m.transitions[prev][p]=(m.transitions[prev][p]||0)+1}m.last=p}
+function event(s){logEntries.unshift(new Date().toLocaleTimeString('en-US',{hour12:false})+'  '+s);logEntries.length=20;$('log').textContent=logEntries.join('\n')}
+function save(){if(!state.settings.autosave||!('indexedDB'in window))return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{const req=indexedDB.open('b2-asif-suitcase-cp001',1);req.onupgradeneeded=()=>req.result.createObjectStore('snapshots');req.onsuccess=()=>{const db=req.result;const tx=db.transaction('snapshots','readwrite');tx.objectStore('snapshots').put(state,'current');tx.oncomplete=()=>{$('save-status').textContent='local snapshot saved';db.close()};tx.onerror=()=>{$('save-status').textContent='autosave failed';db.close()}};req.onerror=()=>{$('save-status').textContent='autosave unavailable'}}catch{$('save-status').textContent='autosave unavailable'}},300)}
+function draw(){const entries=Object.entries(state.nodes),files=entries.filter(([,n])=>n.type==='file'),ld=logical(),raw=rawBytes(),meta=manifestBytes();$('m-logical').textContent=fmt(ld);$('m-files').textContent='◉ Virtual sparse descriptor · backend offline · '+files.length+' files · '+(entries.length-files.length-1)+' folders';$('m-volume').style.width=Math.max(.2,ld/CAP*100)+'%';$('m-physical').textContent=fmt(raw);$('m-budget').textContent=state.settings.budget+' MiB raw payload cap';$('m-raw').style.width=(raw/(state.settings.budget*MiB)*100)+'%';$('m-manifest').textContent=fmt(meta);$('folder-title').textContent=current;
+const dirs=entries.filter(([,n])=>n.type==='dir').map(([p])=>p).sort();$('tree').innerHTML=dirs.map(p=>`<button data-dir="${esc(p)}" class="${p===current?'active':''}">${p==='/'?'⌂ Root':'▸ '+esc(p)}<span class="count">${entries.filter(([s])=>parent(s)===p&&s!==p).length}</span></button>`).join('');
+const children=entries.filter(([p])=>p!=='/'&&parent(p)===current).sort((a,b)=>Number(a[1].type==='file')-Number(b[1].type==='file')||a[0].localeCompare(b[0]));$('folder-list').innerHTML=children.length?children.map(([p,n])=>`<tr><td><button data-open="${esc(p)}">${n.type==='dir'?'▸':'◫'} ${esc(base(p))}</button></td><td>${esc(n.type)}</td><td>${n.type==='file'?fmt(n.size):'—'}</td><td>${n.type==='file'?n.extents.length:'—'}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Empty directory</td></tr>';
+const m=state.mag;$('mag-hit').textContent=m.obs?((m.hits/m.obs)*100).toFixed(1)+'%':'—';$('mag-base').textContent=m.obs?((m.baseline/m.obs)*100).toFixed(1)+'%':'—';$('mag-obs').textContent=m.obs;const names=['Transitions','Tags','Directory','Pattern'];$('weights').innerHTML=names.map((name,i)=>`<div class="pair"><span>${name}</span><span class="score">${(m.weights[i]*100).toFixed(0)}%</span></div>`).join('');$('magnets').innerHTML=selected&&state.nodes[selected]?.type==='file'?rank(selected).slice(0,4).map(x=>`<div class="pair"><span title="${esc(x.path)}">${esc(base(x.path))}</span><span class="score">${x.score.toFixed(3)}</span></div>`).join('')||'Create more files to rank':'Open a file to see attracted neighbors.';}
+function refresh(){draw();save()}
+function tab(t){for(const el of document.querySelectorAll('.tab'))el.classList.toggle('active',el.dataset.tab===t);for(const el of ['explorer','io','connected','stress','settings'])$('tab-'+el).classList.toggle('hidden',el!==t);if(t==='connected')connectedStatus()}
+document.querySelectorAll('.tab').forEach(el=>el.addEventListener('click',()=>tab(el.dataset.tab)));
+$('tree').addEventListener('click',e=>{const b=e.target.closest('[data-dir]');if(b){current=b.dataset.dir;draw()}});
+$('folder-list').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const p=b.dataset.open;if(state.nodes[p].type==='dir'){current=p;draw()}else{selected=p;$('io-path').value=p;observe(p);refresh();tab('io');event('OPEN '+p)}});
+$('create').onclick=()=>{try{const value=Number($('new-size').value),unit={B:1,MB:1e6,GB:1e9,TB:1e12}[$('new-unit').value],size=Math.round(value*unit);const p=create($('new-path').value,$('new-kind').value,size,$('new-tags').value.split(',').map(s=>s.trim()).filter(Boolean));current=parent(p);if(state.nodes[p].type==='file'){selected=p;$('io-path').value=p}refresh();event('CREATE '+p+' · '+fmt(size));$('create-info').innerHTML='<div class="result">Created '+esc(p)+'</div>'}catch(e){$('create-info').innerHTML='<div class="result warn">'+esc(e.message)+'</div>';event('ERROR '+e.message)}};
+function ioArgs(){const p=pathOf($('io-path').value),offset=Number($('io-offset').value),len=Number($('io-length').value);if(!Number.isSafeInteger(offset)||!Number.isSafeInteger(len))throw Error('Offset and length must be safe integers');return [p,offset,len]}
+$('write').onclick=()=>{try{const [p,off,len]=ioArgs();const e=writeRange(p,off,len,$('io-mode').value,Number($('io-seed').value),$('io-data').value);selected=p;observe(p);refresh();$('read-out').textContent='MAPPED '+p+'\nOffset '+off+' · '+fmt(len)+' · '+e.mode+'\nRaw payload added: '+fmt(e.rawBytes||0)+'\nNo materialization occurred.';event('MAP '+p+' +'+len+' '+e.mode)}catch(e){$('read-out').textContent='FAIL: '+e.message;event('ERROR '+e.message)}};
+$('read').onclick=()=>{try{const [p,off,len]=ioArgs(),t=performance.now(),r=readRange(p,off,len);selected=p;observe(p);refresh();$('read-out').textContent='PASS · '+p+'\nOffset: '+off+' · '+len+' bytes\nSource: '+r.sources.join(', ')+'\nFNV32: '+r.fnv32+'\nRead time: '+(performance.now()-t).toFixed(3)+' ms\nHEX: '+[...r.bytes.slice(0,256)].map(b=>b.toString(16).padStart(2,'0')).join(' ')+'\nTXT: '+DEC.decode(r.bytes.slice(0,128)).replace(/[^\x20-\x7e]/g,'·');event('VERIFIED READ '+p)}catch(e){$('read-out').textContent='FAIL: '+e.message;event('READ ERROR '+e.message)}};
+$('unmap').onclick=()=>{try{const [p]=ioArgs();file(p).extents=[];refresh();event('UNMAP ALL '+p);$('read-out').textContent='Unmapped '+p+' · regions now MISSING.'}catch(e){$('read-out').textContent='FAIL: '+e.message}};
+function envelope(db=state){return MAGIC+JSON.stringify(db)}
+function download(name,text,mime='application/octet-stream'){const blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+$('export').onclick=()=>{const output=envelope();download('B2_ASIF_SUITCASE_CP001.asif',output);event('EXPORT '+fmt(ENC.encode(output).length)+' (experimental .asif)')};$('import-btn').onclick=()=>$('import').click();
+function parseEnvelope(text){if(!text.startsWith(MAGIC))throw Error('Incompatible envelope magic; ASIF V1/DB2 not supported');const obj=JSON.parse(text.slice(MAGIC.length));if(obj.format!=='B2-ASIF-SUITCASE/0.1'||obj.capacity!==CAP||!obj.nodes||!obj.nodes['/'])throw Error('Unsupported schema');let total=0,raw=0;for(const [p,n] of Object.entries(obj.nodes)){if(pathOf(p)!==p)throw Error('Invalid path');if(!['file','dir'].includes(n.type))throw Error('Invalid node');if(n.type==='file'){if(!Number.isSafeInteger(n.size)||n.size<0)throw Error('Invalid logical length');total+=n.size;if(!Array.isArray(n.extents)||n.extents.length>30000)throw Error('Invalid extents');for(const e of n.extents){if(!['counter','repeat','zero','prng','raw'].includes(e.mode)||!Number.isSafeInteger(e.offset)||!Number.isSafeInteger(e.length)||e.offset<0||e.length<=0||e.offset+e.length>n.size)throw Error('Invalid extent');if(e.mode==='raw'){const b=rawDecode(e.data);if(b.length!==e.rawBytes||fnv(b)!==e.fnv32)throw Error('CORRUPT raw payload');raw+=b.length}}}else if(!Array.isArray(n.tags))throw Error('Invalid tags')}if(total>CAP||raw>(Number(obj.settings?.budget)||6)*MiB)throw Error('Capacity limit exceeded');for(const p of Object.keys(obj.nodes))if(p!=='/'&&obj.nodes[parent(p)]?.type!=='dir')throw Error('Orphan node');if(!obj.mag||!Array.isArray(obj.mag.weights)||obj.mag.weights.length!==4)throw Error('Invalid magnetic state');if(obj.mount&&(!(obj.mount.attached===true)||obj.mount.logicalBytes!==CAP||obj.mount.kind!=='sparse-virtual-descriptor'))throw Error('Invalid sparse mount');if(!obj.mount)obj.mount=defaults().mount;return obj}
+$('import').onchange=async()=>{try{const item=$('import').files[0];if(!item)return;if(item.size>32*MiB)throw Error('Import limit 32 MiB');const obj=parseEnvelope(await item.text());state=obj;current='/';selected=null;applySettings();refresh();event('IMPORTED verified envelope '+item.name)}catch(e){event('IMPORT FAILED '+e.message);alert('Import rejected: '+e.message)}$('import').value=''};
+function applySettings(){document.body.dataset.theme=state.settings.theme;document.documentElement.style.setProperty('--font',state.settings.font+'px');$('theme').value=state.settings.theme;$('font').value=state.settings.font;$('budget').value=state.settings.budget;$('learn').value=Math.round(state.settings.learn*100);$('learn-label').textContent=state.settings.learn.toFixed(2);$('autocal').checked=state.settings.autocal;$('autosave').checked=state.settings.autosave}
+for(const id of ['theme','font','budget','learn','autocal','autosave'])$(id).addEventListener('change',()=>{const s=state.settings;s.theme=$('theme').value;s.font=Number($('font').value);s.budget=Number($('budget').value);s.learn=Number($('learn').value)/100;s.autocal=$('autocal').checked;s.autosave=$('autosave').checked;if(rawBytes()>s.budget*MiB){s.budget=16;event('WARNING cap below existing payload; reverted to 16 MiB')}applySettings();refresh()});
+$('reset-mag').onclick=()=>{state.mag=defaults().mag;refresh();event('MAGNET calibration reset only')};
+function prng(seed){let x=(seed>>>0)||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296}}
+const sleep=()=>new Promise(ok=>setTimeout(ok,0));
+async function stress(){if(running)return;running=true;stopping=false;$('run').disabled=true;const ops=Number($('s-ops').value),N=Number($('s-files').value),len=Number($('s-read').value),seed=Number($('s-seed').value)||1,workload=$('s-workload').value,magOn=$('s-magnet').value==='on',rand=prng(seed),db=defaults();db.settings.learn=state.settings.learn;db.settings.autocal=magOn;const list=[],lat=[],failures=[],start=performance.now();let passed=0,unexpected=0,done=0;
+try{create('/bench','dir',0,[],db);for(let g=0;g<5;g++)create('/bench/g'+g,'dir',0,[],db);for(let i=0;i<N;i++){const p='/bench/g'+i%5+'/file'+i+'.bin';create(p,'file',1e9,['group-'+i%5,i%7?'shared':'rare'],db);list.push(p)}
+// Isolated 1.5 PB fixture: validate start, midpoint, end and unknown holes.
+const boundary=defaults();create('/whole.bin','file',CAP,[],boundary);for(const pos of [0,Math.floor(CAP/2),CAP-1]){writeRange('/whole.bin',pos,1,'counter',seed,'',boundary);const out=readRange('/whole.bin',pos,1,boundary);if(out.bytes[0]!==((pos+seed)%256))throw Error('Boundary mismatch @ '+pos)}passed+=3;
+let missing=false;try{readRange('/whole.bin',12345,1,boundary)}catch(e){missing=/MISSING/.test(e.message)}if(!missing)throw Error('Unbacked hole was fabricated');passed++;
+writeRange('/whole.bin',0,1,'zero',0,'',boundary);if(readRange('/whole.bin',0,1,boundary).bytes[0]!==0)throw Error('Overwriting failed');passed++;
+for(let i=0;i<ops;i++){if(stopping)break;const time=performance.now(),prev=db.mag.last;let idx=Math.floor(rand()*N);if(prev&&workload!=='random'){const pi=list.indexOf(prev);if(pi>=0){const r=rand();if(workload==='locality'&&r<.8||workload==='mixed'&&r<.55)idx=(pi+5)%N;else if(workload==='locality'&&r<.9||workload==='mixed'&&r<.75){const group=pi%5,slot=Math.floor(rand()*Math.ceil(N/5));idx=Math.min(N-1,group+slot*5)}}if(workload==='adversarial')idx=(pi+Math.max(1,Math.floor(N/2)))%N}
+const p=list[idx],off=Math.floor(rand()*1e6),kind=i%4===0?'zero':i%4===1?'counter':i%4===2?'repeat':'prng',label='R1Δ';writeRange(p,off,len,kind,seed+i,label,db);const r=readRange(p,off,len,db);for(let k=0;k<len;k++){const e=db.nodes[p].extents.at(-1);if(r.bytes[k]!==getByte(e,off+k)){unexpected++;if(failures.length<5)failures.push('Byte mismatch op '+i+' byte '+k);break}}passed++;if(magOn)observe(p,db,true);lat.push(performance.now()-time);done++;
+if(i%250===0){$('stress-status').textContent='RUNNING '+(i+1)+' / '+ops+' · isolated fixture';await sleep()}}
+const elapsed=performance.now()-start,sorted=lat.sort((a,b)=>a-b),p95=sorted[Math.floor(sorted.length*.95)]||0,round= v=>Number(v.toFixed(3));lastReport={schema:'B2-ASIF-SUITCASE-STRESS/0.1',time:new Date().toISOString(),seed,configured:{ops,files:N,readBytes:len,workload,magOn},logicalCapacityBytes:CAP,fixtureBytes:manifestBytes(db),rawStoredBytes:rawBytes(db),executedOps:done,checksPassed:passed,checksFailed:unexpected,boundaryChecks:5,elapsedMs:round(elapsed),throughputOpsPerSecond:round(done/(elapsed/1000)),p95OperationMs:round(p95),magnetic:{observations:db.mag.obs,hits:db.mag.hits,baselineHits:db.mag.baseline,pct:db.mag.obs?round(db.mag.hits/db.mag.obs*100):null,baselinePct:db.mag.obs?round(db.mag.baseline/db.mag.obs*100):null,weights:db.mag.weights},cancelled:stopping,failures};const success=unexpected===0;$('stress-status').innerHTML='<b>'+(success?'PASS':'FAIL')+'</b> · '+done+' operations · '+passed+' checks · '+round(elapsed)+' ms';$('stress-log').textContent=JSON.stringify(lastReport,null,2);event('STRESS '+(success?'PASS':'FAIL')+' '+done+' ops @ '+round(done/(elapsed/1000))+' ops/s')}
+catch(e){lastReport={error:e.message,opsCompleted:done};$('stress-status').textContent='FAIL · '+e.message;$('stress-log').textContent=JSON.stringify(lastReport,null,2);event('STRESS ERROR '+e.message)}finally{running=false;$('run').disabled=false;stopping=false}}
+$('run').onclick=stress;$('cancel').onclick=()=>{stopping=true};$('report').onclick=()=>{if(lastReport)download('B2_ASIF_CP001_STRESS.json',JSON.stringify(lastReport,null,2),'application/json');else event('No benchmark report yet')};
+// CP003 optional physical host: distinct from simulated browser descriptor space.
+// API authentication uses the header only; never place tokens in query strings.
+const connURL=path=>path;
+let connected=false;
+function connOffset(){const s=$('conn-offset').value.trim();if(!/^\d+$/.test(s))throw Error('Offset must be an unsigned decimal integer');const n=BigInt(s);if(n>=BigInt(CAP))throw Error('Outside the 1,500 TB logical namespace');return s}
+async function connRequest(path,body){const options=body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};const liveToken=document.getElementById('b2c-token')?.value?.trim();if(liveToken){options.headers={...(options.headers||{}),'X-B2-Token':liveToken}}const response=await fetch(connURL(path),options);const obj=await response.json();if(!response.ok)throw Error((obj.error||'HTTP '+response.status)+(obj.detail?' · '+obj.detail:''));return obj}
+async function connectedStatus(){if(location.protocol==='file:'){$('conn-status').textContent='OFFLINE · open via the bundled opt-in serve_connected.py command to persist actual pages';connected=false;return}
+try{const s=await connRequest('/api/status');if(s.schema!=='B2_MICROFS_STATS_V1'||s.logical_capacity_bytes_decimal!==String(CAP))throw Error('Incompatible storage API');connected=true;$('conn-status').textContent='ONLINE · B2_MICROFS_CP003_HOST · independent per-byte backing · NO SHA256';$('conn-pages').textContent=String(s.physical_page_files);$('conn-physical').textContent=fmt(s.physical_backing_bytes);$('conn-known').textContent=fmt(s.known_byte_count);$('conn-budget').value=s.budget_mib;event('BACKEND actual '+s.physical_page_files+' pages / '+s.known_byte_count+' backed bytes')}catch(e){connected=false;$('conn-status').textContent='OFFLINE · '+e.message;$('conn-pages').textContent='—';$('conn-physical').textContent='—';$('conn-known').textContent='—'}}
+async function connectedOp(op){const output=$('conn-output');try{if(!connected)throw Error('Backend offline; check server first');const offset_decimal=op==='budget'?undefined:connOffset();const start=performance.now();let result;
+if(op==='write'){const bytes=ENC.encode($('conn-data').value);if(!bytes.length||bytes.length>4096)throw Error('Write 1–4096 UTF-8 bytes');result=await connRequest('/api/write',{offset_decimal,base64:rawEncode(bytes)});if(result.bytes_written!==bytes.length||result.fnv32!==fnv(bytes))throw Error('Server write parity mismatch')}
+else if(op==='read'){const length=Number($('conn-length').value);if(!Number.isSafeInteger(length)||length<1||length>65536)throw Error('Read length must be 1–65536');result=await connRequest('/api/read',{offset_decimal,length});const bytes=rawDecode(result.base64);if(bytes.length!==length||result.fnv32!==fnv(bytes))throw Error('Read parity mismatch');result={...result,text_preview:DEC.decode(bytes.slice(0,128)),hex_preview:[...bytes.slice(0,128)].map(b=>b.toString(16).padStart(2,'0')).join(' ')} }
+else if(op==='budget'){result=await connRequest('/api/budget',{mib:Number($('conn-budget').value)})}
+else throw Error('Unknown backend operation');output.textContent='PASS · '+op.toUpperCase()+' · '+(performance.now()-start).toFixed(3)+' ms\n'+JSON.stringify(result,null,2);event('PHYSICAL '+op.toUpperCase()+' PASS');await connectedStatus()}
+catch(e){output.textContent='FAIL · '+op.toUpperCase()+'\n'+e.message;event('PHYSICAL '+op.toUpperCase()+' FAIL '+e.message)}}
+$('conn-refresh').onclick=connectedStatus;$('conn-write').onclick=()=>connectedOp('write');$('conn-read').onclick=()=>connectedOp('read');$('conn-set-budget').onclick=()=>connectedOp('budget');
+function boot(){try{const req=indexedDB.open('b2-asif-suitcase-cp001',1);req.onupgradeneeded=()=>req.result.createObjectStore('snapshots');req.onsuccess=()=>{const db=req.result,tx=db.transaction('snapshots','readonly'),g=tx.objectStore('snapshots').get('current');g.onsuccess=()=>{if(g.result){try{state=parseEnvelope(envelope(g.result));event('Restored local snapshot')}catch{event('Stored snapshot invalid; fresh namespace')}}applySettings();draw();db.close()};g.onerror=()=>db.close()};req.onerror=()=>event('Browser storage unavailable; export to preserve changes')}catch{event('Browser storage unavailable')}}
+applySettings();draw();event('READY · 1,500 TB logical address space; zero bytes allocated');boot();connectedStatus();
+// Explicit test hooks for local browser automation. They are not network APIs.
+window.B2Lab={getState:()=>structuredClone(state),readRange,writeRange,create,parseEnvelope,envelope,runStress:stress,capacity:CAP};
+})();
+</script>
+<style>
+/* B2 Capsule universal chassis · trust-isolated standalone panel; does not alter ASIF renderer internals */
+#b2c-open{position:fixed;right:18px;bottom:18px;z-index:9000;border:0;background:#093648;color:white;box-shadow:0 12px 36px #15394d30;border-radius:999px;padding:14px 20px;font:800 13px system-ui;letter-spacing:.2px;cursor:pointer}
+#b2c-root{display:none;position:fixed;inset:0;z-index:9001;overflow:auto;background:#f5fbfd;color:#132e40;font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+#b2c-root.b2c-show{display:block}
+#b2c-root *{box-sizing:border-box}#b2c-root button,#b2c-root input,#b2c-root select{font:inherit}
+#b2c-root button{cursor:pointer;border:1px solid #cee3e9;background:#fff;color:#124457;border-radius:11px;padding:9px 13px;font-weight:700}
+#b2c-root button:hover{border-color:#49cfe3}#b2c-root button:disabled{opacity:.45;cursor:not-allowed}
+#b2c-root .b2c-primary{background:#00a5b9;border-color:#00a5b9;color:white}#b2c-root .b2c-danger{color:#a94846}
+#b2c-root .b2c-shell{max-width:1450px;margin:auto;padding:20px 22px 54px}
+#b2c-root .b2c-head{display:flex;align-items:center;gap:12px;padding:11px 0 20px;flex-wrap:wrap}
+#b2c-root .b2c-brand{font-size:23px;font-weight:900;letter-spacing:-.6px}#b2c-root .b2c-brand small{display:block;font-size:10px;color:#189fb4;letter-spacing:2px}
+#b2c-root .b2c-headside{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#b2c-root .b2c-tag{background:#e4faff;border:1px solid #c0e9ec;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:750;color:#147b90}
+#b2c-root .b2c-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 16px}
+#b2c-root .b2c-tabs button{white-space:nowrap;background:transparent;border:0;color:#527380}
+#b2c-root .b2c-tabs button.b2c-current{background:#dcf8fb;color:#0c7f92}
+#b2c-root .b2c-view{display:none}#b2c-root .b2c-view.b2c-current{display:block}
+#b2c-root .b2c-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+#b2c-root .b2c-card{grid-column:span 6;background:#fff;border:1px solid #d7e9ed;border-radius:18px;padding:19px;min-width:0;box-shadow:0 5px 16px #204b5e09}
+#b2c-root .b2c-card.b2c-full{grid-column:span 12}#b2c-root h2{font-size:17px;margin:0 0 6px}#b2c-root p{margin:4px 0 13px;color:#647f8c;font-size:12px}
+#b2c-root .b2c-field{display:grid;gap:5px;margin:10px 0}#b2c-root .b2c-field label{font-size:11px;font-weight:750;color:#426577}
+#b2c-root input,#b2c-root select{width:100%;background:#fbfefe;color:#1c3648;border:1px solid #cbdfe4;border-radius:10px;padding:10px}
+#b2c-root .b2c-actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}#b2c-root pre{font:11px/1.5 ui-monospace,Consolas,monospace;background:#122b3a;color:#d2fbf6;border-radius:11px;padding:13px;max-height:280px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#b2c-root .b2c-status{font-weight:800;color:#9b6731}#b2c-root .b2c-status.good{color:#067961}#b2c-root .b2c-status.bad{color:#ad514e}
+#b2c-root .b2c-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:5px 0 18px}#b2c-root .b2c-metric{background:#fff;border:1px solid #dceaf0;padding:13px;border-radius:15px}
+#b2c-root .b2c-metric strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}#b2c-root .b2c-metric small{font-size:10px;color:#607b89}
+#b2c-root .b2c-screenwrap{display:grid;place-items:center;background:#0a1c29;border-radius:17px;padding:14px;min-height:260px;max-height:610px;overflow:hidden}
+#b2c-root #b2c-frame{max-width:100%;max-height:580px;width:auto;height:auto;object-fit:contain;touch-action:none;user-select:none;cursor:crosshair}
+#b2c-root .b2c-warning{border-left:3px solid #ffbe73;background:#fff8ee;padding:12px;border-radius:9px;font-size:12px;color:#754e25}
+#b2c-root .b2c-small{font-size:11px;color:#567385}#b2c-root .b2c-labs{display:grid;gap:9px}
+#b2c-root .b2c-lab{border:1px solid #e0eef0;border-radius:12px;padding:12px;display:flex;gap:12px;justify-content:space-between;align-items:center}
+#b2c-root .b2c-lab b{font-size:13px}#b2c-root .b2c-lab small{display:block;color:#6f8994}
+@media(max-width:850px){#b2c-root .b2c-card{grid-column:span 12}#b2c-root .b2c-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#b2c-root .b2c-shell{padding:12px}#b2c-root .b2c-brand{font-size:19px}}
+
+#b2c-root .b2s-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#b2c-root .b2s-stats div{background:#f1f9fa;border:1px solid #dbedef;border-radius:11px;padding:9px}
+#b2c-root .b2s-stats small{display:block;font-size:10px;color:#66808a}
+#b2c-root .b2s-stats b{display:block;font-size:19px;color:#0d5367}
+#b2c-root .b2s-list{display:grid;gap:5px;max-height:425px;overflow:auto;font-size:12px}
+#b2c-root .b2s-item{display:flex;gap:8px;justify-content:space-between;padding:7px 9px;border-bottom:1px solid #e5eef1}
+#b2c-root .b2s-item span{color:#647b85;font-size:11px;font-weight:700}
+#b2c-root .b2s-item span.ok{color:#167a61}
+#b2c-root .b2s-tablewrap{overflow:auto;max-height:530px}
+#b2c-root .b2s-table{width:100%;font-size:11px;border-collapse:collapse}
+#b2c-root .b2s-table th,#b2c-root .b2s-table td{padding:9px;border-bottom:1px solid #e3eff2;text-align:left;vertical-align:top}
+#b2c-root .b2s-table th{position:sticky;top:0;background:white;color:#6c8490}
+@media(max-width:700px){#b2c-root .b2s-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+<button id="b2c-open" type="button" aria-label="Open B2 Capsule">◈ B2 Capsule</button>
+<div id="b2c-root" role="dialog" aria-label="B2 Capsule universal chassis" aria-modal="true">
+<div class="b2c-shell">
+ <header class="b2c-head"><div style="font-size:30px;color:#00a7be">∞</div><div class="b2c-brand"><small>BRAIN2 LABS · UNIVERSAL CHASSIS</small>B2 Capsule <span style="font-size:11px;color:#718d9b;font-weight:600">CP003 · browser + host</span></div>
+ <div class="b2c-headside"><span class="b2c-tag" id="b2c-status">HOST NOT CONNECTED</span><button id="b2c-export" type="button">Export evidence</button><button id="b2c-close" type="button">Return to ASIF renderer</button></div></header>
+ <div class="b2c-metrics"><div class="b2c-metric"><small>Real network delivery</small><strong id="b2c-wire">—</strong></div><div class="b2c-metric"><small>Rendering updates</small><strong id="b2c-fps">—</strong></div><div class="b2c-metric"><small>Physical compute</small><strong id="b2c-flops">—</strong></div><div class="b2c-metric"><small>Logical namespace (not physical)</small><strong>1,500 TB</strong></div></div>
+ <nav class="b2c-tabs"><button data-b2c-tab="portable">Portable media & verifier</button><button data-b2c-tab="device" class="b2c-current">Device & APK</button><button data-b2c-tab="network">Network adapter</button><button data-b2c-tab="compute">Calculators · VPU</button><button data-b2c-tab="redteam">Lighthouse · Red team</button><button data-b2c-tab="seed">Seed · Shadow Joints</button><button data-b2c-tab="contract">Production contract</button></nav>
+  <section class="b2c-view" data-b2c-view="portable"><div class="b2c-grid">
+<div id="b2c-experimental-labels" role="note" style="padding:12px 14px;margin:10px 0 16px;border:1px solid #e2d4a5;background:#fffbeb;color:#685026;border-radius:12px;font-size:12px;line-height:1.55"><strong>EXPERIMENTAL · CAPACITY VALIDATION DEFERRED</strong><div>16 MB TinyBridge core · 100 GB virtual RAM · 100 GB virtual GPU · optional VPU / Grand Book · 1,500 TB logical .ASIF namespace.</div><div>Research targets only. Not measured physical RAM, VRAM, provisioned disk, or proven hardware capability. The Capsule continues using real available browser and host operations; no capacity benchmark is required for this release.</div></div>
+  <div class="b2c-card b2c-full"><h2>Open and play a local file · browser-native</h2><p>No server, cloud account or SDK needed. Unsupported codecs report accurately and offer a native player fallback.</p>
+   <div class="b2c-field"><label for="b2p-file">Choose an image, video, audio, PDF or text file</label><input id="b2p-file" type="file" accept="image/*,audio/*,video/*,.pdf,.txt,.json,.md,.csv,.html,.log,*/*"></div>
+   <div id="b2p-drop" style="padding:13px;border:2px dashed #a2dadd;border-radius:12px;margin:8px 0" tabindex="0">Drop a file here, or use the file picker above</div>
+   <div class="b2c-actions"><button class="b2c-primary" id="b2p-load">Open selected file</button><button id="b2p-native">Open in device player</button><button id="b2p-release">Release file</button></div>
+   <div id="b2p-preview" style="min-height:120px;max-height:58vh;overflow:auto;background:#112b38;color:#dbf9f6;border-radius:12px;padding:12px" aria-live="polite">Select a file to preview. Large media stays in the file; the browser can stream it using Blob URLs.</div>
+   <div id="b2p-status" class="b2c-small">No file loaded.</div>
+  </div>
+  <div class="b2c-card"><h2>Open network media URL</h2><p>Direct playback uses supported browser codecs and connectivity. The address is never silently downloaded.</p>
+  <div class="b2c-field"><label>HTTPS media URL</label><input id="b2p-url" type="url" placeholder="https://example.com/video.mp4"></div>
+  <div class="b2c-actions"><button id="b2p-play-url">Play URL</button></div><pre id="b2p-url-log">No network resource requested.</pre></div>
+  <div class="b2c-card"><h2>Near-device sound beacon · manual fallback</h2><p>A short acoustic beacon helps nearby pairing discovery, but never authorizes device access. Native host authentication stays separate.</p>
+  <div class="b2c-actions"><button id="b2p-beep">Play short beacon</button><button id="b2p-code">Generate fallback code</button></div>
+  <div id="b2p-code-out" class="b2c-status">No temporary code generated.</div><div class="b2c-small">Audio discovery reception and secure mutual pairing are not qualified in this release.</div></div>
+  <div class="b2c-card b2c-full"><h2>Pass 1 → compulsory Pass 2 · local reproducibility gate</h2><p>Pass 1 probes, Pass 2 executes 100 independent isolated range/byte/render tests. 100/100 is evidence only for this browser and tested operations, not all devices or codecs.</p>
+  <div class="b2c-actions"><button class="b2c-primary" id="b2p-verify">Run Pass 1 + Pass 2 (100 trials)</button><button id="b2p-export">Export verification receipt</button></div>
+  <div id="b2p-verify-status" class="b2c-status">NOT RUN</div><pre id="b2p-receipt">No verification report yet.</pre>
+  </div>
+  <div class="b2c-card b2c-full"><h2>Actual device/browser capabilities</h2><div class="b2c-actions"><button id="b2p-probe">Recheck capabilities</button></div><pre id="b2p-capabilities"></pre></div>
+  </div></section>
+  <section class="b2c-view b2c-current" data-b2c-view="device"><div class="b2c-grid">
+ <div class="b2c-card"><h2>Physical Android / B2 Chassis host</h2><p>APK files cannot execute in browser JavaScript. The adapter needs a running ADB host or a future approved emulator bridge.</p>
+  <div class="b2c-field"><label>Host origin (same-origin default)</label><input id="b2c-origin" placeholder="Same origin (recommended)" autocomplete="url"></div>
+  <div class="b2c-field"><label>Access token (stored in page memory only)</label><input id="b2c-token" type="password" placeholder="Enter host-issued token" autocomplete="off"></div>
+  <div class="b2c-actions"><button class="b2c-primary" id="b2c-connect">Connect to real host</button><button id="b2c-devices">Refresh physical devices</button></div>
+  <div class="b2c-field"><label>Selected ADB device / emulator</label><select id="b2c-serial"><option value="">No verified device</option></select></div>
+  <div class="b2c-field"><label>APK to upload (requires explicit install)</label><input type="file" id="b2c-apk" accept=".apk,application/vnd.android.package-archive"></div>
+  <div class="b2c-actions"><button id="b2c-upload">Upload APK</button><button class="b2c-primary" id="b2c-install">Install on selected device</button><button id="b2c-frame-btn">Capture actual screen</button><button id="b2c-frame-live">Start 2 fps polling</button><button id="b2c-frame-stop">Stop</button></div>
+  <p class="b2c-small">Tap the captured screen to send a normalized touch to the chosen ADB device. Any device bridge must be explicitly authorized.</p>
+  <pre id="b2c-device-log">No device connected. No screenshot has been fabricated.</pre>
+ </div>
+ <div class="b2c-card"><h2>Actual remote display & touch return</h2><p>Image bytes originate from ADB screenshot capture; touch commands return through the adapter. High-FPS transport will require WebRTC / native stream integration.</p>
+ <div class="b2c-screenwrap"><img id="b2c-frame" alt="Live physical Android screenshot, appears only after successful capture"></div><div id="b2c-last-touch" class="b2c-small">Touch input: waiting for a verified device frame</div></div>
+ </div></section>
+ <section class="b2c-view" data-b2c-view="network"><div class="b2c-grid">
+ <div class="b2c-card"><h2>Two-ended B2 Network Adapter</h2><p>Control end: smallest verifiable state change, taps and acknowledgments. Inlet end: file/AV frames, verified range intake, shared state and Diastole reconstruction.</p>
+ <div class="b2c-labs"><div class="b2c-lab"><div><b>Systole → Diastole</b><small>Versioned exact residuals; missing base = full fallback</small></div><span class="b2c-tag" id="b2c-diasto">NOT ATTACHED</span></div>
+ <div class="b2c-lab"><div><b>HTTP range / IDM particle sweep</b><small>Accept-Ranges + 206 + identity checks; never assume stripes multiply bandwidth</small></div><span class="b2c-tag" id="b2c-idm">CAPABILITY GATED</span></div>
+ <div class="b2c-lab"><div><b>FFmpeg video carrier</b><small>Real encoder transcode; verify output bytes and visual fidelity</small></div><span class="b2c-tag" id="b2c-ffmpeg">NOT DETECTED</span></div>
+ <div class="b2c-lab"><div><b>Wi-Fi / Direct / BLE / VPN / USB / WebRTC</b><small>Per-link identities, authorization, RTT, loss, wire byte accounting</small></div><span class="b2c-tag" id="b2c-bond">NOT BONDED</span></div></div>
+ </div><div class="b2c-card"><h2>Measure actual carrier throughput</h2><p>Deliberately non-tiny, opt-in transfers from the connected host. These are physical HTTP bytes, not sparse virtual storage or claims of TB/s.</p>
+ <div class="b2c-field"><label>Real transfer bytes</label><select id="b2c-bench-size"><option value="16777216">16 MiB · basic smoke, below qualification floor</option><option value="67108864" selected>64 MiB · maximum browser-verified transfer</option><option value="134217728" disabled>128 MiB · requires incremental native verifier</option><option value="268435456" disabled>256 MiB · requires incremental native verifier</option></select></div>
+ <div class="b2c-actions"><button class="b2c-primary" id="b2c-run-net">Run host → browser test</button><button id="b2c-stop-net">Abort</button></div><pre id="b2c-net-log">No test yet. Qualification requires >=64 MiB transferred and actual byte readback.</pre>
+ </div><div class="b2c-card b2c-full"><h2>FFmpeg real-media processing</h2><p>Optional: upload a video and use the installed host FFmpeg to create an actual lower-bitrate preview. This changes payload size, not the physical capacity of a link.</p>
+ <div class="b2c-field"><label>Source video</label><input id="b2c-media" type="file" accept="video/mp4,video/webm,video/x-matroska,.mkv"></div><div class="b2c-actions"><button id="b2c-upload-media">Upload media</button><button id="b2c-transcode">Run FFmpeg encode</button><button id="b2c-get-media">Download encoded result</button></div><pre id="b2c-media-log">No media processed.</pre></div>
+ </div></section>
+ <section class="b2c-view" data-b2c-view="compute"><div class="b2c-grid"><div class="b2c-card"><h2>B2 Matrix Calculators / VPU Fabric</h2><p>Existing project categories: exact reuse, residual calculators, state-versioned VPU, hardware/remote execution routes. This standalone page measures real browser arithmetic separately.</p>
+ <div class="b2c-field"><label>Physical Float32 working set (two buffers)</label><select id="b2c-compute-size"><option value="8388608">64 MiB · qualification floor</option><option value="16777216" selected>128 MiB · standard</option><option value="33554432">256 MiB · extended</option></select></div>
+ <div class="b2c-actions"><button class="b2c-primary" id="b2c-run-compute">Measure physical JS arithmetic</button><button id="b2c-abort-compute">Abort</button></div><pre id="b2c-compute-log">No compute test. Logical VPU throughput and avoided FLOPs are separate metrics.</pre>
+ </div><div class="b2c-card"><h2>Capability / cost router</h2><p>No fabricated GPU. Discover browser graphics capabilities; the Chassis native bridge may later register BLAS, NPU, DSP, LLVM, IREE, VPU or remote GPU peers with receipts.</p><div class="b2c-actions"><button id="b2c-probe-compute">Probe hardware capabilities</button></div><pre id="b2c-compute-caps">Capability probe pending.</pre></div>
+ <div class="b2c-card b2c-full"><div class="b2c-warning">Scientific firewall: physical FLOP/s ≠ logical state bytes/s ≠ baseline-equivalent/avoided-work FLOP/s ≠ network data rate. Multi-terabyte-per-second logical-state experiments do not imply the phone has that much RAM, network bandwidth or graphics throughput. Off-device graphics remain viable if a compatible real host renders and streams frames.</div></div></div></section>
+ <section class="b2c-view" data-b2c-view="redteam"><div class="b2c-grid"><div class="b2c-card"><h2>Adversarial acceptance gate</h2><p>Production evidence must use real bytes, real devices, honest denominators and independently reproducible tests. The tests below inspect current recorded evidence; they do not silently mark unfinished work complete.</p>
+ <div class="b2c-actions"><button class="b2c-primary" id="b2c-audit">Audit current run</button><button id="b2c-export-2">Export JSON evidence</button></div><pre id="b2c-audit-log">RED TEAM · UNRUN
+Physical network >=64MiB
+Physical arithmetic >=64MiB
+ADB screen+touch roundtrip
+No hidden base / state confusion
+Corrupt/replay/partial frame rejection
+Independent device reviewer
+</pre></div><div class="b2c-card"><h2>Two directions, one accounting ledger</h2><div class="b2c-labs"><div class="b2c-lab"><div><b>Ingress / large data</b><small>Original source bytes, on-wire bytes, decode cost, missing data, exact reconstruction</small></div><span class="b2c-tag">RECEIPTS</span></div><div class="b2c-lab"><div><b>Egress / device control</b><small>Tap/ACK version, transport metadata and latency</small></div><span class="b2c-tag">RECEIPTS</span></div><div class="b2c-lab"><div><b>Red-team controls</b><small>Random input, no shared base, worst-case jitter, battery/thermal, disconnect</small></div><span class="b2c-tag">REQUIRED</span></div></div></div></div></section>
+
+<section class="b2c-view" data-b2c-view="seed"><div class="b2c-grid">
+ <div class="b2c-card b2c-full"><h2>Universal Seed → Shadow Joint Factory</h2><p>One HTML file + a small set of stable capability contracts. Detect what the CURRENT device exposes; independently test safe local primitives; derive candidate routes. Do not infer permissions, remote devices, physical speed or a running Linux kernel from an API's presence.</p>
+ <div class="b2s-stats" aria-live="polite"><div><small>Declared candidate space</small><b id="b2s-total">—</b></div><div><small>Structurally enumerated</small><b id="b2s-enumerated">—</b></div><div><small>Execution verified routes</small><b id="b2s-verified">—</b></div><div><small>Unexamined / out-of-model</small><b id="b2s-unsearched">—</b></div></div>
+ <div class="b2c-actions"><button class="b2c-primary" id="b2s-probe">Discover + test safe primitives</button><button id="b2s-rebuild">Regenerate joints</button><button id="b2s-export">Export seed + evidence</button><button id="b2s-import">Import joint contract</button><input type="file" id="b2s-file" accept=".json,application/json" hidden></div>
+ <div class="b2c-warning">Coverage is measurable only inside the declared finite search space. “0 unexamined” does NOT imply a zero probability of missing an unknown device, law or technique. Shadow proposals are not evidence that remote hardware works. GraphOS compiler expansion is reserved for a later stage.</div>
+ </div>
+ <div class="b2c-card"><h2>Detected primitives</h2><p>“API seen” is not the same as “operation verified.” Probes never request microphone/camera access or write to another device.</p><div class="b2s-list" id="b2s-primitives" aria-live="polite">Not probed.</div></div>
+ <div class="b2c-card"><h2>Mother seed</h2><p>The entire joint-generation rule is declarative, portable and versioned. Only attach TinyLinux, Android drivers, FTP, torrent or HDMI through separately authorized host adapters.</p><pre id="b2s-seed" aria-label="Seed summary"></pre></div>
+ <div class="b2c-card b2c-full"><h2>Generated Shadow Joint paths</h2><p>Deterministic combinations of runtime × renderer × transport × storage × target role. Filter without generating a fictional device. “Candidate” means structurally matched; it is not a successful hardware test.</p>
+ <div class="b2c-field"><label for="b2s-filter">Search candidates</label><input id="b2s-filter" placeholder="TV / sound / WASM / offline / native" autocomplete="off"></div>
+ <div class="b2s-tablewrap"><table class="b2s-table"><thead><tr><th>Joint / target</th><th>Execution path</th><th>Evidence</th></tr></thead><tbody id="b2s-joints"><tr><td colspan="3">Run discovery to generate candidate routes</td></tr></tbody></table></div>
+ <p class="b2c-small" id="b2s-list-caption">All route status is currently unknown.</p></div>
+ <div class="b2c-card"><h2>Missing joints & fallback</h2><pre id="b2s-gaps">No coverage run.</pre></div>
+ <div class="b2c-card"><h2>Verifier / failure gates</h2><pre id="b2s-audit">No run. Production claims blocked until physical tests, permissions, full fallback, negative controls and independent replay pass.</pre></div>
+</div></section>
+ <section class="b2c-view" data-b2c-view="contract"><div class="b2c-grid"><div class="b2c-card"><h2>Existing recovered components</h2><p>This file extends the B2 ASIF Magnetic Renderer CP003 HTML from the verified CP004 TestSuitcase and keeps its sparse filesystem, file manifests and physical MicroFS API intact.</p><div class="b2c-labs"><div class="b2c-lab"><div><b>B2 Chassis CP010 / CP030</b><small>Source copy + later experimental ASIF workspace</small></div><span class="b2c-tag">RECOVERED</span></div><div class="b2c-lab"><div><b>B2 TestSuitcase / Renderer CP004</b><small>CP004 Python host tests plus 1.5 PB logical namespace</small></div><span class="b2c-tag">RECOVERED</span></div><div class="b2c-lab"><div><b>R1X / VPU / calculators</b><small>Existing source-bound research; new production integration still gated</small></div><span class="b2c-tag">INTEGRATION OPEN</span></div></div></div>
+ <div class="b2c-card"><h2>Real host interface · B2CAP/1</h2><pre>GET  /api/v1/capabilities
+GET  /api/v1/devices
+POST /api/v1/apk
+POST /api/v1/install
+GET  /api/v1/frame?serial=...
+POST /api/v1/touch
+GET  /api/v1/bench?bytes=...
+POST /api/v1/media
+POST /api/v1/ffmpeg
+GET  /api/v1/output
+
+Every API call: X-B2-Token header.
+No executing APK solely from a local HTML page.
+Native Wi-Fi Direct/BLE link bonding: separate vetted adapter.
+</pre></div><div class="b2c-card b2c-full"><p class="b2c-small">Production gate remains OPEN until a verified Android device/emulator + actual running host, large real workload, stress/perf/thermal receipts, and independent review pass. All adapters reject unsupported operations and preserve the safe full-data fallback.</p></div></div></section>
+ </div></div>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), state={host:false, devices:[], frameCount:0, frameTimes:[], originalBytes:0, uploadedBytes:0, physicalWireBytes:0, latestNetwork:null, latestCompute:null, frame:null, touches:[], media:null, output:null, audit:null, error:null, capabilities:null, version:'B2CAP/1', started:new Date().toISOString()}, now=()=>performance.now();
+let poll=null,networkAbort=null,computeAbort=false,frameBlobUrl=null;
+const fmt=(n)=>Number.isFinite(n)?(n>=1e9?(n/1e9).toFixed(2)+' GB':n>=1e6?(n/1e6).toFixed(2)+' MB':n>=1024?(n/1024).toFixed(1)+' KiB':n+' B'):'—';
+const text=(id,message)=>{$(id).textContent=typeof message==='string'?message:JSON.stringify(message,null,2)};
+// One-time fragment bootstrap; URL fragments are not sent in HTTP requests.
+try {const fragmentToken=new URLSearchParams(location.hash.slice(1)).get('t');
+if(fragmentToken){$('b2c-token').value=fragmentToken;history.replaceState(null,'',location.pathname+location.search)}}catch{}
+const serial=()=>{const s=$('b2c-serial').value;if(!s)throw Error('Select a real verified device first');return s};
+const origin=()=>($('b2c-origin').value.trim()||location.origin).replace(/\/$/,'');
+function getBase(){const base=origin();if(!/^https?:\/\//.test(base))throw Error('Run through the B2 host URL, e.g. http://127.0.0.1:8765; file:// supports offline renderer only');const url=new URL(base);if(url.protocol==='http:'&&!['localhost','127.0.0.1','[::1]'].includes(url.hostname))throw Error('Remote B2 host must use HTTPS + trusted TLS');return base}
+function uiStatus(t,good=false){$('b2c-status').textContent=t;$('b2c-status').className='b2c-tag b2c-status'+(good?' good':'')}
+async function req(path,opt={}){const token=$('b2c-token').value.trim();if(!token)throw Error('Enter the host-issued access token');const h=new Headers(opt.headers||{});h.set('X-B2-Token',token);const u=getBase()+path;const res=await fetch(u,{...opt,headers:h,cache:'no-store'});if(!res.ok){let detail='';try{detail=JSON.stringify(await res.json())}catch{detail=await res.text().catch(()=> '')}throw Error('Host '+res.status+': '+detail.slice(0,700))}return res}
+async function json(path,opt={}){const r=await req(path,opt);return r.json()}
+async function post(path,v){return json(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)})}
+function action(id,fn,log){$(id).onclick=async()=>{const el=$(id);el.disabled=true;try{await fn()}catch(e){state.error={time:new Date().toISOString(),action:id,message:String(e)};if(log)text(log,'FAIL · '+e.message);else uiStatus('ERROR · '+e.message)}finally{el.disabled=false}}}
+$('b2c-open').onclick=()=>{$('b2c-root').classList.add('b2c-show');$('b2c-open').style.display='none'};
+$('b2c-close').onclick=()=>{$('b2c-root').classList.remove('b2c-show');$('b2c-open').style.display='block';stopPolling()};
+document.querySelectorAll('[data-b2c-tab]').forEach(b=>b.onclick=()=>{const t=b.dataset.b2cTab;document.querySelectorAll('[data-b2c-tab]').forEach(x=>x.classList.toggle('b2c-current',x===b));document.querySelectorAll('[data-b2c-view]').forEach(x=>x.classList.toggle('b2c-current',x.dataset.b2cView===t))});
+action('b2c-connect',async()=>{const c=await json('/api/v1/capabilities');if(c.protocol!=='B2CAP/1')throw Error('Host protocol mismatch');state.host=true;state.capabilities=c;uiStatus('REAL HOST CONNECTED',true);text('b2c-device-log',c);$('b2c-ffmpeg').textContent=c.ffmpeg?'HOST AVAILABLE':'NOT AVAILABLE';$('b2c-diasto').textContent=c.diastole?'LIVE':'REFERENCE ONLY';$('b2c-idm').textContent=c.range?'HOST SUPPORT':'NOT WIRED';$('b2c-bond').textContent=c.bonding?'LIVE':'NOT BONDED';await discover()},'b2c-device-log');
+async function discover(){const r=await json('/api/v1/devices');state.devices=r.devices||[];const s=$('b2c-serial');const old=s.value;s.replaceChildren();const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose physical device / emulator';s.append(placeholder);state.devices.filter(d=>d.state==='device').forEach(d=>{const o=document.createElement('option');o.value=d.serial;o.textContent=d.serial+(d.model?' · '+d.model:'');s.append(o)});if([...s.options].some(o=>o.value===old))s.value=old;text('b2c-device-log',r)}
+action('b2c-devices',discover,'b2c-device-log');
+action('b2c-upload',async()=>{const f=$('b2c-apk').files[0];if(!f)throw Error('Select a local .apk file');if(!/\.apk$/i.test(f.name))throw Error('Only APK files accepted');const r=await req('/api/v1/apk',{method:'POST',headers:{'Content-Type':'application/vnd.android.package-archive','X-B2-Filename':encodeURIComponent(f.name)},body:f});const j=await r.json();state.uploadedBytes=j.bytes;state.apk=j;text('b2c-device-log',{'uploaded_not_installed':j})},'b2c-device-log');
+action('b2c-install',async()=>{if(!state.apk)throw Error('Upload APK first');const s=serial();if(!confirm('Install the uploaded APK on device '+s+'? This changes the selected device.'))return;const r=await post('/api/v1/install',{serial:s,upload_id:state.apk.upload_id});text('b2c-device-log',r)},'b2c-device-log');
+async function capture(){const s=serial();const start=now();const r=await req('/api/v1/frame?serial='+encodeURIComponent(s));const b=await r.blob();if(!/^image\/png/.test(b.type))throw Error('Expected actual PNG from ADB');if(frameBlobUrl)URL.revokeObjectURL(frameBlobUrl);frameBlobUrl=URL.createObjectURL(b);$('b2c-frame').src=frameBlobUrl;state.frame={time:new Date().toISOString(),bytes:b.size,fetchMs:now()-start,serial:s};state.physicalWireBytes+=b.size;state.frameCount++;state.frameTimes.push(now());state.frameTimes=state.frameTimes.filter(t=>t>now()-10000);const span=state.frameTimes.at(-1)-state.frameTimes[0];$('b2c-fps').textContent=state.frameTimes.length>=2&&span>0?(1000*(state.frameTimes.length-1)/span).toFixed(1)+' fps':'1 frame';$('b2c-last-touch').textContent='Verified ADB PNG · '+fmt(b.size)+' · '+Math.round(state.frame.fetchMs)+' ms';return state.frame}
+action('b2c-frame-btn',capture,'b2c-device-log');
+function stopPolling(){if(poll){clearTimeout(poll);poll=null}};
+$('b2c-frame-stop').onclick=stopPolling;
+$('b2c-frame-live').onclick=()=>{stopPolling();let active=true;const loop=async()=>{if(!active)return;try{await capture()}catch(e){text('b2c-device-log','Frame poll stopped: '+e.message);active=false;return}poll=setTimeout(loop,500)};loop()};
+$('b2c-frame').addEventListener('pointerup',async e=>{try{if(!state.frame)throw Error('No real frame received');const rect=e.currentTarget.getBoundingClientRect();const x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width)),y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));const started=now();const r=await post('/api/v1/touch',{serial:serial(),x,y});state.touches.push({time:new Date().toISOString(),x,y,latencyMs:now()-started,ack:r});if(state.touches.length>30)state.touches.shift();$('b2c-last-touch').textContent='Real tap ACK · x='+x.toFixed(3)+' y='+y.toFixed(3)+' · '+Math.round(now()-started)+'ms';}catch(e){text('b2c-device-log','Touch rejected: '+e.message)}});
+function bytesResult(e){state.physicalWireBytes+=e;return e}
+action('b2c-run-net',async()=>{const n=Number($('b2c-bench-size').value);networkAbort=new AbortController();const st=now();const r=await req('/api/v1/bench?bytes='+n,{signal:networkAbort.signal});const receipt=await window.B2TransferIntegrity.verifyResponse(r,n,{onProgress:(read)=>{if(read===n||read%(4*1024*1024)<65536)text('b2c-net-log','Verified stream reception in progress: '+fmt(read)+' / '+fmt(n))}});bytesResult(receipt.bytes);const seconds=(now()-st)/1000;const result={type:'VERIFIED_HTTP_TRANSFER',source:'B2 host',bytes:receipt.bytes,sha256:receipt.sha256,expectedSha256:receipt.expectedSha256,integrity:'SHA256_AND_EXACT_LENGTH_PASS',chunks:receipt.chunks,elapsedSeconds:seconds,measuredBytesPerSecond:receipt.bytes/seconds,measuredMbps:receipt.bytes*8/seconds/1e6,qualifies:receipt.bytes>=64*1024*1024,disclaimer:'Browser SHA-256 verifies delivered bytes, not physical link capacity, paired security, or FFmpeg speedup'};state.latestNetwork=result;$('b2c-wire').textContent=result.measuredMbps.toFixed(1)+' Mbps';text('b2c-net-log',result)},'b2c-net-log');
+$('b2c-stop-net').onclick=()=>networkAbort?.abort();
+action('b2c-upload-media',async()=>{const f=$('b2c-media').files[0];if(!f)throw Error('Choose a video file');if(!/\.(mp4|webm|mkv)$/i.test(f.name))throw Error('Only MP4, WebM or MKV');const r=await req('/api/v1/media',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-B2-Filename':encodeURIComponent(f.name)},body:f});state.media=await r.json();text('b2c-media-log',{uploaded:state.media})},'b2c-media-log');
+action('b2c-transcode',async()=>{if(!state.media)throw Error('Upload video first');const r=await post('/api/v1/ffmpeg',{upload_id:state.media.upload_id});state.output=r;text('b2c-media-log',r)},'b2c-media-log');
+action('b2c-get-media',async()=>{if(!state.output?.output_id)throw Error('Run real FFmpeg encode first');const r=await req('/api/v1/output?id='+encodeURIComponent(state.output.output_id));const b=await r.blob();const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='b2_capsule_encoded.mp4';a.click();setTimeout(()=>URL.revokeObjectURL(u),10000);text('b2c-media-log',{downloaded_bytes:b.size,output:state.output})},'b2c-media-log');
+action('b2c-probe-compute',async()=>{const canvas=document.createElement('canvas');let gl=null;try{gl=canvas.getContext('webgl2')}catch{}const capabilities={webGL2:!!gl,webGPU:'gpu' in navigator,hardwareConcurrency:navigator.hardwareConcurrency??'NOT_REPORTED',deviceMemoryGiB:navigator.deviceMemory??'NOT_REPORTED',userAgent:navigator.userAgent,hostVPU:'NOT_DETECTED',hardwarePetaflops:'NOT_DEMONSTRATED'};text('b2c-compute-caps',capabilities);try{const c=await json('/api/v1/capabilities');capabilities.host=c;state.capabilities=c;text('b2c-compute-caps',capabilities)}catch{}},'b2c-compute-caps');
+// Numeric arithmetic reports only executed JS arithmetic. 64 MiB MINIMUM, no sparse virtual cheat.
+action('b2c-run-compute',async()=>{computeAbort=false;const n=Number($('b2c-compute-size').value);const nominalBytes=2*n*4;if(nominalBytes<64*1024*1024)throw Error('Red-team floor is 64 MiB physical working-set');let a,b;try{a=new Float32Array(n);b=new Float32Array(n)}catch{throw Error('Device could not allocate the selected physical buffers; no benchmark PASS')};for(let i=0;i<n;i++){a[i]=(i%1009)*.001+1;b[i]=(i%293)*.003+2}const start=now();const passes=4;let actualFlops=0;let verify=0;const chunk=262144;for(let pass=0;pass<passes;pass++){for(let offset=0;offset<n;offset+=chunk){if(computeAbort)throw Error('Compute cancelled');const end=Math.min(n,offset+chunk);for(let i=offset;i<end;i++){a[i]=a[i]*1.0000001+b[i];actualFlops+=2}if(offset%(chunk*8)===0){text('b2c-compute-log','Real buffer operations '+(pass+1)+'/'+passes+' · '+fmt(nominalBytes));await new Promise(resolve=>setTimeout(resolve,0))}}}for(let i=0;i<n;i+=257)verify+=a[i];const ms=now()-start;if(!Number.isFinite(verify))throw Error('Arithmetic output non-finite');const result={type:'PHYSICAL_JAVASCRIPT_ARITHMETIC',device:'current browser CPU',allocatedBytes:nominalBytes,iterations:actualFlops/2,convention:'2 counted FP operations per multiply/add JS expression; compiler optimizations unknown',reportedOperations:actualFlops,elapsedMs:ms,nominalGFLOPs:actualFlops/ms/1e6,checksum:verify,qualifies:nominalBytes>=64*1024*1024,disclaimer:'Not hardware FLOP counter; not VPU effective FLOPs or petaflops'};state.latestCompute=result;$('b2c-flops').textContent=result.nominalGFLOPs.toFixed(3)+' GF/s';text('b2c-compute-log',result)},'b2c-compute-log');
+$('b2c-abort-compute').onclick=()=>computeAbort=true;
+function audit(){const rules=[{id:'physical-workload-floor',pass:!!state.latestNetwork?.qualifies,evidence:state.latestNetwork?.bytes||0},{id:'physical-arithmetic-floor',pass:!!state.latestCompute?.qualifies,evidence:state.latestCompute?.allocatedBytes||0},{id:'real-device-capture',pass:!!state.frame,evidence:state.frame||null},{id:'real-touch-ack',pass:state.touches.length>0,evidence:state.touches.at(-1)||null},{id:'host-capability-handshake',pass:state.host,evidence:state.capabilities?.protocol||null},{id:'corrupt-replay-negative-control',pass:false,evidence:'NOT_RUN (requires native Diastole adapter)'},{id:'multi-radio-bonding-physical',pass:false,evidence:'NOT_RUN'},{id:'independent-reviewer-signoff',pass:false,evidence:'NOT_RECEIVED'}];return {schema:'B2_CAPSULE_REDTEAM_CP001',time:new Date().toISOString(),overall:rules.every(x=>x.pass)?'PASS':'OPEN',rules}}
+$('b2c-audit').onclick=()=>{state.audit=audit();text('b2c-audit-log',state.audit)};
+function exportData(){const report={schema:'B2_CAPSULE_EVIDENCE_V1',time:new Date().toISOString(),state:{...state,audit:audit()}};const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='B2_CAPSULE_CP001_EVIDENCE.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),8000)}
+$('b2c-export').onclick=exportData;$('b2c-export-2').onclick=exportData;
+window.B2Capsule={version:'B2CAP/1',inspect:()=>({state:{...state,token:'NEVER_EXPORTED'}}),audit};
+})();
+
+</script>
+
+<script>
+/* Universal B2 Chassis: CP002 Seed + Shadow Joints. No eval, no remote calls. */
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const LIMIT=10000;
+const primitives=[
+  ['dom','Document / HTML'],['js','JavaScript runtime'],['canvas','Canvas2D pixels'],
+  ['wasm','WebAssembly runtime'],['crypto','SHA-256 cryptography'],['blob','Binary Blob I/O'],
+  ['local','localStorage persistence'],['indexed','IndexedDB persistence'],
+  ['webgl','WebGL2 renderer'],['webgpu','WebGPU interface'],['worker','Web Worker API'],
+  ['fetch','HTTP Fetch API'],['stream','ReadableStream API'],['socket','WebSocket API'],
+  ['webrtc','WebRTC API'],['audioOut','Audio output API'],['mic','Microphone API (permission required)'],
+  ['camera','Camera API (permission required)'],['bluetooth','Web Bluetooth API'],
+  ['usb','Web USB API'],['serial','Web Serial API'],['hid','Web HID API'],
+  ['native','B2 native host handshake'],['asif','B2 ASIF virtual manifest API'],
+  ['secure','Secure origin'],['fullscreen','Fullscreen API']
+];
+const CAPS=Object.fromEntries(primitives.map(([k])=>[k,'unexamined']));
+const constraints={
+  'Browser shell':['dom','js'],
+  'Phone controller':['dom','js','canvas'],
+  'HDMI/TV display':['dom','js','canvas'],
+  'TinyLinux plug':['native'],
+  'Desktop workstation':['dom','js'],
+  'Offline rescue':['dom','js','blob']
+};
+const bases={
+ runtime:[['JavaScript','js'],['WASM','wasm'],['Native/TinyLinux','native']],
+ renderer:[['DOM','dom'],['Canvas2D','canvas'],['WebGL2','webgl'],['WebGPU','webgpu']],
+ transport:[['Local file','blob'],['HTTP streaming','fetch'],['WebSocket','socket'],['WebRTC','webrtc'],['Web Bluetooth','bluetooth'],['B2 native joint','native']],
+ storage:[['Memory state','js'],['localStorage','local'],['IndexedDB','indexed'],['.ASIF virtual manifest','asif']]
+};
+const state={schema:'B2SEED/1',time:null,primitives:CAPS,candidates:[],evidence:{},lastProbe:null,generated:0,imported:null};
+const safeBool=v=>!!v;
+function signal(){
+  const B=window.B2Capsule?.inspect?.();
+  // The existing B2 Capsule host handshake is treated as a separate, source-bound observation.
+  return {
+    dom:!!document.documentElement, js:true,canvas:!!document.createElement('canvas').getContext,
+    wasm:typeof WebAssembly==='object',crypto:!!globalThis.crypto?.subtle,blob:typeof Blob==='function',
+    local:typeof Storage!=='undefined',indexed:!!globalThis.indexedDB,
+    webgl:(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch{return false}})(),
+    webgpu:!!navigator.gpu,worker:typeof Worker==='function',fetch:typeof fetch==='function',
+    stream:typeof ReadableStream==='function',socket:typeof WebSocket==='function',
+    webrtc:typeof RTCPeerConnection==='function',audioOut:!!(window.AudioContext||window.webkitAudioContext),
+    mic:!!navigator.mediaDevices?.getUserMedia,camera:!!navigator.mediaDevices?.getUserMedia,
+    bluetooth:!!navigator.bluetooth,usb:!!navigator.usb,serial:!!navigator.serial,hid:!!navigator.hid,
+    native:B?.state?.host===true&&B?.state?.capabilities?.protocol==='B2CAP/1',
+    asif:!!window.B2Lab?.readRange && (typeof window.B2Lab.capacity==='bigint'||Number.isFinite(window.B2Lab.capacity)),
+    secure:window.isSecureContext===true,fullscreen:!!document.documentElement.requestFullscreen
+  };
+}
+function observe(){const o=signal();for(const [key] of primitives){
+  const next=o[key]?'api-seen':'not-seen';
+  if(key==='native')state.primitives[key]=o[key]?'verified':'not-seen';
+  else if(state.primitives[key]!=='verified' && state.primitives[key]!=='failed')state.primitives[key]=next;
+}return o;}
+async function testSafe(){
+ const start=performance.now();const tests={};
+ async function test(key,fn){try{const out=await fn();if(out!==true)throw Error('Mismatch');state.primitives[key]='verified';tests[key]={status:'PASS'};}catch(err){state.primitives[key]='failed';tests[key]={status:'FAIL',reason:String(err?.message||err).slice(0,180)}}}
+ await test('dom',async()=>document.body instanceof HTMLElement);
+ await test('js',async()=>2+3===5);
+ await test('canvas',async()=>{const c=document.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d',{willReadFrequently:true});if(!x)return false;x.fillStyle='rgb(23,41,59)';x.fillRect(0,0,2,2);const p=x.getImageData(0,0,1,1).data;return p[0]===23&&p[1]===41&&p[2]===59});
+ if(signal().wasm)await test('wasm',async()=>{const mod=new Uint8Array([0,97,115,109,1,0,0,0]);await WebAssembly.instantiate(mod);return true});
+ if(signal().crypto)await test('crypto',async()=>{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('abc'));const hex=[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');return hex==='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'});
+ if(signal().blob)await test('blob',async()=>{const d=new Uint8Array(1048576);for(let i=0;i<d.length;i++)d[i]=(i*31)&255;const b=new Blob([d]);const x=new Uint8Array(await b.arrayBuffer());return b.size===d.length&&x[0]===d[0]&&x[843241]===d[843241]&&x[1048575]===d[1048575]});
+ if(signal().local)await test('local',async()=>{const id='B2SeedProbe_'+Math.floor(performance.now());try{localStorage.setItem(id,'B2CP002');return localStorage.getItem(id)==='B2CP002'}finally{localStorage.removeItem(id)}});
+ if(signal().indexed)await test('indexed',async()=>new Promise((resolve,reject)=>{
+   const name='B2SeedProbe_'+Date.now();let finished=false;const stop=(v,db)=>{if(finished)return;finished=true;try{db?.close()}catch{};try{indexedDB.deleteDatabase(name)}catch{};resolve(v)};
+   const timer=setTimeout(()=>{finished=true;reject(Error('IndexedDB timeout'))},4000);
+   try{const req=indexedDB.open(name,1);req.onupgradeneeded=()=>req.result.createObjectStore('t');req.onerror=()=>{clearTimeout(timer);reject(req.error||Error('open'))};req.onsuccess=()=>{const db=req.result;const tx=db.transaction('t','readwrite');const p=tx.objectStore('t').put('ok','k');p.onerror=()=>{clearTimeout(timer);stop(false,db)};p.onsuccess=()=>{const r=tx.objectStore('t').get('k');r.onsuccess=()=>{clearTimeout(timer);stop(r.result==='ok',db)};r.onerror=()=>{clearTimeout(timer);stop(false,db)}}}}catch(e){clearTimeout(timer);reject(e)};
+ }));
+ // Host handshake is already an authenticated, real response inside B2 Capsule; no synthetic native test.
+ if(signal().native)state.primitives.native='verified';
+ state.time=new Date().toISOString();state.lastProbe={time:state.time,tests,elapsedMs:Math.round(performance.now()-start)};
+ rebuild();return state.lastProbe;
+}
+function combos(){const out=[];let i=0;
+ for(const [target,tReq] of Object.entries(constraints))
+ for(const runtime of bases.runtime)for(const renderer of bases.renderer)
+ for(const transport of bases.transport)for(const storage of bases.storage){
+   if(++i>LIMIT)throw Error('Candidate limit');
+   const required=[...new Set([...tReq,runtime[1],renderer[1],transport[1],storage[1]])];
+   const statuses=required.map(x=>state.primitives[x]);
+   const missing=required.filter(x=>['not-seen','failed','unexamined'].includes(state.primitives[x]));
+   const unverified=required.filter(x=>state.primitives[x]==='api-seen');
+   const routeVerified=missing.length===0&&unverified.length===0;
+   // Presence of the correct primitives is not an end-to-end execution receipt.
+   const evidence=missing.length?'MISSING / UNPROVEN':routeVerified?'PRIMITIVES VERIFIED · ROUTE NOT RUN':'APIs SEEN · ROUTE NOT RUN';
+   out.push({id:'SJ-'+String(i).padStart(4,'0'),target,parts:[runtime[0],renderer[0],transport[0],storage[0]],required,missing,unverified,evidence,executionVerified:false});
+ }
+ return out;
+}
+function fill(id,value){$(id).textContent=String(value)}
+function render(){
+ const count=state.candidates.length,src=state.candidates;
+ fill('b2s-total',count.toLocaleString());fill('b2s-enumerated',state.generated.toLocaleString()+'/'+count.toLocaleString());
+ fill('b2s-verified','0 / '+count.toLocaleString());
+ fill('b2s-unsearched',(count-state.generated)+' in model / outside unknown');
+ const list=$('b2s-primitives');list.replaceChildren();for(const [key,name] of primitives){const row=document.createElement('div');row.className='b2s-item';const a=document.createElement('b');a.textContent=name;const b=document.createElement('span');b.textContent=state.primitives[key];b.className=state.primitives[key]==='verified'?'ok':'';row.append(a,b);list.append(row)}
+ fill('b2s-seed',JSON.stringify({schema:'B2SEED/1',core:'features → joint contracts → shadow fallbacks → test receipts',primitiveCount:primitives.length,targets:Object.keys(constraints),dimensions:Object.fromEntries(Object.entries(bases).map(([k,v])=>[k,v.length])),search:'deterministic exhaustive enumeration in declared space',graphOS:'DEFERRED',driverPrivileges:'NATIVE HOST REQUIRED',source:'B2 Chassis CP010 Joint Fabric / conservative Shadow contract'},null,2));
+ const q=$('b2s-filter').value.trim().toLowerCase();const matches=q?src.filter(v=>(v.target+' '+v.parts.join(' ')+' '+v.evidence).toLowerCase().includes(q)):src;
+ const tb=$('b2s-joints');tb.replaceChildren();for(const j of matches.slice(0,70)){const row=document.createElement('tr');for(const v of [j.id+' · '+j.target,j.parts.join(' → '),j.evidence+'\n'+(j.missing.length?'Gaps: '+j.missing.join(', '):'')]){const td=document.createElement('td');td.textContent=v;row.append(td)}tb.append(row)}
+ if(matches.length===0){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=3;td.textContent='No structurally declared candidates match';tr.append(td);tb.append(tr)}
+ fill('b2s-list-caption',`Showing ${Math.min(matches.length,70)} of ${matches.length.toLocaleString()} matches. Structural enumeration ≠ execution. No camera/microphone or physical device was tested.`);
+ const gaps=primitives.filter(([k])=>state.primitives[k]!=='verified').map(([k,n])=>({name:n,mode:state.primitives[k]}));
+ fill('b2s-gaps',JSON.stringify({unverifiedPrimitives:gaps,existingFallbacks:['DOM when WebGL missing','full bytes when state base unknown','manual pairing when audio access missing','HTML control UI when native drivers absent'],hint:'Enable only explicitly verified native adapters; unverified target paths remain OPEN'},null,2));
+ const verified=primitives.filter(([k])=>state.primitives[k]==='verified').length;
+ fill('b2s-audit',JSON.stringify({schema:'B2SEED_AUDIT/1',time:state.time,localPrimitiveTests:state.lastProbe,verifiedPrimitives:verified,totalPrimitives:primitives.length,declaredPaths:count,enumeratedPaths:state.generated,physicalEndToEndPathsVerified:0,security:'No permissions requested, no device pairing or driver install',redTeam:{realHardware:'NOT_RUN',networkReconstruction:'NOT_RUN',crossBrowser:'NOT_RUN',corruptionFallback:'NOT_RUN',externalReviewer:'NOT_RUN'},missProbability:'NOT ESTIMABLE FROM THIS REGISTRY'},null,2));
+}
+function rebuild(){observe();state.candidates=combos();state.generated=state.candidates.length;render()}
+function exportSeed(){
+ const doc={schema:'B2SEED_EXPORT/1',version:1,created:new Date().toISOString(),seed:{primitives,targets:constraints,bases},observations:state.primitives,localTestEvidence:state.lastProbe,counts:{declaredCandidates:state.candidates.length,enumerated:state.generated,routeExecuted:0},notes:['No executable driver code is included','Imported contracts are data only; no eval','GraphOS compiler search is out of scope for this pass','Unseen hypothesis probability cannot be inferred from exhaustive declared enumeration']};
+ const blob=new Blob([JSON.stringify(doc,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='B2_CAPSULE_UNIVERSAL_SEED_CP002.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),8000);
+}
+$('b2s-probe').addEventListener('click',async()=>{const b=$('b2s-probe');b.disabled=true;try{await testSafe()}catch(e){fill('b2s-audit','Probe error: '+e.message)}finally{b.disabled=false}});
+$('b2s-rebuild').addEventListener('click',rebuild);
+$('b2s-export').addEventListener('click',exportSeed);
+$('b2s-filter').addEventListener('input',render);
+$('b2s-import').addEventListener('click',()=>$('b2s-file').click());
+$('b2s-file').addEventListener('change',async()=>{const file=$('b2s-file').files?.[0];if(!file)return;
+ try{if(file.size>1024*1024)throw Error('Contract file exceeds 1 MiB');const j=JSON.parse(await file.text());if(j.schema!=='B2SEED_EXPORT/1'||j.version!==1||!Array.isArray(j.seed?.primitives)||j.seed.primitives.length>256)throw Error('Unsupported seed contract');
+ // Import as inspection-only: never replace internal capabilities or run imported code.
+ state.imported={name:file.name,declaredPrimitiveCount:j.seed.primitives.length,created:j.created||null};
+ fill('b2s-audit','Imported data-only seed inspected, NOT executed. '+JSON.stringify(state.imported,null,2));
+ }catch(e){fill('b2s-audit','IMPORT REJECTED: '+e.message)}finally{$('b2s-file').value=''}});
+// Initial structural census; no capability may be called “verified” without a test/receipt.
+rebuild();
+window.B2Seed={version:'B2SEED/1',getSummary:()=>({declared:state.candidates.length,enumerated:state.generated,verifiedPrimitives:primitives.filter(([k])=>state.primitives[k]==='verified').length,executedPaths:0}),enumerate:()=>state.candidates.map(x=>({...x,required:[...x.required],missing:[...x.missing],unverified:[...x.unverified],parts:[...x.parts]})),probe:testSafe};
+})();
+</script>
+<script>
+/* CP003 portable component. Self-contained, no external libraries or fetch on startup. */
+(() => {
+ 'use strict';
+ const $ = id => document.getElementById(id), start = () => performance.now();
+ let currentFile=null, currentUrl=null, report=null, audioContext=null;
+ const setText=(id,value)=>$(id).textContent=typeof value==='string'?value:JSON.stringify(value,null,2);
+ function release(){if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null}$('b2p-preview').replaceChildren();setText('b2p-status','Released active browser preview');}
+ function setNode(el){$('b2p-preview').replaceChildren(el);}
+ function category(file){const name=file.name.toLowerCase(),t=file.type.toLowerCase();if(t.startsWith('image/')||/\.(png|jpg|jpeg|webp|gif|bmp|svg)$/.test(name))return 'image';if(t.startsWith('video/')||/\.(mp4|webm|ogv|m4v|mov|mkv)$/.test(name))return 'video';if(t.startsWith('audio/')||/\.(mp3|wav|m4a|aac|ogg|flac|opus)$/.test(name))return 'audio';if(t==='application/pdf'||name.endsWith('.pdf'))return 'pdf';if(t.startsWith('text/')||/\.(json|md|csv|log|html|xml|js|css|txt)$/.test(name))return 'text';return 'binary';}
+ function choose(f){if(!(f instanceof File))return;currentFile=f;setText('b2p-status',f.name+' · '+f.size.toLocaleString()+' physical bytes · '+(f.type||'unknown MIME')+' · '+category(f));}
+ async function open(){if(!currentFile){setText('b2p-status','Choose a real file first');return;}release();const f=currentFile,k=category(f);currentUrl=URL.createObjectURL(f);let el;
+  if(k==='image'){el=document.createElement('img');el.alt=f.name;el.src=currentUrl;el.style.cssText='max-width:100%;max-height:52vh;object-fit:contain';}
+  else if(k==='video'||k==='audio'){el=document.createElement(k);el.controls=true;el.preload='metadata';el.src=currentUrl;el.style.cssText='width:100%;max-height:52vh';el.onerror=()=>setText('b2p-status','UNSUPPORTED_OR_CORRUPT_MEDIA · Use Open in device player');}
+  else if(k==='pdf'){el=document.createElement('iframe');el.title='Local PDF';el.src=currentUrl;el.style.cssText='width:100%;height:50vh;border:0;background:white';}
+  else if(k==='text'){if(f.size>8*1024*1024){setText('b2p-status','Text preview capped at 8 MiB; open in device player or another app');return;}el=document.createElement('pre');el.textContent=await f.text();el.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';}
+  else {el=document.createElement('p');el.textContent='Binary file: browser preview unavailable. Use Open in device player.';}
+  setNode(el);setText('b2p-status','Loaded '+f.name+' · '+k+' · operation attempted in THIS browser');
+ }
+ $('b2p-file').addEventListener('change',e=>choose(e.target.files?.[0]));
+ $('b2p-load').onclick=()=>open().catch(e=>setText('b2p-status','FAILED '+e.message));
+ $('b2p-release').onclick=()=>{release();currentFile=null;$('b2p-file').value='';};
+ $('b2p-native').onclick=()=>{if(!currentFile){setText('b2p-status','Choose file first');return;}
+ // Never navigate directly to an untrusted HTML/SVG/XML/JS blob: the blob can inherit
+ // the Capsule origin and read its app-local IndexedDB. Download dangerous/unknown types.
+ const f=currentFile,name=f.name.toLowerCase(),mime=f.type.toLowerCase();
+ const allow=(mime==='video/mp4'&&/\.mp4$/.test(name))||(mime==='video/webm'&&/\.webm$/.test(name))||(mime==='audio/mpeg'&&/\.mp3$/.test(name))||(mime==='audio/wav'&&/\.wav$/.test(name))||(mime==='image/png'&&/\.png$/.test(name))||(mime==='image/jpeg'&&/\.jpe?g$/.test(name))||(mime==='image/webp'&&/\.webp$/.test(name));
+ if(!currentUrl)currentUrl=URL.createObjectURL(f);
+ const a=document.createElement('a');a.href=currentUrl;a.rel='noopener noreferrer';
+ if(allow){a.target='_blank';setText('b2p-status','Opening whitelisted inert media; external player behavior is device-dependent');}
+ else {a.download=f.name.replace(/[\/\\\x00-\x1f]/g,'_')||'untrusted-file';setText('b2p-status','UNTRUSTED TYPE · download only; no executable blob navigation');}
+ a.click();};
+ $('b2p-drop').addEventListener('dragover',e=>{e.preventDefault();});
+ $('b2p-drop').addEventListener('drop',e=>{e.preventDefault();choose(e.dataTransfer?.files?.[0]);});
+ $('b2p-play-url').onclick=()=>{try{const url=new URL($('b2p-url').value);if(url.protocol!=='https:')throw Error('HTTPS required');const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';video.src=url.href;video.style.cssText='max-width:100%;width:100%;max-height:52vh';video.onerror=()=>setText('b2p-url-log','Network/media/codec failure; opening is unsupported here');setNode(video);setText('b2p-url-log','Network media selected: '+url.origin+'. Playback remains browser/network dependent.');}catch(e){setText('b2p-url-log','URL rejected: '+e.message)}};
+ $('b2p-code').onclick=()=>{if(!crypto?.getRandomValues){setText('b2p-code-out','Secure generator unavailable; cannot produce code');return;}const a=new Uint32Array(1);crypto.getRandomValues(a);const code=String(a[0]%1000000).padStart(6,'0');setText('b2p-code-out',code+' · expires by user action · NOT a device password');};
+ $('b2p-beep').onclick=async()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('AudioContext missing');audioContext??=new C();await audioContext.resume();const oscillator=audioContext.createOscillator(),gain=audioContext.createGain(),t=audioContext.currentTime;oscillator.frequency.setValueAtTime(740,t);oscillator.frequency.setValueAtTime(880,t+.14);oscillator.type='sine';gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.06,t+.03);gain.gain.setValueAtTime(.06,t+.24);gain.gain.linearRampToValueAtTime(.0001,t+.30);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(t);oscillator.stop(t+.31);setText('b2p-code-out','Acoustic beacon played; handshake requires separate authenticated host');}catch(e){setText('b2p-code-out','Audio unavailable: '+e.message)}};
+ function capabilities(){const v=document.createElement('video'),a=document.createElement('audio');return {platform:navigator.userAgent,secureContext:isSecureContext,fileAPI:typeof File==='function',localFiles:typeof URL.createObjectURL==='function',wasm:typeof WebAssembly==='object',canvas:!!document.createElement('canvas').getContext('2d'),webGL2:(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch{return false}})(),indexedDB:!!window.indexedDB,audioOutput:!!(window.AudioContext||window.webkitAudioContext),mp4VideoSupport:v.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')||'NO',webmVideoSupport:v.canPlayType('video/webm; codecs="vp8, vorbis"')||'NO',mp3AudioSupport:a.canPlayType('audio/mpeg')||'NO',nativeChassisConnected:!!window.B2Capsule?.inspect?.().state?.host,experimentalTargets:{tinyBridgeCoreMiB:16,virtualRAMGB:100,virtualGPUGB:100,logicalASIFTB:1500,optionalVPU:true,verification:'DEFERRED',physicalCapacityClaim:false}};}
+ $('b2p-probe').onclick=()=>setText('b2p-capabilities',capabilities());$('b2p-probe').click();
+ const yieldFrame=()=>new Promise(r=>setTimeout(r,0));
+ async function verify(){if($('b2p-verify').disabled)return;let passed=0,failed=0;const failures=[],t=start();$('b2p-verify').disabled=true;report=null;setText('b2p-verify-status','PASS 1 · capability staging');
+  const cap=capabilities();const required=['fileAPI','localFiles','canvas'];const missing=required.filter(k=>!cap[k]);
+  const gate={pass1:{capabilities:cap,missing},pass2:{trials:100,passed:0,failed:0,failures:[]}};
+  // Pass 1 cannot terminate the run. Pass 2 runs and provides honest unsupported status.
+  setText('b2p-verify-status','PASS 2 · 0 / 100 · executing');
+  for(let i=0;i<100;i++){
+   try{
+    if(missing.length)throw Error('Unavailable primitives: '+missing.join(','));
+    const expected=Uint8Array.from({length:64},(_,j)=>(i*17+j*13)&255);
+    const out=new Uint8Array(await new Blob([expected]).arrayBuffer());
+    if(out.length!==64||out.some((b,j)=>b!==expected[j]))throw Error('Blob byte mismatch');
+    const c=document.createElement('canvas');c.width=c.height=2;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='rgb(17,43,71)';ctx.fillRect(0,0,2,2);const px=ctx.getImageData(0,0,1,1).data;if(px[0]!==17||px[1]!==43||px[2]!==71)throw Error('Canvas mismatch');
+    const lab=window.B2Lab;if(!lab)throw Error('ASIF source missing');const fixture=lab.getState();const name='/experiments/cp003trial'+i+'.bin';lab.create(name,'file',4096,[],fixture);lab.writeRange(name,0,64,'counter',i,'',fixture);const read=lab.readRange(name,0,64,fixture).bytes;
+    if(read.length!==64||read.some((b,j)=>b!==((j+i)%256)))throw Error('ASIF readback mismatch');
+    passed++;
+   }catch(e){failed++;if(failures.length<10)failures.push({trial:i+1,reason:String(e.message||e)});}
+   if((i+1)%10===0){setText('b2p-verify-status','PASS 2 · '+(i+1)+' / 100 · '+failed+' failed');await yieldFrame();}
+  }
+  gate.pass2.passed=passed;gate.pass2.failed=failed;gate.pass2.failures=failures;
+  report={schema:'B2_CAPSULE_CP003_BROWSER_REPLAY',timestamp:new Date().toISOString(),environment:'current live browser',pass1:gate.pass1,pass2:gate.pass2,elapsedMs:Math.round(start()-t),qualification:failed===0?'100/100 LOCAL OPERATIONS ONLY':'FAIL',disclaimer:'Not evidence of Android, Windows, iOS, TV, pairing, native storage, media codec, or deployment coverage'};
+  setText('b2p-verify-status',report.qualification);setText('b2p-receipt',report);$('b2p-verify').disabled=false;
+ }
+ $('b2p-verify').onclick=()=>verify().catch(e=>{$('b2p-verify').disabled=false;setText('b2p-verify-status','FAILED '+e.message)});
+ $('b2p-export').onclick=()=>{if(!report){setText('b2p-verify-status','Run tests first');return;}const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='B2_CAPSULE_CP003_BROWSER_RECEIPT.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);};
+ window.B2Portable={capabilities,verify,getReport:()=>report};
+})();
+</script>
+<script>
+/* CP006 verified browser transfer: cap buffered bytes; require exact length and SHA-256.
+   Browser WebCrypto does not offer a standard incremental digest; a 64-MiB ceiling
+   is explicit, and data is never retained after the verification function returns. */
+(()=>{'use strict';
+const MAX=64*1024*1024;
+async function verifyResponse(response, expectedLength, opts={}){
+  if(!response?.ok) throw new Error('TRANSFER_HTTP_STATUS');
+  if(!Number.isSafeInteger(expectedLength)||expectedLength<1||expectedLength>MAX)throw new Error('TRANSFER_SIZE_CAP');
+  if(!globalThis.crypto?.subtle)throw new Error('WEBCRYPTO_UNAVAILABLE_USE_VERIFIED_NATIVE_ROUTE');
+  const header=response.headers.get('X-B2-SHA256');
+  if(!header||!/^[a-f0-9]{64}$/i.test(header))throw new Error('TRANSFER_MISSING_SHA256_RECEIPT');
+  const lengthHeader=response.headers.get('Content-Length');
+  if(lengthHeader!==null&&Number(lengthHeader)!==expectedLength)throw new Error('TRANSFER_CONTENT_LENGTH_MISMATCH');
+  const encoding=response.headers.get('Content-Encoding');
+  if(encoding&&encoding.toLowerCase()!=='identity')throw new Error('TRANSFER_ENCODING_UNACCOUNTED');
+  const reader=response.body?.getReader();
+  if(!reader)throw new Error('TRANSFER_STREAM_UNAVAILABLE');
+  const bytes=new Uint8Array(expectedLength);
+  let off=0,chunks=0;
+  try{
+    while(true){
+      const item=await reader.read();if(item.done)break;
+      if(!(item.value instanceof Uint8Array))throw new Error('TRANSFER_NONBYTE_CHUNK');
+      if(off+item.value.byteLength>expectedLength)throw new Error('TRANSFER_OVERSIZE');
+      bytes.set(item.value,off);off+=item.value.byteLength;chunks++;
+      if(typeof opts.onProgress==='function')opts.onProgress(off);
+    }
+    if(off!==expectedLength)throw new Error('TRANSFER_TRUNCATED expected='+expectedLength+' read='+off);
+    const hash=await crypto.subtle.digest('SHA-256',bytes.buffer);
+    const actual=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+    if(actual!==header.toLowerCase())throw new Error('TRANSFER_SHA256_MISMATCH');
+    return {bytes:off,chunks,sha256:actual,expectedSha256:header.toLowerCase(),verified:true};
+  }finally{
+    try{reader.releaseLock()}catch{}
+  }
+}
+window.B2TransferIntegrity=Object.freeze({verifyResponse,maximumVerifiedBytes:MAX,source:'CP006 browser SHA256 and exact length'});
+})();
+</script>
+</body>
+</html>

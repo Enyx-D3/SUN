@@ -1,0 +1,34 @@
+{
+  "schema": "mgb.delta/1",
+  "agent": "MASTER_A104",
+  "baseline": "SUN_CP008",
+  "baseline_sha256": "53b2a2bcf2f04f7c619dd792dd11b3065161e2deee043d186e69c6d5c2c25564",
+  "files": [
+    {
+      "path": "evidence_packets.py",
+      "base_sha256": null,
+      "sha256": "a7b5446b5023e781061e17bb5fac991924f43c77bd814de3152ec8b2de4fdb1e"
+    },
+    {
+      "path": "evidence_packet_checks.py",
+      "base_sha256": null,
+      "sha256": "b1f690f50f39eed3d4427527b848daaa567657832c3fbb75273353856f165517"
+    },
+    {
+      "path": "sun.py",
+      "base_sha256": "aea62130a49e7a24a33fae39e5bbcd7bce33b8b0bcc0f18db1ff44cfa61abab5",
+      "sha256": "d8282f6085a5527a4f73a3fbe07962b883e6d10ab804e90315df969ecae100be"
+    }
+  ],
+  "entrypoint": "evidence_packets.extract(package, fields, limit=10); POST /evidence-packets",
+  "tests": [
+    "python evidence_packet_checks.py: 8/8",
+    "python cp005_checks.py: 10/10",
+    "py_compile: pass"
+  ],
+  "limitations": [
+    "A104 provisional lexical port only, native LiveLab CP004 + CP064 retained",
+    "No semantic or PDF/Office extraction; missing fields not claims of absence",
+    "No independent verification or end-to-end HTTP replay yet"
+  ]
+}

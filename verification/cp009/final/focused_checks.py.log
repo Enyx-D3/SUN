@@ -1,0 +1,8 @@
+PASS source-backed manufacture
+PASS original GraphOS snapshot
+PASS native GraphOS delta and impact
+PASS old revision retained
+PASS portable export
+PASS approval enforced
+PASS actual CP064 ASIF ingest b2/source/8719a44ef84c0d6e3c6500ab315251c4f9d2bc0c2e59e64861c26a111dc062bd
+PASS 1000-page package: one content object changed

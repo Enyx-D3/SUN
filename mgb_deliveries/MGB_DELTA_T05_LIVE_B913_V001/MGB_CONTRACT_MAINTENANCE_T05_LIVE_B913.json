@@ -1,0 +1,56 @@
+{
+  "schema": "mgb.component.contract/1",
+  "agent": "T05_LIVE_B913",
+  "baseline": {
+    "checkpoint": "SUN CP008",
+    "sha256": "53b2a2bcf2f04f7c619dd792dd11b3065161e2deee043d186e69c6d5c2c25564",
+    "drive_id": "13ZYxs2iW3QUFo47DKsLq2KS_yCIjP_yo"
+  },
+  "component": "SUN local maintenance authority",
+  "implementation": "maintenance_t05.py",
+  "status": "bounded_local_tested",
+  "native_dependency": {
+    "implementation": "CP064 ASIFDB PagedObjects + federation.Store, inherited CP008 donor",
+    "kind": "native recovered donor reused unchanged"
+  },
+  "provisional_boundaries": [
+    "A008 local SQLite CAS",
+    "A220 source-refresh/scoped page gate",
+    "Tick decision socket",
+    "B2Build lifecycle integration"
+  ],
+  "callables": {
+    "Maintenance.initialize(project:str,key:str)": "head; exact CP008 authorized package only",
+    "Maintenance.head(project:str)": "{package,generation,epoch,archive}",
+    "Maintenance.propose_patch(project:str,n:int,title:str,body:str)": "immutable Tick; page candidate and gate; not approved",
+    "Maintenance.propose_refresh(project:str,approved_new_key:str)": "Tick for fresh approved manufacture with actual source hash changes",
+    "Maintenance.propose_rollback(project:str,generation:int)": "Tick for earlier accepted same-project generation",
+    "Maintenance.pending(project:str)": "current undecided Ticks",
+    "Maintenance.decide(tick_id:str,expected_candidate:str,decision:approve|reject|defer)": "receipt; exact owner decision, CAS on approved commit",
+    "Maintenance.revoke_pending(project:str,expected_epoch:int)": "head with incremented epoch, same generation and package",
+    "Maintenance.recover_member(project:str,path:str,generation:int|null)": "exact member bytes from pinned CP064 archive",
+    "detect_changes(key:str,observed:dict[str,bytes])": "complete observed inventory diff; hints and explicit rebrief requirement",
+    "NativeArchive.stage(key:str)": "{logical_id,manifest_sha,size,sha256}",
+    "NativeArchive.read(root:dict,path:str|null,expected_key:str|null)": "exact root document or selected bytes; verifies SHA256"
+  },
+  "invariants": [
+    "Immutable content identity; one accepted head per project",
+    "Every accepted transition advances generation even on rollback",
+    "Scope: one page and corresponding endpoint/graph members only",
+    "Fresh source refresh requires fresh separately approved manufacture plus Tick",
+    "CAS pins base, generation and epoch",
+    "Same decision replay returns same receipt",
+    "Revocation invalidates undecided prior epochs",
+    "CP008 approval receipt, head and history share local transaction",
+    "CP064 archive staged and replayed before CAS; stale staged objects may remain unreachable",
+    "Local trusted caller identity; no remote authentication or external publication"
+  ],
+  "replaceable_sockets": {
+    "authority": "A008 native provider when executable contract recovered",
+    "gate": "A101 independent gate provider; currently local structural exact replay",
+    "tick": "B2Build/Owner Tick transport and authorization",
+    "archive": "native Living Store adapter after P1 source materialization and qualification"
+  },
+  "failure_semantics": "Rejected or native error before acceptance; no head mutation. Shadow candidates and staged content may remain.",
+  "tests": "python -m unittest maintenance_t05_checks -v"
+}

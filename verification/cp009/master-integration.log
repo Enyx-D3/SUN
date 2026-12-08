@@ -1,0 +1,24 @@
+test_authority_and_partition_http (__main__.Integration.test_authority_and_partition_http) ... 127.0.0.1 - - [05/Dec/2026 20:56:21] "POST /maintenance-initialize HTTP/1.1" 403 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "POST /maintenance-initialize HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "POST /maintenance-patch HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "POST /revision-approve HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "POST /partition-create HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "POST /maintenance-decide HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "POST /maintenance-decide HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "POST /maintenance-decide HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "POST /maintenance-status HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "POST /partition-create HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "GET /partition-page?id=04416b21c5d93b2553b6ccd57655dd4c5e2240459f3921cc0d9b778f3124e260&n=0 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "GET /partition-download?id=04416b21c5d93b2553b6ccd57655dd4c5e2240459f3921cc0d9b778f3124e260 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "POST /maintenance-rollback HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:56:22] "POST /maintenance-decide HTTP/1.1" 200 -
+ok
+test_composed_manufacture (__main__.Integration.test_composed_manufacture) ... ok
+test_legacy_unmanaged_compatibility (__main__.Integration.test_legacy_unmanaged_compatibility) ... ok
+test_managed_stale_and_sibling (__main__.Integration.test_managed_stale_and_sibling) ... ok
+test_partition_receipt_integrity (__main__.Integration.test_partition_receipt_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.438s
+
+OK

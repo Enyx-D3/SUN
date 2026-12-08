@@ -1,0 +1,58 @@
+{
+  "receipt": {
+    "code_sha256": "754a9ba663b3600b9ebf5491b609f59ae75e05ba1be0761dba065641609b6d0b",
+    "ended_at": "2026-12-05T20:51:21.689740+00:00",
+    "job_id": "b2job_f315e7fd84774231",
+    "manifest": {
+      "allow_setup_network": false,
+      "args": [],
+      "execution_network": false,
+      "job_id": "b2job_f315e7fd84774231",
+      "language": "javascript",
+      "limits": {
+        "cpu_s": 8,
+        "file_mb": 8,
+        "max_open_files": 128,
+        "max_processes": 32,
+        "memory_mb": 4096,
+        "output_kb": 32,
+        "timeout_s": 12
+      },
+      "package_sources": [],
+      "packages": [],
+      "policy": "INTERNAL_OFFLINE"
+    },
+    "manifest_sha256": "a06aaae6fe175237c08f2a056cd99a50ef6b0d216a9beda495f6b352a0c310ef",
+    "result": {
+      "duration_ms": 41.818,
+      "exit_code": 0,
+      "network_backend": "LINUX_USER+NET_NAMESPACE",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_truncated": false,
+      "stdout": "{\"status\":\"PASS_SCOPED_JS_BIGINT\",\"cases\":256,\"outputs\":8,\"stdout_equivalence_sha256\":\"43ab5af337dcc2b122fac9febe64920f99daeabf721259de5593430a2414cadf\"}\n",
+      "stdout_sha256": "cc609c70b50b746d0b247ddbb3674cc23cc23cb2aac9bae5d277dc90e0ea7e8d",
+      "stdout_truncated": false,
+      "timed_out": false
+    },
+    "sandbox": {
+      "capabilities": {
+        "bubblewrap": false,
+        "firejail": false,
+        "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+        "npm": "/opt/nvm/versions/node/v22.16.0/bin/npm",
+        "nsjail": false,
+        "prlimit": true,
+        "python": "/opt/pyvenv/bin/python3",
+        "unshare": true
+      },
+      "host_filesystem_hidden": false,
+      "network_backend": "LINUX_USER+NET_NAMESPACE",
+      "security_grade": "INTERNAL_TRUSTED_ONLY"
+    },
+    "schema": "brain2.code_runner.receipt.v1",
+    "setup": [],
+    "started_at": "2026-12-05T20:51:21.647613+00:00"
+  },
+  "receipt_sha256": "f15e70cbf243584575af358b08419910314f04fa0ddd164ba05ddaebacd8be7c"
+}
