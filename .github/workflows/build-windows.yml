@@ -1,0 +1,96 @@
+name: SUN CP009 - Windows EXE
+on:
+  push:
+    paths:
+      - 'SUN-Windows-EXE-Builder.zip'
+      - '.github/workflows/build-windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: 'x64'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          architecture: 'x64'
+      - name: Verify and extract original build kit
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expected = '3af293bb164fd6002e382132e215c2e11a7f68713cce81545b21c880315c08f6'
+          $actual = (Get-FileHash -LiteralPath 'SUN-Windows-EXE-Builder.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) { throw 'Unexpected original build kit checksum.' }
+          Expand-Archive -LiteralPath 'SUN-Windows-EXE-Builder.zip' -DestinationPath 'build-kit'
+      - name: Build launcher and include portable runtimes
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONUTF8 = '1'
+          $python = (Get-Command python.exe).Source
+          $pythonRoot = (& $python -c 'import sys; print(sys.base_prefix)').Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Python discovery failed' }
+          $cs = 'build-kit\SUNLauncher.cs'
+          $text = [IO.File]::ReadAllText((Resolve-Path $cs).Path)
+          $text = $text.Replace('public static int Main() {', 'public static int Main(string[] args) { bool smoke = Array.IndexOf(args, "--smoke-test") >= 0;')
+          $text = $text.Replace('start.UseShellExecute = false;', 'start.UseShellExecute = false; start.EnvironmentVariables["PYTHONUTF8"] = "1";')
+          $text = $text.Replace('Process.Start(new ProcessStartInfo("http://127.0.0.1:8765/")', 'if (smoke) { using (var wc = new System.Net.WebClient()) { wc.Proxy = null; if (!wc.DownloadString("http://127.0.0.1:8765/").Contains("SUN")) throw new Exception("Unexpected HTTP response"); } Console.WriteLine("SUN launcher HTTP smoke passed"); return 0; } Process.Start(new ProcessStartInfo("http://127.0.0.1:8765/")')
+          $text = $text.Replace('Console.ReadLine(); return 1;', 'if (!smoke) Console.ReadLine(); return 1;')
+          if (!$text.Contains('SUN launcher HTTP smoke passed')) { throw 'Launcher smoke patch failed' }
+          [IO.File]::WriteAllText((Resolve-Path $cs).Path, $text)
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'build-kit\BUILD-SUN.ps1' -PythonExe $python
+          if ($LASTEXITCODE -ne 0) { throw 'Windows launcher compilation failed' }
+          $out = (Resolve-Path 'build-kit\SUN-Windows').Path
+          $runtime = Join-Path $out 'runtime'
+          & robocopy $pythonRoot $runtime /E /R:2 /W:1 /NFL /NDL /NJH /NJS /NP /XD __pycache__
+          if ($LASTEXITCODE -ge 8) { throw 'Python runtime copy failed' }
+          $global:LASTEXITCODE = 0
+          Remove-Item (Join-Path $out 'python-path.txt')
+          New-Item -ItemType Directory -Path (Join-Path $out 'node') | Out-Null
+          Copy-Item (Get-Command node.exe).Source (Join-Path $out 'node\node.exe')
+          & (Join-Path $runtime 'python.exe') -c 'import sys,sqlite3,ssl; assert sys.version_info >= (3,10)'
+          if ($LASTEXITCODE -ne 0) { throw 'Bundled Python failed' }
+          & (Join-Path $out 'node\node.exe') --version
+          if ($LASTEXITCODE -ne 0) { throw 'Bundled Node failed' }
+          $notes = @"
+          SUN CP009 - portable Windows x64 test build
+          Extract the entire ZIP to a writable folder. Double-click SUN.exe.
+          The local service opens your default browser at 127.0.0.1:8765.
+          Keep the console open; Ctrl+C stops SUN. Python and Node are bundled.
+          No installer or code signature. Optional visual comparison (Pillow, NumPy,
+          Playwright, Chromium) is not bundled. Core CP009 source is unchanged.
+          Do not expose the local service publicly. Keep all folders together.
+          "@
+          Set-Content -LiteralPath (Join-Path $out 'START-HERE.txt') -Value $notes -Encoding UTF8
+      - name: Run launcher and CP009 integration tests on Windows
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PYTHONUTF8 = '1'
+          $out = (Resolve-Path 'build-kit\SUN-Windows').Path
+          $test = Join-Path $env:RUNNER_TEMP 'SUN-Windows-test'
+          & robocopy $out $test /E /R:2 /W:1 /NFL /NDL /NJH /NJS /NP
+          if ($LASTEXITCODE -ge 8) { throw 'Test copy failed' }
+          $global:LASTEXITCODE = 0
+          & (Join-Path $test 'SUN.exe') --smoke-test
+          if ($LASTEXITCODE -ne 0) { throw 'Launcher smoke test failed' }
+          $env:PATH = (Join-Path $test 'node') + ';' + (Join-Path $test 'runtime') + ';' + $env:PATH
+          Push-Location (Join-Path $test 'app')
+          try {
+            & (Join-Path $test 'runtime\python.exe') -m unittest -v cp009_integration_checks
+            if ($LASTEXITCODE -ne 0) { throw 'CP009 integration test failed on Windows' }
+          } finally { Pop-Location }
+      - name: Upload verified portable Windows folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: SUN-CP009-Windows-x64
+          path: build-kit/SUN-Windows/
+          if-no-files-found: error
+          retention-days: 14
